@@ -29,6 +29,13 @@ listening remain distinct from editing. Native generation and source-audio
 preservation require exact destination evidence, not a model-family assumption.
 See [Audio-video alignment](.agents/contracts/audio-video-alignment.md).
 
+Ark MCP usage guidance comes from the global skill at
+`~/.agents/skills/ark-mcp/SKILL.md`; no project-local copy or alias is shipped.
+Repository contracts remain authoritative for generation scope, review,
+model selection and persistence. If the global skill is missing, report it
+and use live MCP tool schemas and official documentation; do not recreate
+a local bundle. Loading the skill does not configure or connect an MCP server.
+
 ## Review modes
 
 Say **"use default review"** for the fast path or **"use strict review"** for

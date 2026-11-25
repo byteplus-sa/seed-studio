@@ -152,13 +152,6 @@ class SeedreamSkillContractsTests(unittest.TestCase):
                     self.assertIn(concept.lower(), text.lower())
                 self.assertRegex(text, r"Do not pass `output_path` or `output_dir`")
 
-    def test_mcp_optional_controls_do_not_imply_family_support(self):
-        text = self.optional_skill_text("ark-mcp", "references/seedream.md")
-        for concept in ("selected model", "unverified", "operation", "wrapper",
-                        "authorization", "reproducibility", "Decomposition OCR"):
-            self.assertIn(concept, text)
-        self.assertNotIn('"seed": 42', text)
-
     def test_focused_references_are_linked_and_shipped(self):
         entrypoint = self.text("seedream-prompt")
         for filename in ("transparent-assets.md", "layout-and-typography.md"):

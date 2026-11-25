@@ -116,6 +116,13 @@ simultaneous contradictions for clarification without imposing recipe purity.
 
 ## Skills and orchestration
 
+Ark MCP usage guidance comes from the global skill at
+`~/.agents/skills/ark-mcp/SKILL.md`; no project-local copy or alias is shipped.
+Repository contracts remain authoritative for generation scope, review,
+model selection and persistence. If the global skill is missing, report it
+and use live MCP tool schemas and official documentation; do not recreate
+a local bundle. Loading the skill does not configure or connect an MCP server.
+
 One skill provides one capability. Leaf skills remain independently usable;
 composition hints are prose, not directives to load siblings. Load only the
 specialists needed for the current request. `template-factory` is this
