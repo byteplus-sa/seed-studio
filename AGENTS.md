@@ -7,6 +7,17 @@ not a full checklist pipeline. Generation and media production
 are optional when requested or necessary to complete a user-authorized
 deliverable with available tools.
 
+## Seed Audio Prompt Routing
+
+Use `seed-audio-15-prompt` only for explicitly selected Seed Audio 1.5 prompt work.
+Keep existing audio skills and defaults unchanged; unspecified audio prompts
+retain their existing route. This prompt-only skill does not generate media,
+inspect assets or call APIs. Its supplied planning limits do not establish
+live capabilities or account access; the caller verifies the selected
+destination separately before any authorized generation.
+Maintain this adaptation through explicit repository changes, without
+automatic self-updates; keep it outside automated sync allowlists.
+
 ## Scope and authority
 
 This workspace produces copy-paste prompt blocks. By default the user pastes
@@ -106,7 +117,8 @@ simultaneous contradictions for clarification without imposing recipe purity.
 | Seedream edit prompt that leaves one readable face on a character sheet | `seedream-character-sheet-cleanup` |
 | New outfit on an approved character sheet | `seedream-character-outfit` |
 | Authorized AI avatar or digital twin of a consenting presenter, talking-head takes | `seedance-ai-avatar` |
-| Seed Audio prompts | `seed-audio-prompt` |
+| Seed Audio 1.0 or unspecified audio prompts | `seed-audio-prompt` |
+| Explicit Seed Audio 1.5 prompt optimization | `seed-audio-15-prompt` |
 | Audio commercial prompts (story arc, cast, tagline) | `seed-audio-commercial` |
 | OmniHuman 2.0 lip-sync prompts (one image + driving audio) | `omnihuman-prompt-20` |
 | UGC ad modes / UGC motion presets | `ugc-ad-modes`, `ugc-motion-presets` |

@@ -145,6 +145,7 @@ flowchart LR
 | **seedream-storyboard** | Write Seedream storyboard prompts from one hero panel to a multi-panel continuity board: sketch-default single-image grid or separate images, element binding, geometry and continuity contract, revision prompts. |
 | **seedream-prop-asset** | Write prop and product identity-sheet prompts: acquisition first, front/back by default, identity-critical side views, continuous background and one canonical state. |
 | **seed-audio-prompt** | Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience. |
+| **seed-audio-15-prompt** | Repository-managed, prompt-only optimization for explicitly selected Seed Audio 1.5 speech, soundscapes, visual-script conversion and stem separation; no API execution. |
 | **seed-audio-commercial** | Compose dramatic, story-driven audio commercial prompts with a five-act arc, multi-character voice profiles, and commercial SFX/music patterns. |
 | **seedance-ai-avatar** | Prepare an authorized AI avatar of a consenting presenter and write lip-synced Seedance 2.5 talking-head prompts: consent and real-likeness gates, character-sheet and timbre-only voice-clip inputs, 1:1 and 9:16 templates, and take QA. |
 | **omnihuman-prompt-20** | Write OmniHuman 2.0 lip-sync prompts for one image plus one driving audio track: speaking state, camera end states, ordered gestures, group-shot speaker choice, long-audio segmentation, input checks and symptom fixes. |
