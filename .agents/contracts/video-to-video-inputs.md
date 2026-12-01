@@ -9,15 +9,56 @@ The calling agent owns authorized execution under
 [generation transport](generation-transport.md) and the root permissions;
 this contract does not expand a leaf's prompt-only boundary.
 
-Template Factory direct-reference adaptations also use this contract. Source rights, selection, approved derivatives and the full simultaneous input combination must be verified before dependent assets or submission.
+Template Factory direct-reference adaptations also use this contract. Source
+rights, selection, approved derivatives and the full simultaneous input
+combination must be verified before dependent assets or submission.
 
+- [Template Factory direct uploads](#template-factory-direct-uploads)
 - [Human likeness: Virtual Portrait assets](#human-likeness-virtual-portrait-assets)
 - [Source footage](#source-footage)
 - [Audio preservation](#audio-preservation)
 - [Scoped audio changes](#scoped-audio-changes)
 - [Provider rejections](#provider-rejections)
 
+## Template Factory Direct Uploads
+
+Template Factory recommends direct image/video upload for source and target
+references, including real people. This section takes precedence over legacy
+asset-identity and onboarding instructions in this contract and shared review
+guidance for Template Factory direct uploads. Describe caller-owned upload;
+the prompt-only orchestrator does not upload, generate or create production
+state. Keep the handoff in chat, save only on request and leave manual review
+user-invoked.
+
+No ACR (Advanced Creation Rights) onboarding, no liveness check and no Virtual
+Portrait or real-person asset registration are added automatically. These are
+not prerequisites imposed by Template Factory. Explicitly selected separate
+asset workflows retain their own registration, identity eligibility and
+authorization requirements; this precedence does not waive provider policy.
+
+Confirm footage rights and likeness/performance consent for every visible
+real person, including people to be replaced, and any separate voice rights.
+The caller must verify live direct-input support and account entitlement for
+the exact provider, model, operation and destination, with all input roles,
+counts and durations together. Consent alone does not establish eligibility.
+Future rollout is not current support in ModelArk, and this recommendation is
+not evidence that an account or provider currently accepts real-person inputs.
+
+Blocked or unknown direct input leaves the execution handoff pending, not
+approved. Do not automatically fall back to Virtual Portrait, real-person
+assets, another provider/model or storyboard mode, or start ACR/liveness
+onboarding. Do not bypass provider rejections or entitlement checks by
+altering, disguising or resubmitting inputs. Explain the restriction or missing
+evidence and ask for a compatible authorized decision. Missing consent or
+rights stops dependent use; missing execution evidence does not block
+otherwise authorized prompt-only creative writing.
+
 ## Human likeness: Virtual Portrait assets
+
+The following legacy asset-identity rules apply to separate asset workflows,
+not automatically to Template Factory direct uploads. For Template Factory,
+apply them only when the user explicitly selects a separate asset workflow;
+they are never an automatic fallback for blocked or unknown direct input.
 
 Classify each person in source footage and target references separately. Use
 Virtual Portrait only for an invented likeness eligible for the selected
@@ -90,12 +131,14 @@ them.
     previous run. If the current route requires it, disclose the timing change
     and obtain authorization; measure output duration rather than promising
     exact frame-count preservation.
-- **Source video identity.** Check every visible person against the identity
-  rules above, including performers who will later be replaced. For mixed
-  casts, verify that the destination accepts the full source and all roles.
-  A registered target image does not authorize a source video. An unresolved
-  or rejected source stays unbound. For footage without people, use the
-  ordinary source input when the selected operation supports it.
+- **Source video identity.** Check every visible person under the selected
+  route: Template Factory direct uploads follow the precedence section above;
+  separate asset workflows follow the legacy asset-identity rules. Include
+  performers who will later be replaced. For mixed casts, verify that the
+  destination accepts the full source and all roles. A registered target image
+  does not authorize a source video. An unresolved or rejected source stays
+  unbound. For footage without people, use the ordinary source input when the
+  selected operation supports it.
 
 ## Audio preservation
 
@@ -179,9 +222,14 @@ A `PrivacyInformation` or other sensitive-content rejection the user reports is
 evidence to diagnose. Ask for the request ID and the flagged input, and follow
 the moderation rule in the [production policy](production-policy.md).
 
-- When the flagged input is an invented or AI-generated character (an AI
-  avatar included) bound as a raw image or video, recommend the Virtual
-  Portrait route above and write a fresh prompt package for the new bindings.
+- For Template Factory direct uploads, keep rejected or unknown direct inputs
+  pending under the precedence section above. Do not automatically redirect
+  invented or real people to asset registration or another route.
+- In a separately selected asset workflow, when the flagged input is an
+  invented or AI-generated character (an AI avatar included) bound as a raw
+  image or video, assess the eligible Virtual Portrait route above. A fresh
+  prompt package needs the user's explicit route choice and verified provider
+  authorization; registration is not a way around a rejection.
 - When the flagged input is source footage or a likeness of a real person,
   stop. Do not retry the same footage or likeness through another route to get
   past the check. Offer owned or generated source footage, or an invented

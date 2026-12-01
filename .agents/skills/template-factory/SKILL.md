@@ -18,6 +18,27 @@ Save drafts only on explicit request. Missing execution evidence stays
 unresolved without blocking creative writing. Manual prompt review remains
 user-invoked; strict mode and creative approval do not invoke it.
 
+## Direct Upload Recommendations
+
+Recommend direct image/video upload for source and target references, including
+real people. Describe caller-owned upload in the prompt handoff; do not perform
+it. No ACR (Advanced Creation Rights) onboarding, no liveness check and no
+Virtual Portrait or real-person asset registration are added automatically.
+The [Template Factory direct-upload contract](../../contracts/video-to-video-inputs.md#template-factory-direct-uploads)
+takes precedence over legacy asset-identity instructions for this route.
+Explicitly selected separate asset workflows retain their own policies.
+
+Confirm footage, likeness, performance and any voice consent and rights before
+depending on a person. The caller must verify current direct-input support and
+account entitlement for the exact provider, model, operation and destination,
+including the full input combination. Future rollout is not current support
+in ModelArk; consent and this recommendation do not establish live eligibility.
+Blocked or unknown direct input leaves the execution handoff pending. Do not
+automatically fall back to an asset workflow, another provider/model or
+storyboard mode. Do not bypass a rejection or entitlement restriction by
+altering, disguising or resubmitting the input. Explain the blocker and request
+an authorized compatible decision; do not start onboarding or create state.
+
 ## Scope And Evidence
 
 Inspiration-only footage stays on the inspection path: translate observed
