@@ -1,15 +1,6 @@
 ---
 name: seedance-shot-design
-description: >-
-  Design the shot plan for a Seedance scene before any prompt is written: shot
-  count and duration, the job of each shot, size, angle, camera move, lens
-  intent, named light sources and key side, the contrast between neighboring
-  shots, and contextual craft checks (V1-V10) at a chosen energy level (restrained,
-  standard, kinetic). Use for narrative, ad, micro-drama, music-video and
-  showcase clips when the user asks for a shot list, coverage, a repair to a flat scene, or
-  more dynamic camera work and lighting. Returns a shot plan record and the
-  per-shot facts a Seedance prompt carries. Not for static assets,
-  source-preserving edits (object swap, restyle, recast), or task submission.
+description: Plan requested shot lists, coverage, or a camera or lighting repair. Describe choices needed for the intended event and preserve source locks. For ordinary prompts the general writer can work directly. Does not submit tasks.
 ---
 
 # Seedance Shot Design
@@ -35,8 +26,9 @@ skill.
 | Supplied fictional-action exchanges and actor/prop states | `seedance-fight-choreography` |
 | Seedance creative composition for any selected model; separately verified syntax and settings | `seedance-prompt` |
 
-These are prose pointers for the calling agent. This skill decides *which*
-choices a shot needs; the preset skills decide *how* each one is worded.
+These are optional resources for the calling agent. Use plain language for
+the chosen direction. A named technique or unresolved physical problem can
+justify a specialist.
 
 ## When a plan is not needed
 
@@ -88,16 +80,9 @@ silently changing coverage, performance or timing.
    variety rules to those axes; a framing-only request does not authorize a
    camera move, lens, grade or lighting setup. Omit unrequested fields rather
    than filling them to satisfy the checklist.
-2. **Choose the energy level** from the intended reaction and format, never
-   from genre alone.
-
-   | Level | Fits | Typical shot length | Camera | Light |
-   | --- | --- | --- | --- | --- |
-   | Restrained | Naturalistic, documentary, brand-safe realism, quiet drama | 3-10 s | Intentional holds or slow motivated movement | Motivated window or practical light; stable light when appropriate |
-   | Standard | Narrative, ad and micro-drama work when the brief supports it | 2-6 s | Motivated moves or holds according to the supplied beats | Named key side; contrast only when it serves the scene |
-   | Kinetic | Action, sport, chase, music video, high-energy ad | 1-3 s | Tracking, whip, handheld, crash zoom, orbit or FPV per beat | Hard contrast, rim or backlight, flicker, colored practicals |
-
-   These ranges are optional craft aids, not quotas or duration limits.
+2. **Describe the energy the scene needs.** Choose framing, camera movement,
+   lighting and shot lengths independently where relevant. A fast action can
+   be readable in a held wide shot. Energy labels are optional shorthand.
    Preserve source-led repetition and stillness. Separate actor energy, camera
    energy and edit rhythm. Energetic dialogue is valid when the brief supports
    it and speaker, words, action and relevant responses remain readable at the
@@ -111,14 +96,13 @@ silently changing coverage, performance or timing.
    as an assembly cut: generate each
    side at a natural length and trim in post (see the pacing preset skill's
    assembly-only cuts). Derive lengths from the supplied rhythm; variation and
-   a turn shot are optional, never repairs to a locked hold. One shot across a long clip needs a recorded one-take or
-   `static_reason`. Size dialogue shots from measured delivery or a
+   a turn shot are optional, never repairs to a locked hold. Describe a sustained take directly when it serves the beat. Size dialogue shots from measured delivery or a
    native-language-informed read with pauses. About 2.2 words/s is an English
    estimate, not a universal gate. Allow for onset (initially 0.5-1.5 s) and
    a final tail (initially at least 0.4 s), then verify actual delivery.
    Without evidence, timing is provisional. Preserve language and locked text;
    propose retiming or splitting before authorized rewrites.
-5. **Declare the scene's light sources** with world positions, the event that
+5. **For a requested lighting plan, declare the scene's light sources** with world positions, the event that
    switches each on, and any in-scene cue that switches it off, dims it or makes
    it flicker. Then give every shot a source, a key side relative to the
    lens, a quality and a contrast. Within the requested axes, assign each shot

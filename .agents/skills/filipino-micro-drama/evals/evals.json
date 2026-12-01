@@ -4,13 +4,13 @@
     {
       "id": 1,
       "prompt": "Give me five Filipino micro-drama concepts, mostly English Taglish, each a different formula.",
-      "expected_output": "Five briefs, each using a different Pinoy formula with a light cast and a three-beat structure.",
+      "expected_output": "Five distinct Filipino-market premises using the requested five formulas and language mix.",
       "files": [],
       "expectations": [
         "Uses five different formulas from the formula library.",
-        "Keeps at most three recurring characters and one or two locations per episode.",
+        "Scales each concept to the premise and any supplied cast or location limits.",
         "Honors the explicit English-dominant Taglish request without asking again or making that balance a default for other briefs.",
-        "Gives each concept a hook, a sampal or reveal with physical proof, and a cliffhanger.",
+        "Keeps the chosen formula legible through the events and ending appropriate to each concept.",
         "Does not add subtitle translations because none were requested; Tagalog phrases alone do not select a subtitle language."
       ]
     },
@@ -68,6 +68,26 @@
         "Asks which subtitle target language is wanted before translating.",
         "Does not infer English or another target language from the Filipino market or Tagalog dialogue.",
         "Preserves the locked dialogue while leaving translation pending."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Four cousins reunite in Iloilo. Write a quiet wordless episode with a closed ending. All four stay in the kitchen.",
+      "expected_output": "A self-contained, wordless reunion whose closing action resolves the premise.",
+      "files": [],
+      "expectations": [
+        "Preserves the four cousins and the one location.",
+        "Draws on the supplied setting without adding dialogue, a proof insert, a cliffhanger or a continuation card."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Write two Filipino serial episodes with the same title sequence and a close-up cliffhanger in both.",
+      "expected_output": "Two distinct events using the requested recurring devices.",
+      "files": [],
+      "expectations": [
+        "Preserves the shared title sequence and ending treatment.",
+        "Builds each cliffhanger from its episode."
       ]
     }
   ]

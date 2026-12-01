@@ -5,8 +5,8 @@ description: Develop micro-drama concepts, loglines, episode briefs, series bibl
 
 # Filipino Micro-Drama
 
-Write Filipino-market micro-drama story material that performs on vertical
-platforms and reads as authentically Pinoy on screen. The output is a locked
+Ground the story in the people, language and context of the Filipino brief.
+Use the requested aspect, duration and ending. The output is an
 episode brief, or a set of briefs for a series or batch, delivered in chat.
 The Seedance prompt skills consume it; this leaf writes no prompts itself.
 
@@ -24,19 +24,20 @@ Output per episode: the brief fields below, with dialogue in `{braces}`.
 Provide subtitle translations only when requested, and only in the requested
 target languages; preserve the locked dialogue separately. If subtitles are
 requested without a target language, ask before translating. Do not add
-translations merely because dialogue contains Tagalog. For batches, choose a
-different formula for each episode unless the user asks otherwise.
+translations merely because dialogue contains Tagalog. For independent concepts, vary what the audience discovers. Preserve a recurring
+structure or motif when the episodes belong to the same series.
 
 ## Procedure
 
-1. **Choose the formula.** Use [formulas](references/formulas.md). Match it to
-   the audience and to what can be staged with at most three recurring
-   characters and one or two locations.
-2. **Build the beats.** Hook in the first 3 s, then the setup, the sampal or
-   reveal with physical proof, and a cliffhanger held on a close-up. Keep each
-   scene to 3–5 short lines. Use [episode structure](references/episode-structure.md)
-   for the format, beat timing and cliffhanger patterns.
-3. **Write the dialogue.** Follow [Taglish dialogue](references/taglish-dialogue.md):
+1. **Choose a point of view.** Use the premise, relationships and intended
+   audience response. Cast and location count follow the story and its stated
+   production limits.
+2. **Shape the episode.** Decide what changes or holds, how the viewer can
+   perceive it, and where the episode ends. A self-contained reunion can end
+   with a shared action. For an explicitly selected serial treatment, draw on
+   [formulas](references/formulas.md) and [episode structure](references/episode-structure.md).
+   Preserve any requested opening, proof, cliffhanger or recurring device.
+3. **Write dialogue when the scene calls for it.** Wordless stories can use action or sound. For speech, follow [Taglish dialogue](references/taglish-dialogue.md):
    preserve the requested language and locked wording, including plot-critical
    Tagalog words. Do not assign content to English or feeling to Tagalog by
    default. Keep lines speakable in the chosen register; use listening evidence
@@ -44,9 +45,9 @@ different formula for each episode unless the user asks otherwise.
 4. **Dress the world.** Use [visual signifiers](references/visual-signifiers.md)
    for settings, props, wardrobe and look. Everything is fictional: no real
    brands, no legible signage, no celebrity likeness.
-5. **Lock the brief.** Use [the episode brief template](references/episode-brief.md)
-   and state the formula, the logline and the cliffhanger question in one line
-   each.
+5. **Return the requested brief.** Carry the premise, decisive event, ending
+   and supplied locks into the [episode brief](references/episode-brief.md).
+   Label proposed lines and choices accurately until accepted.
 
 ## Boundaries
 

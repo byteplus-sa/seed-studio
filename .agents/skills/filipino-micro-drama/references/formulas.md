@@ -18,14 +18,11 @@ characters or plots.
 | Aswang / folk supernatural | Province, a lola's warnings, night | Garlic at the window → a sleepwalker is slapped awake → a monstrous tell only the audience sees | A winged shadow, a reflection | *Sang'gre* (fantasy), provincial horror |
 | True-to-life sacrifice | Poverty, illness, injustice | A small daily struggle → the sacrifice is revealed → the cost lands | Receipt, hospital bill, a packed bag | *Magpakailanman* |
 
-## Choosing for AI production
+## Choosing a device
 
-- Prefer formulas whose proof is a single object or mark that one close-up can
-  show.
-- Formulas with one location per scene and two or three characters hold
-  identity best.
-- Kabit and hidden-heir stories are the strongest vertical-platform performers
-  in 2024–2026. Aswang and kilig add range to a batch.
+Select a device that makes this premise readable in the available time.
+Evidence can be an action, a sound or an object. Keep requested cast,
+locations and endings. Series may repeat a device when that is their signature.
 
 ## Source basis
 

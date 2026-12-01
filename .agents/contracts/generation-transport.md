@@ -26,10 +26,22 @@ Detect from the session; never assume, and never ask for, read back, print or
 store credentials. Authentication belongs to existing caller-managed runtime
 configuration; this workspace never configures it.
 
-1. **ark-mcp**: tools named `mcp__ark-mcp__*` exist in the session (they may be
-   deferred; load them first). Call `ark_job_capabilities` for the supported
-   models, operations, and parameters. It is the source of truth; do not
-   hardcode payload fields here.
+1. **Connected MCP**: discover tools on the selected connection, including
+   deferred tools. Connection names and host prefixes can vary. Match the
+   discovery and operation tools on the same connection.
+   - Hosted Seed MCP offers `ark_list_models`. Start a new workflow with
+     `{"input": {}}`. Match the selected exact model or service and the
+     operation's live schema. For video, look for `seedance_create_task`
+     and `gen_task_get` for status. Use the live input envelope. Keep model,
+     reference roles and native Draft controls explicit when required by the
+     repository. Discovery alone does not establish account access.
+   - Legacy Ark MCP offers `ark_job_capabilities`. Use its returned operation
+     support and matching live submission and status tools. Keep the arguments
+     and task identifiers specific to this connection.
+   - A catalog without the required operation, an unavailable control, or a
+     tool on a different server cannot complete the binding. Keep the prompt
+     usable and resolve the gap with the caller before submitting. For an
+     existing task, use its original connection and status tool.
 2. **arkcli**: `command -v arkcli` succeeds and the profile is authenticated.
    Use the `arkcli-auth` skill to check status and the `arkcli-gen` skill for
    `arkcli +gen`; do not hardcode flags here.
@@ -42,9 +54,9 @@ configuration; this workspace never configures it.
    put credential values in prompts, shell arguments, logs or repository files.
    If no secure runtime authentication mechanism is established, stay
    prompt-only and report the missing configuration; do not request secrets.
-4. **Multiple available**: prefer ark-mcp for ordinary generation requests
+4. **Multiple available**: prefer the compatible connected MCP for ordinary generation requests
    (structured submit/get/cancel and durable artifacts). Use arkcli when the
-   user names it or ark-mcp cannot do the job. An explicit direct HTTP request
+   user names it or the selected MCP cannot do the job. An explicit direct HTTP request
    selects `curl`; it is never an automatic fallback.
 5. **No usable selected transport**: stay prompt-only, say generation was not
    attempted, and describe the missing transport or runtime configuration.
@@ -130,9 +142,8 @@ supported settings and final inspection.
 
 Report task id, status, and the result reference in chat. Save nothing by
 default. On explicit request, write a provenance record to
-`projects/<project>/generations/<asset-stem>.md` with transport (`ark-mcp`,
-`arkcli` or `curl`), model, provider task or request identifier when available,
-date, and the prompt file. Never store signed URLs,
+`projects/<project>/generations/<asset-stem>.md` with the actual transport/connection, model, provider task or request identifier when available,
+date, and the prompt file. Keep historical transport labels intact. Never store signed URLs,
 keys, or account data. Download media only when asked.
 
 A moderation rejection is evidence to diagnose. Revise only legitimately,

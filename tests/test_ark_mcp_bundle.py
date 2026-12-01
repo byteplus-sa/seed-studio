@@ -8,10 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 class ArkMcpGlobalSkillTests(unittest.TestCase):
     def test_workspace_does_not_shadow_the_global_skill(self):
         for directory in (".agents", ".claude", ".trae", ".codex", ".opencode"):
-            path = ROOT / directory / "skills/ark-mcp"
-            with self.subTest(path=path.relative_to(ROOT)):
-                self.assertFalse(path.exists())
-                self.assertFalse(path.is_symlink())
+            for name in ("seed-mcp", "ark-mcp"):
+                path = ROOT / directory / "skills" / name
+                with self.subTest(path=path.relative_to(ROOT)):
+                    self.assertFalse(path.exists())
+                    self.assertFalse(path.is_symlink())
 
     def test_local_metadata_does_not_claim_the_global_bundle(self):
         for relative in ("skills-lock.json", ".agents/catalog/skills.json"):
@@ -32,6 +33,7 @@ class ArkMcpGlobalSkillTests(unittest.TestCase):
         for relative in ("AGENTS.md", "README.md"):
             with self.subTest(path=relative):
                 text = " ".join((ROOT / relative).read_text().split())
+                self.assertIn("~/.agents/skills/seed-mcp/SKILL.md", text)
                 self.assertIn("~/.agents/skills/ark-mcp/SKILL.md", text)
                 self.assertIn("Repository contracts remain authoritative", text)
                 self.assertIn("If the global skill is missing", text)

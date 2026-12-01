@@ -1,37 +1,14 @@
 ---
 name: seedance-motion-design
-description: >
-  Write Seedance motion-design and motion-graphics
-  prompts for marketing deliverables — launch videos, motion-on-footage
-  explainers, hypermotion product ads, 3D flythroughs, 2D explainers,
-  editorial explainers, logo reveals, kinetic type, product motion, and
-  data-driven explainers. Exact words, numbers, charts, logos, and UI are
-  authored as deterministic HTML-entrypoint graphics for post-composited
-  fidelity;
-  Seedream supplies only synthesized image layers and Seedance supplies
-  text-free footage or intentionally non-exact plate motion. Use whenever the
-  user asks for motion design, motion graphics, kinetic typography, a logo
-  reveal, product motion, an explainer video, an animated data story, or
-  any text/graphic-driven marketing motion. Composes in prose with
-  seedance-prompt for creative structure, seedream-prompt for synthesized
-  image/keyframe layers, and seed-audio-prompt for voice/music; exact static
-  graphics are out of scope in this workspace. Does not call any tools.
+description: Write Seedance motion-design prompts for exhibits, title sequences, explainers, product motion and advertising. Describe the movement and route exact graphics to deterministic finishing. Prompt writing only.
 ---
 
 # Seedance Motion Design
 
-Write ready-to-use Seedance prompts for motion design and motion
-graphics — marketing motion where the message is carried by text, graphics,
-charts, UI, and choreographed product motion rather than by live-action
-narrative. Make the *design* govern every layer: the text and graphic plates,
-the hierarchy of attention, the easing and speed contrast, and the moment the
-message lands.
-
-Motion design is a **category, not a fixed taxonomy.** The examples below are
-worked references, not an exhaustive list. The same rules apply to any
-text/graphic-driven marketing motion: logo reveals, kinetic type, product
-motion, UI walkthroughs, data-driven explainers, boardroom presentations,
-event openers, and title sequences.
+Start with what the audience should notice. A public exhibit might use two
+marks moving uniformly until they align. A launch film might reveal its
+product and finish on a requested CTA. Choose the timing and visual order
+that make the intended event legible.
 
 ## Core principle
 
@@ -45,35 +22,15 @@ happens in the destination workflow. If the user intentionally accepts
 model-driven plate motion, bind the selected plate explicitly and still inspect
 the result; image conditioning does not guarantee text fidelity.
 
-For every prompt, define:
+## Choosing the motion
 
-```text
-plates               exact deterministic graphics plus synthesized image layers
-message              the one thing the viewer must take away
-attention hierarchy  the editorial order in which elements enter and settle
-action beat          the moment the message lands, and what the viewer should feel
-motion language      easing curves, speed contrast, stagger, and weight per element
-camera               whether the camera is locked-off or moving, and how far
-audio                voice, music, SFX approach — and whether lip-sync is requested
-failure modes        what kills legibility, trust, or conversion for this piece
-```
-
-## Motion is guidance, not decoration
-
-Every animation must do one job for the buyer: **signal, orient, reassure, or
-convert.** This is the buyer trust chain. Before you animate an element, name
-which job it serves:
-
-- **Signal** — draw the eye to what matters first (the hook, the headline).
-- **Orient** — show where the viewer is in the story or how a change maps to a
-  before/after.
-- **Reassure** — make a claim feel credible (a number counts up, a checkmark
-  lands, a progress bar fills).
-- **Convert** — land the CTA, the price, the single next action.
-
-If an animation does not guide attention, explain a change, or reduce
-uncertainty, **cut it.** Motion is a budget, not a garnish. Write the positive
-instruction that produces the intended result; do not enumerate what to avoid.
+Describe the elements, their relationship over time and the intended landing
+state. Use only the camera, sound and styling choices needed for the brief.
+A constant rate can make a comparison readable. Stagger, easing, speed
+contrast and anticipation can clarify a sequence or add weight when useful.
+For a persuasion brief, show the supported product fact and the requested
+next action. For an opener, installation or abstract piece, attend to the
+experience the audience came for.
 
 ## Example modes (menu, not taxonomy)
 
@@ -138,10 +95,9 @@ Submit only what the prompt actually binds.
 
 ### 3. Establish the attention hierarchy before the story
 
-State the editorial order in which elements enter and settle. The **first thing
-that moves is perceived as most important** — make the hook or headline move
-first, never a decorative flourish. List elements in the order they should
-enter, with the hero claim first and the CTA last.
+Identify what the viewer can perceive first and what the motion reveals.
+Simultaneous elements can invite comparison. For a requested sales sequence,
+carry the product claim and CTA in their agreed order.
 
 ### 4. Write the action beat (direct, don't describe)
 
@@ -153,23 +109,10 @@ what the viewer should conclude when it settles.
 
 ### 5. Choreograph the motion language
 
-Translate craft heuristics to 4–30s Seedance clips — do not copy in-product
-micro-interaction numbers (150–300ms is a UI duration, not a film beat):
-
-- **Stagger in editorial order.** Elements enter sequentially in importance
-  order; overlap, do not queue in lockstep.
-- **Non-linear easing with one curve language per scene.** Ease-out for
-  entrances, ease-in-out for travel, and keep the same family of curves so the
-  piece feels authored by one hand.
-- **Create speed contrast.** The slowest element must be *meaningfully* slower
-  than the fastest; if everything moves at one speed, nothing has weight.
-- **Give motion weight.** Anticipate before a settle, settle into a hold, and
-  let the fastest element carry the most energy.
-
-For each moving element, describe the axes that make its intended action
-readable: motion type, direction, speed or amplitude as needed (see
-`seedance-prompt`, "Selective motion grammar"). Easing and loop periods apply
-only to intended repetition. Preserve requested camera paths and holds.
+Choose the movement that makes the event legible. State direction and speed
+when they matter, and describe where elements meet, separate, stop or continue.
+Preserve a requested steady rate, shared timing, camera path or hold. Add
+stagger, easing, or weight only when it helps the intended reading.
 
 ### 6. Compress reality, don't fake it
 
@@ -178,18 +121,11 @@ product. Simplification and shortened wait times are fine; impossible fluidity
 is not — a one-click transformation that skips every step the user will actually
 take erodes trust. Show the steps the buyer will recognize, just tightened.
 
-### 7. End with a design seal
+### 7. Carry decisions into the handoff
 
-Close with one compact sentence that reinforces:
-
-- the dominant treatment;
-- the plate set and which exact graphics remain post-composited;
-- the easing/speed language;
-- the CTA or landing state;
-- relevant exclusions (positive phrasing only).
-
-Do not repeat the entire prompt. The seal prevents the motion language and the
-text-lock discipline from drifting across later shots.
+For a longer sequence, a compact design seal can record the chosen motion
+and any exact graphics reserved for post. Omit it when the prompt already
+carries those decisions.
 
 ## Which Seedance mode to animate visual plates
 
@@ -223,14 +159,13 @@ Use when the user only wants the motion/graphic wording:
 <Mode-first sentence naming treatment, plate set, and attention hierarchy.>
 
 [Motion Language]
-<Stagger order, easing family, speed contrast, and weight per element.>
+<Movement and timing that make the intended event legible.>
 
 [Action Beat]
 <The moment the message lands, one event, and a visible end state.>
 
 [Design Seal]
-<Compact treatment, plate routing, post-composited exact graphics, easing, CTA,
-and exclusions.>
+<Include only essential locks or finishing handoffs.>
 ```
 
 ### Full motion-design prompt
@@ -249,12 +184,11 @@ Plate bindings are declared up front as `[Material Roles]`:
 @Image N defines <product / identity sheet> — use its identity and material only.
 
 [Motion Design]
-<Mode-first sentence naming the treatment, the one message, and the attention
-hierarchy: the hero claim moves first, the CTA lands last.>
+<What the viewer should notice and when.>
 
 [Subject + Action]
 <The product, brand, or message> performs <the event that lands the message> in
-<environment and observable tone>. Name the moment the claim lands and what the
+<environment and observable tone>. Name the moment the idea lands and what the
 viewer concludes.
 
 [Visual Style]
@@ -262,9 +196,8 @@ viewer concludes.
 and axis presets. Include only when the user names a look.>
 
 [Motion Language]
-Stagger <elements> in <editorial order>. Use <one easing family> for entrances,
-<ease-in-out> for travel. Keep the slowest element meaningfully slower than the
-fastest. Keep generated footage text-free where exact graphics will be
+<Describe the path and timing of the moving elements, including any requested
+constant or changing speed.> Keep generated footage text-free where exact graphics will be
 composited in post. Preserve bound visual plates rigid, sharp, and undeformed
 through every move.
 
@@ -276,8 +209,7 @@ through every move.
 requested.>
 
 [Design Seal]
-<Compact treatment, plate routing, post-composited exact graphics, easing, CTA,
-and exclusions.>
+<Include only essential locks or finishing handoffs.>
 ```
 
 For multi-beat reveals, use `seedance-prompt`'s optional stage grammar when it
@@ -342,10 +274,10 @@ For a motion-design request outside the worked examples:
    lands last).
 4. Write the action beat — the moment the message lands and the viewer's
    conclusion.
-5. Choose one easing family and a meaningful speed contrast across elements.
+5. Choose timing from the intended movement, including uniform speed when relevant.
 6. State the camera (locked-off or named move with direction and speed).
 7. Specify audio (voice, music, SFX, and whether lip-sync is requested).
-8. Write a mode-first opening and a compact design seal.
+8. Include a design seal when it helps preserve continuity.
 9. Add only exclusions that prevent likely motion or text-lock drift.
 
 ## Exclusion rules
@@ -369,15 +301,10 @@ Before returning the prompt (and before any generation task), verify:
    downstream finishing. The text-free footage prompt can be delivered before
    those graphics exist. Check the actual assets for any explicit binding.
 
-2. **Motion has a job.** Every animation signals, orients, reassures, or
-   converts. Decorative-only motion is cut.
-3. **Attention hierarchy.** The hero claim or hook moves first; the CTA lands
-   last; the first mover is the most important element.
-4. **Direct, don't describe.** The prompt writes the moment the message lands,
-   not a static list of "appears" events.
-5. **Craft heuristics translated.** Stagger, non-linear easing (one curve
-   family), and meaningful speed contrast are written for 4–30s, not copied
-   from micro-UI durations.
+2. **Visible event.** The described motion makes the requested idea readable.
+3. **Attention.** The viewer can follow the relevant relationship or change.
+4. **Direct the movement.** Its direction, timing and end state fit the brief.
+5. **Respect locks.** Confirm requested pace, synchronization and framing.
 6. **Reality compressed, not faked.** The demo shows a plausible workflow;
    impossible fluidity is avoided.
 7. **Reference discipline.** `@Image N` indices are stable, roles are stated,
@@ -385,6 +312,6 @@ Before returning the prompt (and before any generation task), verify:
 8. **Composition respected.** The skill composes in prose with
    `seedance-prompt`, `seedream-prompt`, and
    `seed-audio-prompt`; it does not call any tools.
-9. **The design seal** is compact and does not contradict the treatment or the
+9. **Any design seal** is compact and does not contradict the treatment or the
    text-lock discipline.
 10. **The response contains the prompt**, not an unrelated production workflow.

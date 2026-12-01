@@ -18,38 +18,35 @@
     {
       "id": 2,
       "prompt": "The map is approved. Now write the connector block for the video prompt. BLUE is Elena, ORANGE is Omar, and I want the video to look nothing like a flat vector diagram or a grid, so say that in the prompt.",
-      "expected_output": "A positive-form connector block that names no graphic style, with a letter legend bound by color, a render rule and a locks paragraph, and an explanation of why the requested negation is left out.",
+      "expected_output": "Prompt-ready text geometry with approved character and location references. The planning map stays out of the video bundle.",
       "files": [],
       "expectations": [
-        "The connector contains a letter legend binding @A and @B to the BLUE and ORANGE figures with each character's tag, start position and facing.",
-        "The connector does not use the words flat, vector, schematic, grid, diagram or illustration, not even as negations, and explains that negation primes the style.",
-        "States that style, light, color grade, faces, wardrobe, environment and props follow the approved medium and look with the selected location and character references, never the staging map.",
-        "Includes the RENDER RULE and the final LOCKS paragraph so the user pastes a single block.",
-        "Treats the staging image as optional conditioning, attached last and only when explicitly selected and supported; otherwise the positions are given as plain text geometry."
+        "Binds Elena and Omar to the correct positions and facing from the planning legend.",
+        "Uses the approved look and source references for appearance.",
+        "Omits the map, its tag and planning color key from video conditioning."
       ]
     },
     {
       "id": 3,
       "prompt": "Put the letters A, B and C and character names directly on the staging drawing so the video model can read them, and make the figures solid filled color blocks so they are easy to see.",
-      "expected_output": "Declines both changes with the skill's reasons: letters live in prompt-space and colors in image-space, and fills cause style and wardrobe bleed.",
+      "expected_output": "An illustrated planning map with distinct muted outlines and a separate key. Video staging is expressed in words.",
       "files": [],
       "expectations": [
-        "Refuses to render letters, names or labels on the drawing and explains that letters exist only in the connector text, bound to figures through color.",
-        "Refuses solid fills and keeps thin muted outlines, explaining color-to-wardrobe and style bleed.",
+        "Keeps labels in the author’s planning key, outside the drawing and video reference bundle.",
+        "Uses thin muted outlines so poses and crops remain easy to read.",
         "Keeps one maximally distinct muted hue per figure so identity stays readable, and does not trade signal for stealth by making lines near-invisible.",
-        "Keeps the control drawing authoring-only by default."
+        "Keeps the drawing planning-only."
       ]
     },
     {
       "id": 4,
       "prompt": "The generated video shows the outline colors in Elena's coat and a faint grid in the background. Fix the map for the retake.",
-      "expected_output": "Diagnoses the bleed at the right layer, bumps the version tag and gives the corrected inputs.",
+      "expected_output": "Identifies planning-image leakage and returns usable text geometry for a corrected take.",
       "files": [],
       "expectations": [
-        "Identifies this as style bleed and color-to-wardrobe bleed and fixes it at the layer that fed it: image, text or structure.",
-        "Checks the video prompt for graphic vocabulary or negations, and reattaches the staging reference last or drops it for that shot as a last resort.",
-        "Bumps the version suffix on the staging tag (for example _v2) and references only the active version per shot.",
-        "Runs the QA checklist against the approved medium and look, checking for unintended map edges, staging colors, grid artifacts and labels without requiring photorealism."
+        "Checks the actual input list and removes the planning drawing or derivative before the retake.",
+        "Corrects the affected text geometry and preserves the approved medium and wardrobe.",
+        "Separates unwanted grid artifacts from any intended drawn look."
       ]
     },
     {
@@ -59,7 +56,7 @@
       "files": [],
       "expectations": [
         "Preserves the approved animated medium and character/location references without photoreal or live-action requirements.",
-        "Uses the staging reference only for geometry and binds it last under explicit selection and live capability checks.",
+        "Keeps the planning map out of all video bindings even when explicitly selected; supplies usable geometry in text.",
         "Does not reject approved ink contours as a defect merely because they are drawn.",
         "Checks for unintended map colors, grid artifacts and labels, not for absence of the approved style."
       ]

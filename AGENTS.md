@@ -23,7 +23,7 @@ automatic self-updates; keep it outside automated sync allowlists.
 This workspace produces copy-paste prompt blocks. By default the user pastes
 them into Lumina or another Seed-model UI, where generation happens. When the
 user requests generation or a deliverable requiring generated Seed media,
-and a usable `ark-mcp` or `arkcli` is connected, or the user explicitly requests
+and a usable Seed MCP, legacy Ark MCP or `arkcli` is connected, or the user explicitly requests
 direct HTTP/curl with an established secure runtime configuration, follow
 [Generation transport](.agents/contracts/generation-transport.md): show the exact
 prompt, confirm each submit, use one transport per job. With no usable selected
@@ -139,8 +139,9 @@ simultaneous contradictions for clarification without imposing recipe purity.
 
 ## Skills and orchestration
 
-Ark MCP usage guidance comes from the global skill at
-`~/.agents/skills/ark-mcp/SKILL.md`; no project-local copy or alias is shipped.
+Hosted Seed MCP guidance lives in `~/.agents/skills/seed-mcp/SKILL.md`.
+For a legacy Ark MCP connection use `~/.agents/skills/ark-mcp/SKILL.md`.
+Detect the offered discovery and operation tools on the selected connection.
 Repository contracts remain authoritative for generation scope, review,
 model selection and persistence. If the global skill is missing, report it
 and use live MCP tool schemas and official documentation; do not recreate
@@ -154,7 +155,7 @@ sequences the prompt leaves.
 
 This workspace ships prompt-composition skills only, plus the maintenance-only
 `sync-skills` skill, which runs on explicit request. Generation is a transport
-contract, not a skill: it uses the user's connected `ark-mcp` or `arkcli`, or
+contract, not a skill: it uses the user's connected Seed MCP, legacy Ark MCP or `arkcli`, or
 explicitly requested direct HTTP/curl with existing runtime authentication.
 Prompt leaves and `template-factory` produce prompts; the calling agent owns
 authorized submission and media production. No installed media-processing

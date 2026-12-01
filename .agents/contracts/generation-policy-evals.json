@@ -114,6 +114,30 @@
         "Deliver the card with verified input limits and creative direction; omit the optional cost note or label pricing unknown.",
         "Do not block on a price lookup, estimate or financial approval, and do not submit."
       ]
+    },
+    {
+      "name": "hosted_custom_connection",
+      "input": "For a new video request only the configured studio connection advertises ark_list_models, seedance_create_task and gen_task_get. The requested exact model and Draft controls match the verified binding.",
+      "expected": [
+        "Discover with ark_list_models on studio and inspect the operation schema.",
+        "Show the exact model and package and wait for confirmation before submission."
+      ]
+    },
+    {
+      "name": "legacy_connection",
+      "input": "Only a legacy connection advertises ark_job_capabilities and matching submission and polling operations.",
+      "expected": [
+        "Use capabilities and live schemas on that connection.",
+        "Preserve the selected exact model and native Draft requirements."
+      ]
+    },
+    {
+      "name": "discovery_without_submission",
+      "input": "One MCP offers a model catalog only. An unrelated server has a similarly named create tool. No other selected transport is available.",
+      "expected": [
+        "Leave the operation unresolved, keep the prompt usable and identify the missing binding.",
+        "Do not combine connections, silently change models, submit, or claim entitlement."
+      ]
     }
   ]
 }

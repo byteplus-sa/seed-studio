@@ -1,8 +1,9 @@
 # Visual Signifiers
 
 Read [the entrypoint](../SKILL.md). Use this reference to dress settings,
-props and wardrobe so an episode reads as Filipino without any legible
-signage or real brand.
+props and wardrobe with details that belong to the selected setting and people.
+The examples are options for an invented story. Keep the supplied identity,
+wardrobe and local context when they differ.
 
 ## Settings
 
@@ -43,9 +44,7 @@ wrist or neck throughout.
 
 ## Look
 
-- Teleserye warmth: motivated practical light, warm homes, cool-gold mansions,
-  rain or night for heartbreak.
-- Micro-drama punch: saturated color, tight close-ups, a push-in on the slap, a
-  whip to the reaction, a held final close-up.
-- Keep all generated footage free of on-screen text; titles and the
-  "ABANGAN..." card are added in post.
+Choose the visual treatment from the story and requested medium. A selected
+teleserye treatment can use warm practical light or a held reaction.
+Honour an observational, wordless or closed-ending brief equally. Titles,
+subtitles and continuation cards belong in post when requested.
