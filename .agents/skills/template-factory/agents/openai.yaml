@@ -1,4 +1,4 @@
 interface:
   display_name: "Template Factory"
-  short_description: "Reverse-engineer a reference video into Seedance, Seedream element, and storyboard prompts"
-  default_prompt: "Use $template-factory to turn this reference video into a prompt package."
+  short_description: "Direct reference or explicit storyboard"
+  default_prompt: "Use $template-factory to prepare prompt-only adaptation inputs. Use direct video reference by default or storyboard when requested. Keep uploads, generation and production state outside this skill."

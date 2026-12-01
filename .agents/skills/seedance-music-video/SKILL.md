@@ -452,8 +452,8 @@ only a scoped change. A summary is optional and never an additional style lock.
 This skill owns the music-video layer: format, song map, beat contract, audio
 contract, and brief-derived treatment. Other axes belong to their owning preset skills — see
 the canonical axis→skill table in `.agents/contracts/seedance-reference.md` (including
-`seed-audio-prompt` for an original music or vocal master, and `template-factory`
-for storyboard prompts). Keep the returned prompt package focused on the requested
+`seed-audio-prompt` for an original music or vocal master, and `seedream-storyboard`
+for explicitly requested storyboard prompts). Keep the returned prompt package focused on the requested
 direction and workflow. Never let two skills fight:
 
 **Guardrail:** the brief supplies palette, lighting and camera intent. Compose

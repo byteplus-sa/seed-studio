@@ -96,7 +96,7 @@ simultaneous contradictions for clarification without imposing recipe purity.
 | Brief shaping | `brief-intake` |
 | Requested shot list, coverage or dynamic camera and light plan | `seedance-shot-design` |
 | Named visual-effect recipes and effect menu | `seedance-effects-studio` |
-| Reference-video reverse engineering (breakdown → element, storyboard, Seedance prompts) | `template-factory` |
+| Reference-led adaptation prompts, direct reference by default or explicit storyboard | `template-factory` |
 | Storyboard panel and grid prompts | `seedream-storyboard` |
 | Motion recast of a source clip (new cast and world, same motion) | `seedance-motion-recast` |
 | Object swap in existing footage (one character, outfit, product, prop or location) | `seedance-object-swap` |
@@ -138,7 +138,7 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 One skill provides one capability. Leaf skills remain independently usable;
 composition hints are prose, not directives to load siblings. Load only the
 specialists needed for the current request. `template-factory` is this
-workspace's declared orchestrator for reference-video reverse engineering; it
+workspace's declared orchestrator for reference-led adaptation prompts; it
 sequences the prompt leaves.
 
 This workspace ships prompt-composition skills only, plus the maintenance-only

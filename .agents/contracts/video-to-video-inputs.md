@@ -9,6 +9,8 @@ The calling agent owns authorized execution under
 [generation transport](generation-transport.md) and the root permissions;
 this contract does not expand a leaf's prompt-only boundary.
 
+Template Factory direct-reference adaptations also use this contract. Source rights, selection, approved derivatives and the full simultaneous input combination must be verified before dependent assets or submission.
+
 - [Human likeness: Virtual Portrait assets](#human-likeness-virtual-portrait-assets)
 - [Source footage](#source-footage)
 - [Audio preservation](#audio-preservation)

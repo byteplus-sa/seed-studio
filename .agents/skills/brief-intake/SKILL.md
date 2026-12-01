@@ -1,15 +1,6 @@
 ---
 name: brief-intake
-description: >
-  Shape a creative brief around the intended audience reaction, central visual
-  idea, and practical constraints. Derive applicable directing choices with
-  reasons; offer two distinct treatments during exploration or a compact
-  proposal when direction is settled. Confirm only decisions that need a lock.
-  When the brief cites real brand video ads or other footage for visual or motion
-  inspiration, record that reference and hand off to template-factory for
-  analysis (agent video pass, or local frame extraction when the video cannot be
-  watched) — do not treat scripts or article text as the reference. Use for a
-  new project or a scoped brief revision. Never generates media.
+description: Shape creative briefs and confirmed choices. Use for new projects or scoped revisions; hand off reference inspection and authorized adaptations. Never generates media.
 ---
 
 # Brief Intake
@@ -51,8 +42,9 @@ this skill does not fetch or analyze media. Downstream work needs media the
 reviewer can actually inspect, preferably a decodable local copy. Prefer an
 **agent video pass** when the client can watch it, or **local frame extraction**
 (`ffmpeg`/`ffprobe`) read as images, with measured timing and timestamped
-evidence. Route full reverse-engineering through `template-factory`; a lighter
-visual pass uses the same evidence requirements.
+evidence. Inspiration-only use stays inspection-only. Route authorized
+adaptation prompts through `template-factory`, using direct reference by
+default or storyboard on explicit request, with no uploads or generation.
 
 When native perception is insufficient, the caller may use an available
 capable analysis tool under the user's privacy and offline constraints.

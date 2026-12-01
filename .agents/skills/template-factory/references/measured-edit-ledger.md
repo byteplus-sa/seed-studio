@@ -2,9 +2,9 @@
 
 Use this optional analysis record when the user wants the reference's edit
 structure rebuilt with new content, or a correction must preserve cut timing.
-It supplements the normal breakdown; it does not replace the schema or add a
-required stage. Return it in chat and save only on request. Keep it outside
-`analysis.json`, whose schema has no ledger fields.
+It supplements source inspection without adding a required stage or JSON
+schema. Return it in chat and save only on request. Preserve historical
+analysis records rather than migrating them into this optional note.
 
 Adapted from the planning ideas in upstream [PR #38](https://github.com/byteplus-sa/ark-director/pull/38),
 including its generic cleanup in [PR #42](https://github.com/byteplus-sa/ark-director/pull/42)
@@ -23,7 +23,7 @@ across them before merging the full timeline.
 
 | Field | Record |
 | --- | --- |
-| Shot key | Match `shots[].index`; never associate revisions by row position |
+| Shot key | Stable source scene or shot identifier; never associate revisions by row position |
 | Interval | Start inclusive, end exclusive, duration and source time origin |
 | Entry | Hard cut, dissolve, whip, continuous, or unresolved; cite the observed evidence |
 | Cut driver | Beat, speech, action, none or unknown; distinguish observation from inference |
@@ -52,7 +52,7 @@ package without inventing a graphics prompt.
 | Change a cut boundary | Both neighboring shot durations, action continuity and any sound crossing it |
 | Change dialogue | Speech timing and dependent cuts; the old rhythm cannot be assumed to fit new words |
 | Change caption copy only | The separate post-copy note and its timing; preserve unaffected picture prompts |
-| Split or merge shots | Assign new shot keys, update dependent element shot lists and motion records, then revalidate the breakdown |
+| Split or merge shots | Assign new shot keys, update dependent element and motion notes, then recheck measured coverage |
 
 Record the locked decisions, delta, affected shot keys and acceptance criteria.
 Re-present changed approved timing before dependent prompts use it. Unaffected

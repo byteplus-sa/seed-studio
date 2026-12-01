@@ -39,14 +39,14 @@ class SeedanceFamilyEvidenceTests(unittest.TestCase):
         self.assertIn("conform", text)
         self.assertIn("not a grade", text)
 
-    def test_slot_mapping_has_no_camera_move_cap(self):
-        text = self.text("template-factory/references/slot-mapping.md")
+    def test_factory_handoff_has_no_camera_move_cap(self):
+        text = self.text("template-factory/SKILL.md")
         self.assertNotIn("≤2 moves per shot", text)
         self.assertIn("`seedance-prompt`", text)
         self.assertIn("compatible", text)
 
-    def test_slot_mapping_keeps_all_storyboard_panels_planning_only(self):
-        text = self.text("template-factory/references/slot-mapping.md")
+    def test_factory_handoff_keeps_all_storyboard_panels_planning_only(self):
+        text = self.text("template-factory/SKILL.md")
         self.assertNotIn("explicitly selected production panel", text)
         self.assertIn("planning-only", text)
         self.assertIn("independently selected", text)

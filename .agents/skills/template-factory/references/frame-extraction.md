@@ -16,7 +16,7 @@ command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null \
 
 Also verify that the host can inspect images. If extraction or image
 perception is unavailable, use another permitted capable route from the
-skill's input table; never infer picture content from file metadata.
+skill's evidence policy; never infer picture content from file metadata.
 
 ## Procedure
 
@@ -153,6 +153,6 @@ frame-by-frame review.
 - **Audio cannot be heard from frames.** Check actual auditory capability
   separately per [audio evidence](audio-analysis.md). A permitted audio tool
   or documented human listening may fill the gap; a transcript alone does
-  not verify soundscape. Without evidence, use `mode: "unverified"`, null
-  music and dialogue, empty sfx, and unverified shot audio. Keep the package
+  not verify soundscape. Without evidence, mark sound descriptions unverified
+  instead of inventing music, dialogue, effects or silence. Keep the package
   audio-unverified and continue visual work without guessing.

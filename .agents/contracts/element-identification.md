@@ -94,25 +94,23 @@ details.
 
 ## Reference footage and brand-ad inspiration
 
-When the brief cites a real brand video ad or other footage for visual or motion
-inspiration (as distinct from locking a logo/packshot still):
+Obtain decodable media and inspect timestamped frames, adjacent frames or
+playback before borrowing visual or motion choices. Transcripts, scripts and
+articles are not picture evidence; sound requires actual auditory perception
+or documented human listening. Keep uninspected ranges unresolved and respect
+privacy and explicit offline constraints.
 
-1. **Obtain a watchable copy.** Ask the user for a local file, or a direct link
-   the user can open. This workspace does not upload media.
-2. **Analyze in one of two modes.** Run an **agent video pass** when the client
-   can watch the video; otherwise extract frames locally (`ffmpeg`/`ffprobe`)
-   and read them as images — the normal case. Never claim to have watched
-   footage you could not access; sampled motion and audio stay inferences.
-3. **Do not treat transcripts, scripts, or marketing write-ups as the
-   reference.** They may supplement dialogue or claims after the video is
-   inspected, but they do not establish shot grammar, motion, or composition.
-4. **Route** full reverse-engineering (breakdown → recipe → optional remake)
-   through `template-factory`; a lighter “what is this ad doing visually?” pass
-   uses the same two analysis modes.
+Inspiration-only footage stays on the inspection path. Translate observations
+into original direction without binding the source or its frames. Route an
+authorized adaptation or remake to `template-factory`: direct source-video
+reference by default, storyboard only on explicit request. Before dependent
+assets, verify rights, selection and the complete simultaneous input combination.
+Unknown rights do not authorize source conditioning or a silent mode switch.
 
-Inspiration footage is analysis/reference media, not automatic canon. Brand
-still acquisition above still governs logos and packshots used as locked
-elements.
+Source footage defines only its selected timing, motion or staging role, not
+automatic canon. Brand acquisition still governs locked logos and packshots.
+Boards and their derivatives remain planning-only. Preserve source masters;
+only separately approved derivatives may change source spans or formatting.
 
 ## Reference eligibility
 

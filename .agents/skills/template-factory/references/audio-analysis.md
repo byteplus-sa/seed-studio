@@ -41,11 +41,11 @@ of soundscape perception. Transcription and separation may assist when needed;
 verify consequential words and timing against listening evidence. Do not
 install or invoke them automatically.
 
-## Record evidence without changing the breakdown schema
+## Record evidence as optional notes
 
 Return a concise companion note in chat; save `audio-analysis.md` only when
-saved drafts are requested. Do not add these fields to `analysis.json`, whose
-local v1.0 schema remains unchanged.
+saved drafts are requested. No template-analysis JSON schema is required.
+Preserve historical evidence and its original format without migration.
 
 | Field | Required evidence |
 | --- | --- |
@@ -77,10 +77,9 @@ to rename its method. Never store credentials or signed URLs in notes.
 ## Unknowns and handoff
 
 When no permitted reviewer can hear the soundtrack, keep sound identity and
-reusable audio grammar unresolved. In the breakdown use `audio.mode:
-"unverified"`, null music and dialogue, empty `sfx`, and `"unverified"` for
-each unsupported shot audio description. Keep stream status `present` when
-decodable audio exists but listening is unavailable.
+audio direction unresolved. Mark every unsupported sound description unverified.
+Keep stream status `present` when decodable audio exists but listening is
+unavailable; do not infer silence from absent evidence.
 
 Partial notes may support specific attributed observations; the remaining
 soundtrack stays unverified. An untimed transcript supplies words, not their
@@ -88,5 +87,5 @@ timing or the surrounding music and effects. Never infer that a visible
 event caused a sound just because it coincides with an accent.
 
 Continue visual analysis without inventing sound or treating silence as a
-default. Carry only verified reusable sound grammar into a recipe. Audio
+default. Carry only verified sound direction into a prompt handoff. Audio
 generation and exact-source audio reuse remain separate authorized operations.
