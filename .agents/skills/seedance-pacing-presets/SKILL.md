@@ -224,7 +224,7 @@ beat that lands (the crate impact), gives each ramp a timestamp and an end
 state, and stays within a natural 12-second duration. It composes with
 `seedance-prompt` scene staging for multi-stage scenes, with
 `seedance-camera-presets` for the camera treatment, and with
-`template-factory` storyboard prompts when the scene needs an approved shot
+`seedream-storyboard` prompts when the user requests a board for the shot
 list first; end-to-end production is out of scope in this workspace.
 
 ## Edge cases and guardrails
@@ -239,7 +239,7 @@ list first; end-to-end production is out of scope in this workspace.
   lost readability. Resolve incompatible directions with the user; do not
   remove moves, slow the action or add cuts just to meet a count.
 - **Pacing needs a shot list.** When the scene has multiple cuts, prefer an
-  approved shot list (storyboard prompts via `template-factory`) rather than
+  approved shot list (storyboard prompts via `seedream-storyboard` when requested) rather than
   one raw prompt. A montage without an ordered cut list lets the model cut or
   reorder arbitrarily.
 - **Long single-pass or supported extension for continuous seamless motion.**

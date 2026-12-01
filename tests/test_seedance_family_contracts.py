@@ -81,7 +81,7 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
         self.assert_factory_planning_handoff(delegate)
         for path in (
             "seedream-storyboard/SKILL.md",
-            "template-factory/references/slot-mapping.md",
+            "template-factory/SKILL.md",
         ):
             with self.subTest(path=path):
                 owner = self.text(path)

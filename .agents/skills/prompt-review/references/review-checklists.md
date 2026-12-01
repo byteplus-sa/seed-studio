@@ -606,6 +606,8 @@ and record why.
 ### Video-to-video inputs (swap, recast, restyle)
 
 Shared by the object swap items, the recast section and the restyle section.
+Template Factory direct-reference adaptations also use these checks, with the
+direct-upload precedence in the shared contract.
 Policy source: the
 [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 
@@ -617,12 +619,25 @@ V1. **Audio preservation (`v2v.audio_preservation`).** Keep acceptable native
     Check explicit silence, exact-source locks and any authorized edits against
     their scope; generation support does not prove exact passthrough. Preserve
     independent spans and audio tails, without automatic padding or truncation.
-    Check source eligibility under V2 before binding.
+    Check source eligibility under V2 before binding. Template Factory direct
+    uploads do not require stripping sound or excluding real people by default;
+    live destination restrictions and separate voice consent still apply.
 
 V2. **Identity eligibility (`v2v.virtual_portrait_identity`).** For each source
-    and target, check that an invented Virtual Portrait is eligible or that
-    a real performer has consent and a verified real-person route. Leave
-    unknown or rejected roles unresolved. Use binding positions in prompts.
+    and target, apply the
+    [Template Factory direct uploads precedence](../../../contracts/video-to-video-inputs.md#template-factory-direct-uploads)
+    when that route is selected. Direct image/video inputs, including real
+    people, are recommended as caller-owned uploads. Missing ACR, liveness or
+    asset registration is not a defect for this route. Confirm rights,
+    likeness/performance consent, live provider support and account entitlement
+    for the exact model, operation, destination and full input combination.
+    Future rollout is not current ModelArk support; blocked or unknown direct
+    inputs stay pending without automatic fallback, onboarding or bypass.
+    For explicitly selected separate asset workflows, check that an invented
+    Virtual Portrait is eligible or that a real performer has consent and a
+    verified authorized real-person asset route. Leave unknown or rejected
+    roles unresolved. Use binding positions in prompts. This manual review
+    neither uploads inputs nor authorizes generation or production state.
 
 V3. **Source rights.** The package notes the user's confirmed rights for the
     footage and the people in it. A missing confirmation is CRITICAL. Do not
@@ -735,8 +750,13 @@ Source skill: `seedance-prompt`
    explicit selection, current hashes and exact role support; extraction
    instructions do not change planning origin.
 
-9. **Face restriction.** No direct uploads of real human faces. Uses model outputs,
-   preset digital characters, or authorized real-person assets.
+9. **Face restriction.** Enforce the verified destination's real-person input
+   restrictions, not a family-wide prohibition. Template Factory direct uploads
+   follow V2 and the shared precedence; future rollout does not prove current
+   support. Where direct faces are prohibited or eligibility is unknown, leave
+   the input pending. Model outputs, preset digital characters or authorized
+   real-person assets require a separately selected eligible workflow, never
+   an automatic fallback or bypass.
 
 ### Task type declaration
 
@@ -953,6 +973,9 @@ Source skill: `seedance-vfx-prompt`
 ### Quality and constraints
 
 26. **NON-IP.** No recognizable real persons, no copyrighted characters, no brand logos.
+    For Template Factory direct uploads, apply V2's rights, consent and live
+    eligibility checks instead of the blanket real-person prohibition. This
+    exception does not waive provider, copyright or brand restrictions.
 
 27. **Face protection.** Preserve the selected medium and the source identity.
     Use skin texture and catchlights for a photoreal target. For an approved

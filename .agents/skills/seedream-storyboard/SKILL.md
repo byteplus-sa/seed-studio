@@ -269,5 +269,5 @@ prompts, and any image comes from the user's generation step.
 - Hand translated board staging and independently eligible reference notes
   to the caller for the selected Seedance adapter; boards themselves stay
   planning-only.
-- Inside a reference-video reverse-engineering package, `template-factory`
+- Inside an explicitly requested storyboard adaptation, `template-factory`
   authors the storyboard prompts; use this skill for standalone boards.

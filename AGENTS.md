@@ -47,6 +47,17 @@ and skills for these operations. Other generation approval, reference,
 security, and verification requirements still apply. Unrelated 3D, Blender,
 and deterministic graphics workflows remain out of scope.
 
+These caller permissions do not turn Template Factory into an execution
+workflow. It remains prompt-only, chat-first and save-on-request, with manual
+review only when invoked. Recommend caller-owned direct image/video uploads,
+including real people, under the
+[Template Factory direct-upload precedence](.agents/contracts/video-to-video-inputs.md#template-factory-direct-uploads).
+Do not automatically add ACR/liveness onboarding or asset registration.
+Consent, rights and live provider/account eligibility remain required; future
+rollout is not current ModelArk support. Blocked or unknown direct input stays
+pending without automatic fallback or bypass. Explicitly selected separate
+asset workflows retain their own policies.
+
 Preserve generated or supplied audio unchanged by default. Satisfactory native
 audio suffices for delivery; finalization alone does not authorize audio editing
 or require an FFmpeg pass. Do not suppress native audio to create post work.
@@ -79,7 +90,7 @@ Load only the contract relevant to the current request:
 | Requested performance plans, cue encoding and fictional action | [Performance direction](.agents/contracts/performance-direction.md) |
 | Canon, props, screens and reference roles | [Element identification](.agents/contracts/element-identification.md) |
 | Dialogue synchronization and assembly | [Audio-video alignment](.agents/contracts/audio-video-alignment.md) |
-| Source footage, Virtual Portrait identities and audio preservation for swap, recast and restyle | [Video-to-video inputs](.agents/contracts/video-to-video-inputs.md) |
+| Template Factory direct uploads; separate asset identities, source footage and audio preservation for swap, recast and restyle | [Video-to-video inputs](.agents/contracts/video-to-video-inputs.md) |
 | Explicit request to generate or submit a prompt | [Generation transport](.agents/contracts/generation-transport.md) |
 
 ## Routing
@@ -96,7 +107,7 @@ simultaneous contradictions for clarification without imposing recipe purity.
 | Brief shaping | `brief-intake` |
 | Requested shot list, coverage or dynamic camera and light plan | `seedance-shot-design` |
 | Named visual-effect recipes and effect menu | `seedance-effects-studio` |
-| Reference-video reverse engineering (breakdown → element, storyboard, Seedance prompts) | `template-factory` |
+| Reference-led adaptation prompts, direct reference by default or explicit storyboard | `template-factory` |
 | Storyboard panel and grid prompts | `seedream-storyboard` |
 | Motion recast of a source clip (new cast and world, same motion) | `seedance-motion-recast` |
 | Object swap in existing footage (one character, outfit, product, prop or location) | `seedance-object-swap` |
@@ -138,7 +149,7 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 One skill provides one capability. Leaf skills remain independently usable;
 composition hints are prose, not directives to load siblings. Load only the
 specialists needed for the current request. `template-factory` is this
-workspace's declared orchestrator for reference-video reverse engineering; it
+workspace's declared orchestrator for reference-led adaptation prompts; it
 sequences the prompt leaves.
 
 This workspace ships prompt-composition skills only, plus the maintenance-only
