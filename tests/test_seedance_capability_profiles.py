@@ -8,8 +8,8 @@ SKILLS = ROOT / ".agents/skills"
 PREVIEW_OWNERS = (
     "template-factory/SKILL.md",
     "seedance-effects-studio/SKILL.md",
-    "seedance-restyle/SKILL.md",
-    "seedance-object-swap/SKILL.md",
+    "seed-genjutsu/references/restyle.md",
+    "seed-genjutsu/references/object-swap.md",
     "ugc-motion-presets/references/execution-constraints.md",
     "seedance-fight-choreography/SKILL.md",
 )

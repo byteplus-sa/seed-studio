@@ -1,7 +1,7 @@
 import json
-from pathlib import Path
 import re
 import unittest
+from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -297,7 +297,10 @@ class CreativeDefaultsTests(unittest.TestCase):
 
     def test_sync_preserves_local_forks_and_metadata(self):
         script = self.text(".agents/skills/sync-skills/scripts/sync.sh")
-        allowlist = re.search(r'^ALLOWLIST="([^"]+)"', script, re.M).group(1).split()
+        match = re.search(r'^ALLOWLIST="([^"]+)"', script, re.MULTILINE)
+        if match is None:
+            self.fail("Sync allowlist is missing")
+        allowlist = match.group(1).split()
         for protected in [
             "acting-direction", "seedance-acting-console",
             "seedance-fight-choreography", "scene-craft", "blocking-map",
@@ -305,6 +308,7 @@ class CreativeDefaultsTests(unittest.TestCase):
             "seed-audio-commercial", "filipino-micro-drama", "seedream-prop-asset",
             "seedream-storyboard", "seedream-character-sheet-cleanup",
             "seedance-motion-recast", "seedance-object-swap", "seedance-restyle",
+            "seedance-vfx-prompt", "seed-genjutsu",
             "seedance-frame-break", "seedance-graybox-world",
             "seedance-effects-studio", "seedream-handcrafted-3d",
             "seedream-woodblock-poster", "seedream-character-outfit",

@@ -96,9 +96,12 @@ class SeedancePromptConsolidationTests(unittest.TestCase):
 
     def test_sync_allowlist_excludes_retired_and_local_generic_skill(self):
         text = (SKILLS / "sync-skills/scripts/sync.sh").read_text()
-        allowlist = re.search(r'^ALLOWLIST="([^"]+)"', text, re.MULTILINE).group(1).split()
+        match = re.search(r'^ALLOWLIST="([^"]+)"', text, re.MULTILINE)
+        if match is None:
+            self.fail("Sync allowlist is missing")
+        allowlist = match.group(1).split()
         self.assertEqual(len(allowlist), len(set(allowlist)))
-        self.assertEqual(len(allowlist), 19)
+        self.assertEqual(len(allowlist), 18)
         for name in (*RETIRED, "seedance-prompt"):
             self.assertNotIn(name, allowlist)
         self.assertIn("seedance-prompt-25-filipino", allowlist)
@@ -169,7 +172,7 @@ class SeedancePromptConsolidationTests(unittest.TestCase):
     def test_vfx_handoffs_keep_model_alternatives_unselected(self):
         for name in ("compact-legacy", "fidelity-and-continuity"):
             text = " ".join(
-                (SKILLS / f"seedance-vfx-prompt/references/{name}.md")
+                (SKILLS / f"seed-genjutsu/references/{name}.md")
                 .read_text().lower().split()
             )
             handoff = text.split("> **seedance 2.5 ", 1)[1]

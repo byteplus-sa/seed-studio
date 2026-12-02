@@ -45,6 +45,41 @@ Keep <visual content, motion, audio, and timing relationships that must not chan
 The target object **inherits every appearance, motion, occlusion, and exit** of
 the original object, including timing, duration, path, and speed changes.
 
+For character-class object swaps, the caller composes with the local
+[scene-image handoff](../../seed-genjutsu/references/scene-image.md).
+`scene_image_enabled: true` is a default-on workflow choice, not an API field;
+explicit off wins and other swap classes and VFX are unchanged. Original `@Video1`
+owns motion, camera and timing, `@Image1` target identity/anatomy/clothing,
+and `@Image2` selected generated scene appearance only, pending until actual
+inspection and selection. Additional target views start at `@Image3`; count
+the scene and all views with the video and verify image-stage inputs before
+dependent assets. Never turn the scene into `first_frame`, mask or motion
+authority. Preserve exact pins and surface conflicts; missing support or
+permission is unresolved, not an implicit off. This is a caller composition
+hint, not a directive to load or invoke another skill or authorize generation.
+
+Restyle and motion transfer use the separate
+[visual-reference handoff](../../seed-genjutsu/references/visual-reference.md)
+in that local source-edit bundle. Absent `scene_image_enabled` defaults true;
+explicit off, words-only or no-image-generation wins; no supplied image is
+not opt-out. Image-stage Image1 is the actual full source frame, with optional
+supplied style/identity/scene role refs as Image2+. Downstream supplied refs
+stay Image1..N, generated selected still follows as ImageN+1 or Image1 with
+no refs; the raw frame is not automatically included. Original video controls
+motion/camera/timing; restyle preserves people/place/layout, while motion
+requires explicit mappings and target anatomy/wardrobe precedence over donor.
+Missing refs use approved brief descriptions; unclear targets/canonical
+inputs stay pending without guessing. Return two prompts with separate
+inputs and a pending selected scene; still is appearance only, never
+first_frame, editing master, mask or motion. Intended image pin is
+`dola-seedream-5-5-261028`; preserve explicit pin conflicts and video pins.
+Both full combinations need evidence before dependent generation; unknown,
+unsupported or unavailable stays pending without downgrade or implicit off.
+Reuse needs matching selected-still dependencies and current evidence/hash;
+changed bindings require a new video Draft. Caller owns extraction, uploads,
+submits and QA, showing the exact prompt and confirming each submit.
+This is routing guidance, not sibling invocation, runtime or task state.
+
 ```
 [Edit Goal]
 Edit @Video 1. Change only <original object> to <target object>.
@@ -113,4 +148,4 @@ ambience, and visuals from @Video 1.
 
 For the full language-swap pattern (English ⇄ Chinese/Japanese, re-lip-sync with
 visuals locked), see the "Language swap / audio edit (re-lip-sync)" subsection
-of `seedance-vfx-prompt`.
+of `seed-genjutsu` (`vfx-edit` mode).

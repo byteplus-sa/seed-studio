@@ -424,7 +424,7 @@ once with unambiguous continuity is not. Preserve locked reveal timing.
 
 ## Seedance 2.5 edit (video-to-video)
 
-Source skills: `seedance-prompt` (editing) + `seedance-vfx-prompt` (2.5 section).
+Source skills: `seedance-prompt` (editing) + `seed-genjutsu/references/vfx-edit.md` (2.5 section).
 
 Apply "Universal — all prompts" first, then this section. Mark N/A any item
 whose feature is absent (no references → skip material mapping).
@@ -487,7 +487,7 @@ the same editing contract is valid. Settings require exact destination evidence.
 
 ### Object swap (only when one named element is replaced)
 
-Source skill: `seedance-object-swap`. Apply audio items 10-12 only to the
+Source skill: `seed-genjutsu/references/object-swap.md`. Apply audio items 10-12 only to the
 selected sound intent and verified operation. An unchanged native soundtrack
 is valid; silence and separate audio are not prerequisites (V1 below).
 
@@ -515,7 +515,7 @@ is valid; silence and separate audio are not prerequisites (V1 below).
 
 ## Seedance 2.5 recast (motion transfer)
 
-Source skill: `seedance-motion-recast`.
+Source skill: `seed-genjutsu/references/motion-recast.md`.
 
 Apply "Universal — all prompts" and the general Seedance 2.5 reference items
 first, then this section. A recast keeps the source clip's motion, camera path,
@@ -617,7 +617,7 @@ V4. **Exact source timing (swap, recast and restyle).** Preserve the fractional 
 
 ## Seedance 2.5 restyle
 
-Source skill: `seedance-restyle`.
+Source skill: `seed-genjutsu/references/restyle.md`.
 
 Apply "Universal — all prompts", the general Seedance 2.5 reference items and,
 for the edit route, Seedance 2.5 edit items 1, 2, 4 and 5. Edit item 3 is
@@ -827,7 +827,7 @@ Source skill: `seedance-prompt`
 
 ## Seedance VFX (video-to-video)
 
-Source skill: `seedance-vfx-prompt`
+Source skill: `seed-genjutsu/references/vfx-edit.md`
 
 ### Core principle
 

@@ -117,10 +117,10 @@ Use explicit input first; filenames below are fallback hints, not authority:
 |---|---|---|
 | Seedance video, any selected exact model | `prompt_sNN_shNNN_tNN_vNN.md` | `seedance-prompt`; apply only the evidenced model/operation checklist |
 | Seedance 2.5 edit | explicit model + edit operation | Seedance 2.5 edit section |
-| Seedance 2.5 object swap | explicit model + edit operation replacing one element | Seedance 2.5 edit section (object swap items) + `seedance-object-swap` |
-| Seedance 2.5 recast (motion transfer) | explicit model + recast operation | Seedance 2.5 recast section + `seedance-motion-recast` |
-| Seedance 2.5 restyle | explicit model + restyle operation | Seedance 2.5 restyle section + `seedance-restyle` |
-| Seedance VFX (video-to-video edit, legacy path) | `prompt_sNN_shNNN_tNN_vNN.md` | `seedance-vfx-prompt` |
+| Seedance 2.5 object swap | explicit model + edit operation replacing one element | Seedance 2.5 edit section (object swap items) + `seed-genjutsu/references/object-swap.md` |
+| Seedance 2.5 recast (motion transfer) | explicit model + recast operation | Seedance 2.5 recast section + `seed-genjutsu/references/motion-recast.md` |
+| Seedance 2.5 restyle | explicit model + restyle operation | Seedance 2.5 restyle section + `seed-genjutsu/references/restyle.md` |
+| Seedance VFX (video-to-video edit, legacy path) | `prompt_sNN_shNNN_tNN_vNN.md` | `seed-genjutsu/references/vfx-edit.md` |
 | Seedance Filipino dialogue | explicit selected model and operation, then language | Selected model/operation section + applicable Filipino language guidance |
 | Seed Audio (dialogue/music/SFX/ambience) | `prompt_dlg_*`, `prompt_mus_*`, `prompt_sfx_*`, `prompt_amb_*`, `prompt_mix_*` | `seed-audio-prompt` |
 | Seedream image generation | `prompt_concept_*`, `prompt_sNN_kf*` | `seedream-prompt` |
