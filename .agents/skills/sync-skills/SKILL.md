@@ -30,6 +30,11 @@ sync:
   Preserve direct human-reference inputs, brief-led writing, chat-first delivery,
   save-on-request and manual-review-only behavior. Do not import production
   execution, source-mapping dependencies, runtime adapters or catalogs.
+  Preserve [visual-reference.md](../seed-genjutsu/references/visual-reference.md)
+  for default-on restyle/motion preparation and the distinct character
+  `scene-image.md` binding order. The guides, metadata and evals stay excluded
+  with the whole local bundle; never expand the 18-skill allowlist. Same-path
+  upstream versions do not authorize overwriting these prompt-only handoffs.
 - `seedance-prompt` is the locally maintained consolidated prompt bundle,
   including its references and evals. The retired `seedance-prompt-20` and
   `seedance-prompt-25` bundles and aliases must not be restored. They are not

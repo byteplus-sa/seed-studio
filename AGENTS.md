@@ -105,9 +105,9 @@ simultaneous contradictions for clarification without imposing recipe purity.
 | Named visual-effect recipes and effect menu | `seedance-effects-studio` |
 | Reference-led adaptation prompts, direct reference by default or explicit storyboard | `template-factory` |
 | Storyboard panel and grid prompts | `seedream-storyboard` |
-| Motion recast of a source clip (new cast and world, same motion) | `seed-genjutsu` (`motion-recast` mode) |
+| Motion transfer/recast of a source clip (new cast and world, same motion; default-on visual still preparation) | `seed-genjutsu` (`motion-recast` mode) |
 | Object swap in existing footage (one character, outfit, product, prop or location) | `seed-genjutsu` (`object-swap` mode) |
-| Restyle a whole clip into a new visual medium (same cast, place and motion) | `seed-genjutsu` (`restyle` mode) |
+| Restyle a whole clip into a new visual medium (same cast, place and motion; default-on visual still preparation) | `seed-genjutsu` (`restyle` mode) |
 | Seedance prompt writing, refinement, editing or extension for any selected model; preserve exact model and source locks | `seedance-prompt` |
 | Requested Filipino/Tagalog guidance after model/operation resolution | `seedance-prompt-25-filipino` |
 | Filipino micro-drama stories and episode briefs | `filipino-micro-drama` |
@@ -348,7 +348,7 @@ Character sheets, portraits, Template Factory and `seedance-prompt` remain separ
 Character-class object swaps use the default-on
 [scene-image prompt handoff](.agents/skills/seed-genjutsu/references/scene-image.md):
 `scene_image_enabled: true` is a workflow choice, not an API field. Explicit off
-wins; other classes and modes stay unchanged. Return both prompts in chat with
+wins; other swap classes and VFX stay unchanged. Return both prompts in chat with
 the scene slot pending. Pin the intended still stage to Seedream 5.5
 `dola-seedream-5-5-261028`; preserve conflicting explicit pins and surface them.
 The caller verifies image-stage inputs and the complete original-video-plus-
@@ -357,3 +357,29 @@ selected view, and handles separate per-submit opt-in. Missing frame, support,
 model availability or image permission stays unresolved, not a downgrade or
 implicit off. This same-bundle guide remains excluded from sync and adds no
 runtime, source-analysis dependency, production state or review pipeline.
+
+Restyle and motion transfer use the separate default-on
+[visual-reference handoff](.agents/skills/seed-genjutsu/references/visual-reference.md),
+not the character recipe. An absent `scene_image_enabled` means true as a
+workflow choice; explicit off, words-only or no-image-generation wins.
+No supplied image is not opt-out. Image-stage Image1 is an actual full source
+frame, optional Image2+ are supplied style/identity/scene role refs. Downstream
+supplied refs remain Image1..N and the generated selected still follows as
+ImageN+1, or Image1 without refs; raw frame is not automatically included.
+Original video owns motion/camera/cuts/timing. Restyle preserves people/place/
+layout, never style-reference subjects/layout. Motion transfer requires explicit
+per-subject mappings; target anatomy/wardrobe override donor, with coherent
+contacts, scale and occlusions, excluding donor identity/world where replaced.
+Missing refs use the approved brief; unclear targets/canonical inputs stay
+pending without guessing. Generated still is appearance only, never first_frame,
+editing master, mask or motion. Preserve explicit image-pin conflicts and video
+pins; intended image stage remains `dola-seedream-5-5-261028`.
+Verify both full simultaneous combinations before dependent generation;
+unknown/unsupported/unavailable remains pending without downgrade or implicit
+off. Matching selected-still reuse requires current mode/source/frame/brief/
+mapping/roles/refs/prompt/params/model/evidence/hash and selection; changed
+dependencies need a new video Draft. Return two prompts in chat with pending
+scene and separate ordered inputs. Caller owns extraction, uploads, submits and
+QA, showing exact prompts and confirming each submit. No runtime/catalog/task
+state/manual-review invocation is added. Keep save-on-request and exclude this
+guide with the entire local bundle from the unchanged 18-skill sync allowlist.

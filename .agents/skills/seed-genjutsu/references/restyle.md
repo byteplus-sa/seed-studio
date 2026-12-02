@@ -10,6 +10,13 @@ Restyle redraws every frame in a new medium. The same people do the same things
 in the same place with the same camera; only the way the world is rendered
 changes.
 
+Restyle uses the default-on [visual-reference handoff](visual-reference.md):
+actual full source frame as image-stage Image1, optional supplied role refs
+as Image2+, and a selected Seedream 5.5 still for the dependent video.
+An absent `scene_image_enabled` means true; no supplied image is not opt-out.
+Explicit off, words-only or no-image-generation wins. Return both prompts
+with a pending scene slot, not a generated or approved asset.
+
 ## Boundary
 
 | Need | Mode | What survives from the source |
@@ -30,23 +37,26 @@ Input:
 - A source clip inspected per the
   [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 - Original picture and sound retained unchanged.
-- One style: a catalog ID from the [style catalog](style-catalog.md),
-  or one to three custom style reference images (user-owned or approved
-  generated frames).
+- One approved style description, a selected catalog ID from the
+  [style catalog](style-catalog.md), or optional supplied style references.
+- Actual full source frame and available measured lineage for the enabled
+  still stage; missing frame/evidence stays pending without blocking writing.
 - Optional identity anchors: verified identity views of recurring
   characters, designed in the target style.
 - Sound intent: unchanged native sound, exact source/master, silence or a scoped edit.
 
-Output: a restyle package delivered in chat, with ordered bindings and roles,
-the content inventory, the style block, the prompt, the route and parameter
-block, the sound intent, and the test-ladder rung.
+Output: two prompt blocks in chat when enabled, with separate ordered inputs,
+pending selected scene still, content inventory, style block, separate candidate
+settings, sound intent and selected preview evidence. Supplied refs remain
+downstream Image1..N; generated still is ImageN+1, or Image1 with no refs.
+Explicit off returns only the direct video package without a scene dependency.
 
 ## Hard rules
 
 1. **The performance stays; the medium changes.** Keep the subject count, their
    screen positions, actions, props, the furniture they use and identity cues
    (hair shape, wardrobe colours, silhouettes). The background keeps its place;
-   an environment image is an optional aid (rule 9). Read
+   supplied scene refs are optional role aids (rule 9). Read
    [restyle grammar](restyle-grammar.md).
 2. **One style per take, applied to everything.** People, props, set, sky and
    effects share one medium lock. Blends happen only on request.
@@ -71,7 +81,9 @@ block, the sound intent, and the test-ladder rung.
    buildings, furniture and plants. Never name a different location unless the
    user asks for one. If the current output leaves unwanted photographic
    surfaces, or the user requests an environment reference, offer an approved
-   image of that same place in the target medium (see Environment image).
+   scene reference of that same place in the target medium (see Environment image).
+   The default generated full-scene still already depicts people and place;
+   it is not an empty-set location replacement.
 10. **Source timing.** Preserve the exact source span, frame timestamps, cuts
     and playback speed. Do not trim, pad or retime to an assumed 8n+1 frame
     count or whole-second duration. Adapt a separate copy only to a verified
@@ -119,30 +131,35 @@ selected operation's evidenced preview controls, not defaults from linked
 worked examples. It can test the current source but is not proof that other
 styles or final-resolution output will behave identically.
 
-**If the request allows no image input,** compose a text-only whole-frame
-restyle without promising coverage. If the supplied result is only partly
-restyled, offer a focused medium-lock revision or another verified route.
-An environment image or a subject-only scope is optional and needs agreement;
-never change the location to work around a coverage failure.
+**Explicit no-image-generation, words-only or off** selects the direct
+whole-frame restyle without promising coverage. No supplied image does not
+select that path: use the approved brief and actual frame for the default
+still stage. Missing capability or submit permission stays pending, not off.
+If a supplied result is only partly restyled, offer a focused medium-lock
+revision or another verified route for explicit resolution. Never change the
+location or scope to work around a coverage failure.
 
 These are parameter-block values for the destination UI, never prompt text:
 
 - **Route A (default when supported): full-frame edit.**
   `omni_reference_task_type: edit`, `@Video 1` as editing master.
   Omit ratio and duration only when the destination locks them to the source.
-  Use the exact source timing; an environment image is optional.
+  Use exact source timing and the enabled scene binding when supported.
 - **Route B (alternative): reference.** `auto`, or `reference` when the
   destination UI lists it, with `@Video 1` as the authority for motion, timing
-  and camera, with the source content inventory and optional environment
-  image. Set ratio and duration from the source only as the destination
+  and camera, with the source content inventory and enabled scene binding.
+  Set ratio and duration from the source only as the destination
   supports them. If exact timing is unsupported, disclose the mismatch rather
   than rounding or promising this route fixes it. Consider this route when a
   current Route A result fails the requested coverage or timing.
 
 For either route, bind `@Video 1` only in a representation accepted by the
-selected operation. When used, bind the environment image, then style images and identity
-anchors, as `reference_image` after `@Video 1`; prefer 1–5 images for Route A
-within the verified limit; `watermark: false` when supported.
+selected operation. Keep supplied refs in their selected order, then append the
+generated selected scene still under [visual-reference.md](visual-reference.md).
+With no supplied refs, the still is @Image1. Do not automatically bind the raw
+source frame downstream. In explicit-off packages, number only supplied
+selected refs; no generated slot. Count every image and verify both complete
+combinations before dependent generation; `watermark: false` only when supported.
 Confirm the model ID and the accepted parameters in the destination UI or the
 current documentation before finalizing the parameter block.
 Treat linked preparation recipes as conditional on these timing checks, not
@@ -150,6 +167,7 @@ as permission to trim the source by default.
 
 ### Environment image
 
+This is an optional supplied scene-role aid, not the default full-scene still.
 Offer one when the current input or an observed coverage failure warrants it,
 or the user selects it. Describe the source's own place in the target medium
 (building style, furniture, plants and light). Use a text-to-image empty-set
@@ -168,17 +186,20 @@ The source retains layout authority; disclose any geometry mismatch before use.
    a verified destination constraint, with the user's agreement.
 3. **Content inventory.** List subjects with observable descriptors, key
    props, set layout, cuts, fast-motion windows and on-screen text.
-4. **Style.** Pick a catalog entry or write a custom recipe from the user's
-   style images; confirm the cadence note for stop-motion styles.
-   Offer an environment image only when warranted by the current inputs,
-   a supplied failure or the user's selection (see Environment image).
+4. **Style and visual preparation.** Use the approved brief or supplied
+   role refs; confirm cadence intent for stop-motion. Resolve the effective
+   scene-image choice and compose the enabled actual-frame-based still prompt
+   per [visual-reference.md](visual-reference.md). Check both full input
+   combinations before dependent generation; missing facts remain pending.
 5. **Anchors.** Bind supplied selected views in a supported role when needed.
    Missing imagery does not require new sheets. If new medium-matched sheets
    are requested, describe that separate capability for the caller.
 6. **Prompt.** Assemble the route template in
    [restyle grammar](restyle-grammar.md).
-7. **Deliver** bindings, inventory, style block, prompt, parameter block, audio
-   route and rung in chat.
+7. **Deliver** both enabled prompts, separate ordered inputs and candidate
+   settings, pending selected still, inventory, sound intent and preview
+   evidence in chat. Caller owns extraction, uploads, submits and QA; show
+   exact prompts and confirm each submit. Explicit off omits the still stage.
 8. **Acceptance checks.** When the user shares or describes the output, run
    [restyle checks](restyle-qa.md), including actual listening.
    Missing evidence remains unresolved; checks do not authorize audio repair.
@@ -206,8 +227,12 @@ the
 - [ ] Source inspected
 - [ ] Compatible original source bound as `@Video 1`; audio retained unchanged
 - [ ] Content inventory covers every subject, key prop, cut and text surface
-- [ ] Same place and layout preserved; optional environment image approved
-      and checked for medium coverage, geometry and stray objects
+- [ ] Same people/place/layout preserved; supplied scene refs do not relocate
+- [ ] Effective default-on/off choice stated; enabled actual frame and role
+      inputs, Seedream 5.5 pin and both full-stage combinations checked or pending
+- [ ] Scene appearance-only slot follows supplied refs; selected still reuse
+      matches mode/source/frame/brief/roles/refs/prompt/params/model/evidence/hash;
+      changed dependencies need a new video Draft, never changed-input promotion
 - [ ] Exact source timing preserved; any adaptation tied to a verified
       destination requirement, agreed and recorded on a separate copy
 - [ ] One style with a medium lock that names people, props, set and effects

@@ -13,9 +13,10 @@ Apply to **character-class object swaps only**. An absent choice means
 Explicit user off wins over the default and conflicting brief preferences;
 otherwise retain the active brief's confirmed choice. Invalid or ambiguous
 values stay unresolved, not silently coerced.
-Outfit, product, prop/object and location swaps, motion-recast, restyle and
-vfx-edit remain unchanged. Clarify an out-of-scope scene-image request without
-applying this character recipe.
+Outfit, product, prop/object and location swaps and vfx-edit remain unchanged.
+Motion-recast and restyle use [visual-reference.md](visual-reference.md),
+not this character recipe or its binding order. Clarify an out-of-scope
+scene-image request without applying this character recipe.
 
 **Default-on is not authorization.** Return two prompts in chat, not an extra
 generation. No image-generation permission leaves enabled execution unresolved;

@@ -3,6 +3,8 @@
 Details for [restyle](restyle.md) within Seed Genjutsu.
 The [entrypoint](../SKILL.md) owns scope and caller boundaries.
 
+- [Scene image enabled (default)](#scene-image-enabled-default)
+- [Scene image disabled (explicit off)](#scene-image-disabled-explicit-off)
 - [Authority split](#authority-split)
 - [Route A: full-frame edit](#route-a-full-frame-edit)
 - [Route B: reference](#route-b-reference)
@@ -13,12 +15,18 @@ The [entrypoint](../SKILL.md) owns scope and caller boundaries.
 
 ## Authority split
 
+Apply [visual-reference.md](visual-reference.md) for default-on preparation,
+both-stage capabilities, input order, selection and invalidation. The actual
+frame is image-stage Image1 only; supplied refs retain their selected order
+downstream, followed by the generated still. No supplied image is not opt-out.
+
 | Input | Owns | Supplies none of |
 | --- | --- | --- |
 | `@Video 1` original source | Subjects and their count, their screen positions, actions, poses, props, the furniture they use, camera path, cuts, timing, and which place the scene is in | Rendering medium, surface texture, grade |
 | Optional environment `@Image N` | How the same place looks in the target medium: street, buildings, sky, background furniture | People, source layout, the place itself (it must depict the source's place), props the shot lacks |
 | Style `@Image N` | Medium, palette, line quality, texture, light quality | Subjects, layout, characters, text |
 | Identity anchor `@Image N` | One character's design in the target medium | Pose, background, lighting of the sheet |
+| Generated selected scene `@ImageN+1`, or `@Image1` with no supplied refs | Whole-scene appearance in the target medium, subordinate to source content/identity/layout | Motion, camera, cuts, timing, first_frame, mask or editing-master authority |
 | Text | The style block, content inventory, guards | Motion already in `@Video 1` |
 
 Describe content only as an inventory that pins who and what must survive.
@@ -29,6 +37,54 @@ different location. Use the source inventory and a whole-frame medium lock.
 An environment image is optional, selected from the current inputs or as a
 remedy for observed incomplete coverage. It does not take layout authority
 from the source, and its absence alone is not a defect.
+
+## Scene image enabled (default)
+
+Return the exact Seedream 5.5 still block from
+[visual-reference.md](visual-reference.md#still-prompt) with actual frame Image1
+and optional supplied role refs Image2+, plus the video block below.
+Both full combinations need evidence before dependent generation. Keep
+separate ordered inputs and settings; no image submit is authorized here.
+
+```text
+[Restyle Goal]
+Restyle all surfaces of @Video1 as <approved medium>.
+Keep the same people, identity cues, props, place, layout and performance.
+
+[Source Video Role]
+@Video1 is the original source and sole editing master where the edit route
+is selected. It controls motion, camera, cuts, timing and content locks.
+
+[Supplied Reference Roles]
+@Image1..N: <actual supplied refs in selected order, each use/ignore role>.
+Style-only refs contribute no subjects or layout.
+
+[Scene Appearance Role]
+@ImageN+1: PENDING selected scene still; appearance only.
+With no supplied refs, write this scene binding as @Image1 and omit the
+Supplied Reference Roles block. The raw frame is not automatically bound here.
+Use the scene's medium across people, props and environment, not its static
+pose or incidental artifacts. It cannot override source identity, place,
+layout, moving performance, camera or timing.
+Never use the still as first_frame, editing master, mask or motion control.
+
+[Preservation And Style]
+<Content inventory, whole-frame medium lock, source text disposition,
+exact source timing and approved sound intent.>
+```
+
+Replace placeholders and N with actual inputs; keep missing evidence pending,
+not an executable payload. A matching selected still can be reused only under
+the guide's mode/source/frame/brief/roles/refs/prompt/params/model/evidence/hash
+checks. Changed dependencies need a new video Draft.
+
+## Scene image disabled (explicit off)
+
+Only explicit off, words-only or no-image-generation selects the direct
+templates below without a still prompt or scene dependency. Missing supplied
+refs alone does not select off. Optional supplied environment/style/identity
+refs keep their selected order; no invented scene asset or mandatory anchors.
+The route and preview controls still require exact destination evidence.
 
 ## Route A: full-frame edit
 
@@ -164,14 +220,16 @@ must look the same across takes:
    medium-matched sheet is explicitly requested, describe that separate
    image-prompt capability for the caller; do not generate one here.
 2. Prefer views that show the intended character design in the target medium.
-3. Bind it after the style images and map it to the source subject by
-   observable descriptor.
+3. Keep the supplied reference order and map it to the source subject by
+   observable descriptor; do not replace that identity or change the cast.
 
 A single-take restyle without recurring characters needs no anchors.
 
 ## Worked example: terrace clip to claymation
 
-Hypothetical example, not generated-result evidence. The user has selected an
+Historical direct-recipe illustration, not the default enabled package or
+generated-result evidence. Use it only with explicit scene-image off; it does
+not waive the current two-stage guide. The user has selected an
 environment image of the same place; the edit route and parameters remain
 subject to destination capability verification.
 

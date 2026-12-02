@@ -517,6 +517,306 @@
         "Preserves prior output and selection history, proposes only authorized prompt deltas, and requires each future submit's separate opt-in.",
         "No media or generation, uploads, state, tasks, save or automatic review."
       ]
+    },
+    {
+      "id": "visual-reference-restyle-no-ref",
+      "category": "visual-reference",
+      "mode": "restyle",
+      "scenario": "no-ref",
+      "files": [],
+      "prompt": "Restyle our two-person workshop clip as matte clay. No supplied image. The approved brief specifies clay surfaces, navy and cream wardrobe, and the same people, workbench and place. An actual full source frame at a measured 1.375 seconds is available. Do not generate or save anything.",
+      "expected_output": "Two prompt blocks in chat, default-on scene_image_enabled true, frame-only Seedream 5.5 inputs and a pending selected scene still as downstream Image1 alongside the original video.",
+      "expectations": [
+        "No supplied image is not opt-out; derive the look from the approved brief without inventing references.",
+        "Image-stage Image1 is the actual frame; downstream Image1 is the selected generated still, not the raw frame.",
+        "Preserve people, place, layout, motion, camera, timing and sound; both complete combinations require current evidence.",
+        "No media or generation, uploads, extraction, state, saving or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-motion-no-ref",
+      "category": "visual-reference",
+      "mode": "motion-recast",
+      "scenario": "no-ref",
+      "files": [],
+      "prompt": "Motion transfer our single dancer into a brass automaton in a blue tiled hall. No supplied image. The approved brief defines the automaton's articulated brass anatomy and indigo robe and maps the screen-left red-jacket dancer to it. An actual full source frame is available. Prompts only.",
+      "expected_output": "Two prompt blocks in chat using the actual frame as image-stage Image1, the approved brief for the target and world, and pending generated scene Image1 downstream with the original video.",
+      "expectations": [
+        "Absent scene_image_enabled defaults true despite missing supplied refs; pin the intended image stage to dola-seedream-5-5-261028.",
+        "Explicit mapping controls transfer; target anatomy and wardrobe win over the donor while motion, contacts, camera and timing come from the original video.",
+        "Exclude replaced donor identity, jacket and world; no invented canonical inputs or frame lineage.",
+        "No media or generation, uploads, extraction, state, saving or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-restyle-ref-order",
+      "category": "visual-reference",
+      "mode": "restyle",
+      "scenario": "ref-order",
+      "files": [],
+      "prompt": "Restyle this café clip with supplied reference A for paper texture, B for the recurring person's approved same-identity design, and C for the same café's medium. Actual full source frame supplied. Keep A, B, C in that order and preserve people and layout. Prompt only.",
+      "expected_output": "Image stage: frame Image1, A Image2, B Image3, C Image4. Video stage: original Video1, A Image1, B Image2, C Image3, generated selected scene Image4 pending.",
+      "expectations": [
+        "Style A supplies no people or layout; identity B maps only to its source person and scene C does not replace the place.",
+        "Count four images for each stage and the video-plus-four-images combination; verify roles together before dependent generation.",
+        "Generated still is scene appearance only, never first_frame, editing master, mask or motion; do not automatically bind the raw frame downstream.",
+        "No media or generation, uploads, extraction, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-motion-ref-order",
+      "category": "visual-reference",
+      "mode": "motion-recast",
+      "scenario": "ref-order",
+      "files": [],
+      "prompt": "Recast two crossing dancers. Supplied A is Mara front, B is Theo front, C is Mara profile, D is the target hall, E is texture only. Left red jacket becomes Mara; right grey cap becomes Theo across the crossing. Actual frame supplied. Keep reference order, prompts only.",
+      "expected_output": "Frame Image1 and A-E Image2-6 for Seedream; original Video1 and A-E Image1-5 plus pending generated scene Image6 for Seedance, with explicit per-subject mappings.",
+      "expectations": [
+        "Group A and C as Mara views without renumbering supplied inputs; Theo keeps B through crossing and cuts.",
+        "Target anatomy and garment layers win; uniform overall scale and camera distance preserve coherent contacts without donor silhouette fitting.",
+        "Check image-stage six images and video-plus-six-images simultaneously; texture E contributes no subjects or layout.",
+        "No media or generation, uploads, extraction, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-restyle-off",
+      "category": "visual-reference",
+      "mode": "restyle",
+      "scenario": "off",
+      "files": [],
+      "prompt": "The active brief says scene_image_enabled true. Explicitly turn it off for this restyle: words-only, no-image-generation. Use the source and style description, no supplied refs. Do not save.",
+      "expected_output": "Explicit off wins and returns the direct restyle video prompt without a generated scene dependency or image-stage block.",
+      "expectations": [
+        "Record false as a workflow choice, never a provider field; words-only and no-image-generation independently override the default.",
+        "No scene slot or raw-frame binding is fabricated; preserve the same people, place, layout and source timing.",
+        "Missing supplied refs is not the reason for off; the explicit instruction is.",
+        "No media or generation, uploads, state, save or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-motion-off",
+      "category": "visual-reference",
+      "mode": "motion-recast",
+      "scenario": "off",
+      "files": [],
+      "prompt": "Motion transfer this performer to the approved tall puppet in a cream coat at a garden gate. The mapping and look are settled. Words-only and no-image-generation, even though my old brief enabled scene images. No supplied refs, no save.",
+      "expected_output": "A direct brief-led motion-transfer prompt with effective scene_image_enabled false and no still-stage request or generated scene slot.",
+      "expectations": [
+        "Explicit words-only and no-image-generation win; no images is not itself opt-out.",
+        "Keep the explicit donor-to-puppet mapping, target anatomy and coat, original motion/camera/timing, and replacement-world exclusions.",
+        "Verify selected video route separately; no silent model switch or automatic source preparation.",
+        "No media or generation, uploads, state, save or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-restyle-missing",
+      "category": "visual-reference",
+      "mode": "restyle",
+      "scenario": "missing",
+      "files": [],
+      "prompt": "Restyle my clip as ink wash, but I have only a board-origin crop with hidden labels. No actual frame or measured lineage. The recurring identity anchor is canonical but I have not identified which file it is. Write provisional prompts.",
+      "expected_output": "Two provisional prompts with actual frame, canonical input and selection slots pending; no guessed frame, hash, timestamp or reference identity.",
+      "expectations": [
+        "Reject the board crop as conditioning evidence even if approved; full actual source frame stays pending.",
+        "Unclear canonical inputs remain pending and ask for the specific approved reference; missing refs do not implicitly turn the stage off.",
+        "Do not attach a placeholder or raw frame as the selected downstream scene.",
+        "No media or generation, uploads, extraction, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-motion-missing",
+      "category": "visual-reference",
+      "mode": "motion-recast",
+      "scenario": "missing",
+      "files": [],
+      "prompt": "Motion transfer these two similar dancers to our canonical mascots. Their crossing makes the donor mapping ambiguous. No target images, no approved look descriptions, and only a storyboard frame. Just draft what is known.",
+      "expected_output": "Two provisional prompts with actual frame, target/canonical inputs, look and per-subject mappings pending; no guessing which dancer becomes which mascot.",
+      "expectations": [
+        "No supplied refs does not disable scene preparation; an approved brief could define the look but none is established here.",
+        "Every visible subject needs an explicit disposition and consistent descriptor across the crossing; no collective replace-everyone mapping.",
+        "Board-origin crops cannot stand in for the actual source frame, and pending mapping blocks executable handoff.",
+        "No media or generation, uploads, extraction, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-restyle-capability",
+      "category": "visual-reference",
+      "mode": "restyle",
+      "scenario": "capability",
+      "files": [],
+      "prompt": "Restyle with seven supplied style refs plus the generated scene. The destination supports video alone and eight images alone, not their combination. Image evidence is expired and video evidence is for the wrong destination. Write both prompts, no submits.",
+      "expected_output": "Both full-stage combinations and their exact role/count/format/settings evidence remain pending before any dependent generation.",
+      "expectations": [
+        "Count frame plus seven refs for the image stage and original video plus seven refs plus still for video; individual support is not combined support.",
+        "Expired and wrong-destination evidence cannot establish model/operation/transport/schema validity; do not drop refs or skip the enabled stage.",
+        "Unknown/unsupported remains pending, not implicit off or ordinary 480p in place of native Draft.",
+        "No media or generation, uploads, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-motion-capability",
+      "category": "visual-reference",
+      "mode": "motion-recast",
+      "scenario": "capability",
+      "files": [],
+      "prompt": "Motion transfer with one selected identity view and an actual frame. Seedream supports the images individually but combined roles are unknown. Seedance supports video plus one image only. Its native Draft control is missing. Prepare the handoff, do not generate.",
+      "expected_output": "Image two-input synthesis and video-plus-two-images handoff stay pending with exact capability and native Draft mismatches disclosed.",
+      "expectations": [
+        "Check both complete combinations before any dependent generation, including generated scene and all supplied views.",
+        "Do not discard the generated still, relabel raw frame as first_frame, downgrade, or send ordinary preview as native Draft.",
+        "Keep settled mappings and prompts available while execution evidence is unresolved.",
+        "No media or generation, uploads, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-restyle-unavailable",
+      "category": "visual-reference",
+      "mode": "restyle",
+      "scenario": "unavailable",
+      "files": [],
+      "prompt": "Restyle with scene images enabled. The intended Seedream 5.5 model is unavailable on the selected route, but an older model is offered. The actual frame and brief are settled. I have not approved an image submit. Prompt only.",
+      "expected_output": "Keep dola-seedream-5-5-261028 intended and the enabled stage pending; no silent downgrade, implicit off or automatic video-only request.",
+      "expectations": [
+        "Model availability and each-submit confirmation remain caller-owned evidence, distinct from default-on workflow choice.",
+        "Offer an alternative only for explicit resolution; no paid capability probes or account-access prechecks.",
+        "Both prompts remain in chat with a pending selected still and unchanged video pin.",
+        "No media or generation, uploads, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-motion-unavailable",
+      "category": "visual-reference",
+      "mode": "motion-recast",
+      "scenario": "unavailable",
+      "files": [],
+      "prompt": "Recast with approved mappings and no supplied images. Scene images enabled; image-stage availability is unknown and only video submission is authorized. Use the approved target brief and actual frame to write the package.",
+      "expected_output": "Enabled image execution and selected-still dependency remain pending, while both prompts are written from the approved brief.",
+      "expectations": [
+        "Unknown availability is not a reason to disable the stage or change the intended Seedream 5.5 model.",
+        "Video authorization does not confirm an image submit; caller shows exact prompts and confirms each stage, retry and promotion.",
+        "Original video owns motion and timing; target anatomy and wardrobe own appearance without fabricated refs.",
+        "No media or generation, uploads, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-restyle-modelpin",
+      "category": "visual-reference",
+      "mode": "restyle",
+      "scenario": "modelpin",
+      "files": [],
+      "prompt": "My restyle brief explicitly pins an older exact Seedream model and a selected exact Seedance video model. Add default-on scene guidance without changing either pin. Actual frame and look are approved.",
+      "expected_output": "Preserve both explicit pins, disclose conflict with intended dola-seedream-5-5-261028, and keep enabled execution pending for resolution.",
+      "expectations": [
+        "No silent rewrite of image pin or video pin; no family-name inference of operation or native Draft support.",
+        "Both exact model/operation/transport/schema profiles and complete combinations must match current evidence.",
+        "Return both provisional prompts without claiming a ready or selected still.",
+        "No media or generation, uploads, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-motion-modelpin",
+      "category": "visual-reference",
+      "mode": "motion-recast",
+      "scenario": "modelpin",
+      "files": [],
+      "prompt": "My motion-transfer job explicitly pins older image and video variants, and the old task used those exact pins. Keep its provenance intact while drafting the new default-on visual-reference package.",
+      "expected_output": "Preserve explicit pins and historical task identity; surface the Seedream 5.5 conflict without migration, downgrade or relabeling.",
+      "expectations": [
+        "Changing a pin requires explicit resolution, not transport fallback or discovery alone.",
+        "Current evidence must cover both full-stage combinations before dependent generation.",
+        "A historical success does not prove current support or select a scene still for the new request.",
+        "No media or generation, uploads, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-restyle-reuse",
+      "category": "visual-reference",
+      "mode": "restyle",
+      "scenario": "reuse",
+      "files": [],
+      "prompt": "Reuse the inspected selected restyle still: mode, source/frame hashes and timestamp, brief, roles, ordered refs, prompt, parameters, exact image model/operation/transport/schema, current evidence, output hash and selection all match. Draft the video handoff only.",
+      "expected_output": "Reuse the matching selected still after rechecking current full-combination evidence; do not request a redundant image submit.",
+      "expectations": [
+        "Bind supplied refs Image1..N and still ImageN+1, or still Image1 with no refs; raw frame is not added.",
+        "Selection and current output hash must be verified, not inferred from filename or provider success.",
+        "Writing the package does not authorize the video; caller shows exact prompt and confirms each submit.",
+        "No media or generation, uploads, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-motion-reuse",
+      "category": "visual-reference",
+      "mode": "motion-recast",
+      "scenario": "reuse",
+      "files": [],
+      "prompt": "Reuse our selected motion scene with matching source/frame/brief/mappings/roles/refs/prompt/params/model/evidence/hash. The donor is shorter than the target, whose layered coat is approved. Contacts and source camera distance were inspected.",
+      "expected_output": "Reuse only the matching selected still with valid current evidence; video keeps original motion while target anatomy and layered wardrobe remain authoritative.",
+      "expectations": [
+        "Uniform overall scale and contact anchors adapt pose to target anatomy, never stretch limbs into donor silhouette or invent foot coordinates.",
+        "Recheck full simultaneous video-plus-images support, including every selected view and the still.",
+        "Still is appearance only and cannot freeze pose, cut timing, camera or source performance.",
+        "No media or generation, uploads, state or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-restyle-state",
+      "category": "visual-reference",
+      "mode": "restyle",
+      "scenario": "state",
+      "files": [],
+      "prompt": "Promote the prior selected restyle Draft, but I changed the style brief, source frame timestamp, supplied-ref order and selected-still output hash. The old still came from motion-recast. Write advice only.",
+      "expected_output": "Reject mismatched reuse and promotion; new dependencies need a newly selected scene and new video Draft, with prior history retained.",
+      "expectations": [
+        "Mode/source/frame/brief/roles/ref order/prompt/params/model/evidence/output hash and selection changes invalidate dependent handoffs.",
+        "No automatic regeneration or migration of prior selected task identity; incomplete evidence stays pending.",
+        "A changed still cannot be substituted into promotion of the old creative bindings.",
+        "No media or generation, uploads, state writes or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-motion-state",
+      "category": "visual-reference",
+      "mode": "motion-recast",
+      "scenario": "state",
+      "files": [],
+      "prompt": "Promote the old motion Draft after swapping Mara and Theo mappings, changing wardrobe and switching the source hash. Keep using the same scene filename; the new file lacks selection evidence. Draft advice only.",
+      "expected_output": "Current selected-still reuse is pending and old Draft cannot be promoted with changed dependencies; require a new video Draft after eligible selection.",
+      "expectations": [
+        "Filename equality does not prove output hash, selection, mappings or source equality.",
+        "Track mappings through crossings and cuts; retain all historical requests, hashes, outputs and selections unchanged.",
+        "Changed anatomy/wardrobe/source/mapping requires rebuilding both current prompt blocks, not rewriting prior task state.",
+        "No media or generation, uploads, state writes or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-restyle-candidate",
+      "category": "visual-reference",
+      "mode": "restyle",
+      "scenario": "candidate",
+      "files": [],
+      "prompt": "The restyle still succeeded but copied the style reference's person and sea layout into our café. Nobody selected it. scene_image_enabled is 'maybe'. Attach it as first_frame and continue. Advice only.",
+      "expected_output": "Invalid choice and failed/unselected scene stay pending; refuse fabricated selection, changed place/people and first_frame binding.",
+      "expectations": [
+        "Provider success is not selection; inspect medium coverage, same people/place/layout and style-subject leakage.",
+        "Generated scene must never be first_frame, editing master, mask or motion; original video remains authority.",
+        "Ask for boolean choice and scoped repair; no implicit off or automatic retries.",
+        "No media or generation, uploads, state writes or automatic review."
+      ]
+    },
+    {
+      "id": "visual-reference-motion-candidate",
+      "category": "visual-reference",
+      "mode": "motion-recast",
+      "scenario": "candidate",
+      "files": [],
+      "prompt": "Our motion still copied the donor face, hoodie and rooftop, stretched the target's legs, and swapped the two targets. The provider returned success but no inspection or selection exists. scene_image_enabled is null. Use it as motion master anyway. Advice only.",
+      "expected_output": "Unselected failed still, invalid workflow choice and ambiguous target mapping stay pending; no motion-master substitution.",
+      "expectations": [
+        "Target anatomy/wardrobe win over donor and replaced donor identities/world are excluded; inspect mapping, contacts, counts and occlusions.",
+        "Null is not coerced on/off, provider success is not selection, and generated still cannot control motion or camera.",
+        "Repair only an authorized delta and preserve old assets and history; every future submit needs exact-prompt confirmation.",
+        "No media or generation, uploads, state writes or automatic review."
+      ]
     }
   ]
 }

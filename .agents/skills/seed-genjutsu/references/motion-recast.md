@@ -8,8 +8,16 @@ constraints and never processes media or manages tasks.
 
 Motion Transfer rebuilds everything a viewer sees and keeps only how it moves.
 The source clip supplies body motion, pose sequence, screen positions, camera
-path, framing changes, hard cuts and timing. Locked reference images supply the
-new cast, wardrobe, products, location and style.
+path, framing changes, hard cuts and timing. Supplied selected role references
+or the approved brief supply the new cast, wardrobe, products, location and style.
+
+Use the default-on [visual-reference handoff](visual-reference.md):
+actual full source frame Image1, optional supplied role refs Image2+, then
+Seedream 5.5 full-scene still preparation. An absent `scene_image_enabled`
+means true; no supplied image is not opt-out. Explicit off, words-only or
+no-image-generation wins. Return two prompts with a pending selected scene
+still, not generation or approval. Downstream refs keep Image1..N; the still
+is ImageN+1, or Image1 without refs. Original video controls motion/camera/timing.
 
 ## Boundary
 
@@ -38,25 +46,34 @@ Input:
   ambiguities stay unresolved in a provisional package; ask for material
   missing facts without inventing a complete mapping.
 - Approved target elements (character, product, prop, location sheets or
-  authorized images the user supplies), one image per view.
+  authorized images the user supplies), one image per view when supplied;
+  absent refs use approved target/world descriptions. Unclear target/canonical
+  inputs and unresolved donor mappings remain pending without guessing.
+- Actual full source frame and measured lineage when available for the enabled
+  still prompt. Missing frame or evidence leaves execution pending, not off.
 - The requested style (a named preset or free text) and sound intent.
 
-Output: a recast prompt package delivered in chat, containing the ordered
-`@Video`/`@Image` bindings with roles, the disposition table for every source
-subject, the prompt text, the selected route and parameter block, the
-reference-count check, the sound intent and the test-ladder rung it
-targets.
+Output: two enabled prompt blocks in chat with separate ordered inputs,
+candidate parameters, a pending selected still, explicit per-subject
+dispositions, full-stage combination checks, sound intent and preview evidence.
+Explicit off returns only the direct video prompt without a scene dependency.
 
 ## Hard rules
 
-1. **Every visible source subject gets a disposition**: mapped to a reference,
-   removed, or kept as a background extra. Never write "replace everyone" or
+1. **Every visible source subject gets a disposition**: mapped to a selected
+   role reference or approved target description, removed, or kept as a
+   background extra. Never write "replace everyone" or
    any wording that leaves the model to guess who becomes whom.
 2. **References come only from approved elements** (Seedream sheets or
    authorized images the user supplies). Use separate images per view; never
    collages or turnaround strips. The user attaches them in the order the
    package lists.
 3. **Map selected references to their roles.** Use a portrait or clip directly in its supported role. In the prompt, identify each by binding position.
+   Target anatomy and wardrobe win over donor proportions, silhouette and
+   clothing, except explicit named garment locks. Identity and anatomy still
+   win; adapt pose intent at source camera distance using uniform overall
+   scale, contact anchors and occlusion order, not stretched limbs or invented
+   foot coordinates. Exclude donor identities and world wherever replaced.
 4. **Provider errors.** Report the rejected input and stop that submission.
 5. **Check evidenced reference limits** for the exact model and operation.
    Earlier 1–8 subjects in R2V and 1–5 images in edit are planning
@@ -84,7 +101,8 @@ targets.
 
 ## Mode selection
 
-The default route is verified on one case. An upstream 480p, 5 s probe on
+The historical direct route was verified on one case, not the new two-stage
+combination. An upstream 480p, 5 s probe on
 2026-10-03 rebuilt cast and world from a Virtual Portrait `asset://` image
 while keeping the source's motion, timing and static camera (one person, no
 source clothing or accessories carried over). It bound `@Video 1` as an
@@ -94,7 +112,7 @@ source person, a text-described location and no product reference; treat
 multi-subject, location-image and moving-camera cases as unverified. Offer an
 optional probe only when useful; selection and submission require authorization.
 
-- **Default route (verified for the case above): multimodal R2V.** Bind the
+- **Candidate route (historical case above): multimodal R2V.** Bind the
   source as `@Video 1` with role `reference_video`, stated as a motion-only
   reference. Use a source representation the destination accepts. Bind targets
   as `reference_image`. Set `omni_reference_task_type` to `auto`, `ratio` to
@@ -107,9 +125,9 @@ optional probe only when useful; selection and submission require authorization.
   tail. This historical result is not an accepted drift tolerance.
   These are parameter-block values for the destination
   UI, never prompt text.
-- **Fallback plan B: full-frame edit.** If the probe output keeps the source's
-  people, clothing or location, switch to the edit operation the destination UI
-  offers for Seedance 2.5 and write the edit variant in
+- **Alternative plan B: full-frame edit.** If a supplied result keeps the source's
+  people, clothing or location, offer an explicitly selected, currently verified
+  edit operation and write the edit variant in
   [recast grammar](recast-grammar.md#plan-b-full-frame-edit-variant).
   Its scope sentence is "replace all subjects and the environment", always
   followed by the per-subject mapping. Edit mode locks duration and aspect
@@ -121,6 +139,12 @@ optional probe only when useful; selection and submission require authorization.
 Confirm the model ID and the accepted parameters in the destination UI or the
 current documentation before finalizing the parameter block; do not assume a
 `seed` parameter exists.
+Verify both full-stage combinations before dependent generation under
+[visual-reference.md](visual-reference.md), counting the generated still and
+every supplied view. Missing, unknown, unsupported or unavailable support
+stays pending; no downgrade, ref dropping or implicit off. Preserve video
+pins and explicit image-pin conflicts. Historical success does not prove the
+selected destination can combine original video, refs and scene still.
 
 ## Procedure and reference loading
 
@@ -129,16 +153,22 @@ current documentation before finalizing the parameter block; do not assume a
 3. **Source analysis.** Inspect the source yourself. Build the disposition
    table and per-cut presence.
    Read [multi-subject mapping](multi-subject-mapping.md).
-4. **Reference budget.** Count distinct subjects, views and total images against
-   verified limits per rule 5; propose a split only for an evidenced capacity
-   or readability problem, with agreement.
+4. **Visual preparation and reference count.** Resolve the effective default-on
+   choice; compose the actual-frame-first still prompt and verify both complete
+   stage combinations or label gaps pending. Count the generated still and
+   every supplied view. A split needs an evidenced capacity/readability problem
+   and agreement, not missing capability evidence or a historical quota.
 5. **Prompt.** Assemble the template in
    [recast grammar](recast-grammar.md). Add guards from
    [guards and failures](guards-and-failures.md), a look from
    [style presets](style-presets.md), and sound intent from
    [audio and lip-sync](audio-and-lipsync.md).
-6. **Deliver.** Deliver bindings, dispositions, prompt, route, parameter block,
-   sound intent and ladder rung in chat.
+6. **Deliver.** Return both enabled prompts with separate ordered inputs and
+   settings, dispositions, pending selected still and source locks in chat.
+   Reuse only a matching selected still with current mode/source/frame/brief/
+   mapping/roles/refs/prompt/params/model/evidence/hash evidence; changed
+   dependencies need a new video Draft. Caller owns extraction, uploads,
+   submits and QA, showing exact prompts and confirming each submit.
 7. **Acceptance checks.** When the user pastes the prompt and shares or
    describes the result, apply the checks in
    [guards and failures](guards-and-failures.md). Inspect the delivered
@@ -176,7 +206,13 @@ only one of prompt wording, reference bundle or route per retry.
 - [ ] Every visible source subject and swappable object has a disposition
 - [ ] Each mapped subject has an observable descriptor (position, clothing, action)
 - [ ] References approved, one image per view, ordered and role-bound
-- [ ] Reference count within recommended range, or warning and split proposed
+- [ ] Both complete stage combinations checked or pending, counting all views
+      and generated still; historical recommendations are not capability proof
+- [ ] Enabled actual-frame-first still stage with Seedream 5.5 pin; no-ref look
+      comes from approved brief, unclear targets/mappings remain pending
+- [ ] Generated selected still follows supplied refs, appearance only; never
+      first_frame, editing master, mask or motion authority
+- [ ] Target anatomy/wardrobe override donor; contacts/camera distance stay coherent
 - [ ] Motion Authority names what `@Video 1` supplies and excludes its appearance
 - [ ] Guards: exact people count, wardrobe only from references, residual originals
 - [ ] Style block present; no overlay text, captions or legible signage requested

@@ -1,6 +1,6 @@
 ---
 name: seed-genjutsu
-description: Compose source-video swap, recast, restyle and VFX prompts, with default-on Seedream 5.5 scene-image preparation for character swaps. Not for new shots, character creation or production execution.
+description: Compose source-video swap, recast, restyle and VFX prompts, with default-on Seedream 5.5 still preparation for character swaps, restyle and motion transfer. Not for new shots, character creation or production execution.
 ---
 
 # Seed Genjutsu
@@ -14,7 +14,15 @@ Character-class object swaps use a **default-on** two-stage
 `scene_image_enabled: true` is a workflow choice, not an API field; explicit
 off wins. Still generation is not authorized by this default. Return both
 prompts with the scene slot pending; preserve conflicting model pins for
-resolution. Other swap classes and modes remain unchanged.
+resolution. Restyle and motion transfer use the separate frame-first
+[visual-reference handoff](references/visual-reference.md): actual source
+frame, optional role refs, then a selected Seedream 5.5 still for the video.
+No supplied image is not opt-out; explicit off, words-only or
+no-image-generation wins. Downstream supplied refs keep Image1..N and the
+generated still follows as ImageN+1, or Image1 without refs. Original video
+controls motion/camera/timing. Verify both full combinations before dependent
+generation; missing evidence remains pending. Other swap classes and VFX
+remain unchanged; character binding order stays in scene-image.md.
 
 ## Select the Mode
 

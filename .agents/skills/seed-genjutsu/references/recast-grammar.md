@@ -3,6 +3,8 @@
 Details for [motion-recast](motion-recast.md) within Seed Genjutsu.
 The [entrypoint](../SKILL.md) owns scope and caller boundaries.
 
+- [Scene image enabled (default)](#scene-image-enabled-default)
+- [Scene image disabled (explicit off)](#scene-image-disabled-explicit-off)
 - [Authority split](#authority-split)
 - [Core template](#core-template)
 - [Mapping syntax](#mapping-syntax)
@@ -12,6 +14,9 @@ The [entrypoint](../SKILL.md) owns scope and caller boundaries.
 ## Authority split
 
 State authority by attribute. Each input owns only what is listed for it.
+Apply [visual-reference.md](visual-reference.md) for default-on preparation,
+both full-stage capability checks, selected-still reuse and invalidation.
+Source frame Image1 and supplied refs Image2+ belong to the image stage only.
 
 | Input | Owns | Supplies none of |
 | --- | --- | --- |
@@ -19,11 +24,72 @@ State authority by attribute. Each input owns only what is listed for it.
 | Character `@Image N` | Identity, hair, build, wardrobe shown on that view | Pose, background, panel layout, lighting of the sheet |
 | Product or prop `@Image N` | Shape, materials, color, markings | Hands, table, background |
 | Location `@Image N` | Layout, materials, light direction, time of day | People or vehicles in the image |
+| Generated selected scene `@ImageN+1`, or `@Image1` with no supplied refs | Mapped target/world appearance, subordinate to target refs/brief and video motion | Donor identity, static pose control, camera, timing, first_frame, editing master or mask |
 | Text | Style, guards, dispositions, end states | Motion already defined by `@Video 1` |
 
 Inherit, do not restate. The source already defines the motion, so describe
 motion in text only to name who does what (the descriptor) or to fix a known
 failure. Retelling every move can conflict with the reference video.
+Adapt pose to target anatomy at source camera distance with uniform overall
+scale and actual contact anchors. Target proportions and wardrobe win over
+donor silhouette/outfit; explicit named source garment locks are the exception,
+not permission to copy donor anatomy. Incompatible contacts remain pending.
+
+## Scene image enabled (default)
+
+Return the Seedream 5.5 block from
+[visual-reference.md](visual-reference.md#still-prompt), using actual frame
+Image1 and optional supplied role refs Image2+, plus this video block with
+separate ordered inputs and candidate settings. No supplied refs is not off:
+an approved brief defines targets/world; unclear canonical inputs remain pending.
+
+```text
+[Motion Transfer Goal]
+Rebuild @Video1 as <approved mapped cast and world>.
+@Video1 controls only motion, pose intent, camera, cuts and timing.
+Exclude donor identities, wardrobe and world wherever replaced.
+
+[Subject And World Mapping]
+<One explicit disposition per source subject, with unique descriptor,
+named target, supplied role bindings or approved target description,
+and per-cut presence. Include object/world dispositions and source exceptions.>
+@Image1..N: <supplied refs in their selected order and explicit roles>.
+Multiple views retain their positions and map to the same named target.
+
+[Scene Appearance Role]
+@ImageN+1: PENDING selected scene still; appearance only.
+With no supplied refs, write the scene slot as @Image1 and omit nonexistent
+reference lines. The raw source frame is not automatically included downstream.
+The still cannot freeze motion or override target anatomy/wardrobe,
+the original video camera, cuts, timing or named source locks.
+Never use it as first_frame, editing master, mask or motion control.
+
+[Anatomy And Continuity]
+Target anatomy and wardrobe win over donor proportions, silhouette and outfit
+except <explicit named garment locks>. Identity and anatomy still win.
+Adapt pose intent at source camera distance using uniform overall scale,
+actual contact anchors and coherent occlusions; do not stretch limbs or invent
+foot coordinates. <Named targets> retain their own identities and garment
+layers through every crossing, turn and cut. Exactly <per-cut count> appear.
+
+[Style And Audio]
+<Approved medium/world/style and unchanged source sound or scoped sound intent.>
+```
+
+Resolve N, roles and mappings with supplied facts, not guesses. Missing frame,
+target, mapping or capability evidence leaves both prompts provisional.
+Recheck both complete combinations before dependent generation. Reuse a
+matching selected still only with the guide's dependency evidence; changed
+inputs need a new video Draft, not promotion with substituted bindings.
+
+## Scene image disabled (explicit off)
+
+Explicit off, words-only or no-image-generation selects the direct templates
+below without still preparation or generated-scene slot. No supplied image
+alone does not select off. Use approved target/world descriptions when refs
+are absent; remove nonexistent image bindings, but preserve explicit
+per-subject mappings, anatomy precedence and source appearance exclusions.
+
 
 ## Core template
 
@@ -92,6 +158,8 @@ build, and outfit.
 - The name is a neutral production label for the new character, used in every
   later block and cut.
 - Each image states which view it is and which attributes it defines.
+- With no refs, replace the image-role clause with the approved named target
+  design, anatomy and wardrobe. Unclear target or canonical input stays pending.
 - Products and props belong to a named character when they are held:
   `The phone in Mara's right hand becomes the Lumen X phone from @Image 5.`
 
@@ -144,7 +212,9 @@ alone; the mapping lines still give every subject its disposition.
 
 ## Worked example: two dancers, new cast, new location
 
-Hypothetical example; no result evidence is attached.
+Historical direct-recipe illustration for explicit scene-image off; no result
+evidence is attached. It does not establish default-on combination support
+or waive [visual-reference.md](visual-reference.md).
 
 Source: 8.0 s, 9:16, 30 fps, one continuous shot with a slow push-in and a
 half orbit to the right at about 0:05. Two dancers on a concrete parking-garage

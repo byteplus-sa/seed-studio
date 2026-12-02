@@ -22,6 +22,21 @@ over.
 
 ## QA baseline
 
+Enabled still preparation follows [visual-reference.md](visual-reference.md).
+The caller inspects the actual frame, approved brief, supplied role refs and
+generated candidate before selection: explicit subject/world mappings,
+target identity/anatomy/garment layers, no replaced donor identity/world,
+count, source camera distance/scale, contacts, occlusions and style-only
+reference leakage. Target anatomy/wardrobe win; pose intent adapts without
+donor silhouette fitting. A successful provider response is not selection.
+Failed/unselected stills, missing frame/target/mapping or stale evidence stay
+pending. Reuse needs matching mode/source/frame/brief/mapping/roles/refs/prompt/
+params/model/evidence/output hash and selection, and both current complete
+stage combinations. Changed dependencies need a new video Draft.
+The still is appearance only, never first_frame, editing master, mask or motion.
+No runtime, task-state writes or manual-review invocation belongs to these
+checks; caller shows each exact prompt and confirms every submit.
+
 These checks are for the user's takes, run in the destination workflow; this
 workspace does not process generated media. Hand the list over with the prompt,
 and apply it to anything the user shares or describes. For every take:
@@ -30,9 +45,10 @@ and apply it to anything the user shares or describes. For every take:
 2. Play the source and the output side by side in full, in any player.
 3. Compare frames at each source cut and each key beat with the references.
 4. Count people in every cut.
-5. Check motion correspondence: the same pose at the same beat, the same screen
-   position, the same camera move and cut timing, within the model's
-   approximate timing.
+5. Check motion correspondence: the same pose intent at the same beat, adapted
+   to target anatomy, coherent contacts, screen paths, camera and cut timing.
+   Report mismatches against the exact source span; approximate model behavior
+   is not permission to accept drift, freeze motion to the still or retime.
 
 Contact sheets support review but cannot verify motion, timing or audio.
 

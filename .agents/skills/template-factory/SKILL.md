@@ -32,7 +32,30 @@ or approved asset. Preserve explicit model-pin conflicts for resolution. The
 caller verifies image inputs and original video plus scene and every selected
 target view together before dependent assets, and handles each submit's opt-in.
 Unsupported or unavailable enabled stages stay unresolved, not silently off.
-Other swap classes, adaptation modes and storyboard policy remain unchanged.
+Other swap classes and VFX remain unchanged; storyboard policy remains
+planning-only.
+
+For restyle and motion transfer, compose with the separate
+[visual-reference handoff](../seed-genjutsu/references/visual-reference.md).
+Absent `scene_image_enabled` defaults true; explicit off, words-only or
+no-image-generation wins. No supplied image is not opt-out. Return two prompt
+blocks in chat with separate ordered inputs and a pending selected scene still:
+image-stage Image1 is an actual full source frame, optional Image2+ are supplied
+style/identity/scene role refs; downstream supplied refs keep Image1..N and
+the generated selected still follows as ImageN+1, or Image1 without refs.
+Do not automatically include the raw frame downstream. Restyle keeps the same
+people/place/layout; style refs do not supply subjects/layout. Motion transfer
+requires explicit subject mappings and approved target/world descriptions
+when refs are absent; unclear target/canonical inputs stay pending.
+Target anatomy/wardrobe win over donor; original video owns motion/camera/timing.
+Pin intended stills to `dola-seedream-5-5-261028`, preserving conflicting explicit
+pins and video pins. Verify both complete simultaneous combinations before
+dependent generation; unknown/unsupported/unavailable remains pending without
+downgrade or implicit off. A matching selected still needs current dependency/
+selection/hash evidence; changed bindings need a new video Draft.
+The caller owns extraction, uploads, submits and QA, shows exact prompts and
+confirms each submit. No generated still is first_frame, editing master, mask
+or motion authority. This does not invoke runtime, catalog, task state or review.
 
 ## Scope And Evidence
 
@@ -67,9 +90,12 @@ These are evidence aids, not a required JSON schema or approval pipeline.
    listening for relevant sound, or record the actual permitted reviewer.
    Missing source media or perception leaves those observations unresolved;
    do not invent cuts, words or sound from filenames or screenshots.
-2. **Plan inputs and verify the route.** Before creating dependent asset prompts,
+2. **Plan inputs and verify the route.** Before creating dependent assets or
+   submitting generation,
    check the full input combination for the selected model, operation and
-   destination: roles, counts, and durations together. Unsupported combinations leave the generation handoff
+   destination: roles, counts, and durations together, for both enabled image
+   and video stages. Provisional prompt blocks may label missing evidence.
+   Unsupported combinations leave the generation handoff
    unresolved. Do not silently drop a requested input or change models; do not
    switch modes to bypass a restriction. Ask for a compatible authorized route.
    For storyboard-only work, check board inputs rather than requiring video access.
@@ -101,8 +127,10 @@ These are evidence aids, not a required JSON schema or approval pipeline.
      Source footage and boards remain planning/review material in this mode.
      Storyboard panels, grids, crops, animatics and board-derived regenerations
      remain planning-only, never conditioning inputs.
-5. **Compose and hand off.** Use `seedance-prompt` to describe the requested
-   change, preserved decisions and each proposed input role. Keep compatible
+5. **Compose and hand off.** Use the selected source-edit mode for swap,
+   restyle or motion transfer, including both enabled prompt blocks and their
+   distinct bindings; use `seedance-prompt` for general adaptations. Describe
+   the requested change, preserved decisions and each proposed input role. Keep compatible
    camera components and ordered phases without a move-count cap. Independently
    selected non-board production stills and blockouts need
    source lineage, current hashes, selection, artifact-specific QA and verified

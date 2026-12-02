@@ -15,7 +15,8 @@ CONTRACTS = {
         r"workflow choice.{0,100}not.{0,80}api field",
         r"invalid.{0,80}unresolved",
         r"outfit.{0,100}product.{0,100}prop.{0,100}location",
-        r"motion-recast.{0,100}restyle.{0,100}vfx-edit.{0,100}unchanged",
+        r"vfx-edit.{0,100}unchanged",
+        r"motion-recast.{0,100}restyle.{0,100}visual-reference.md",
         r"default-on is not authorization",
         r"no image.{0,80}permission.{0,100}unresolved",
     ),
@@ -123,7 +124,10 @@ class SeedGenjutsuSceneImageTests(unittest.TestCase):
         self.assertEqual(scene_contract_errors(GUIDE.read_text()), [])
 
     def test_empty_invalid_and_duplicate_sections_cannot_pass_contract_checks(self):
-        for document in (None, {}, [], "", " ", "## Policy\nscene_image_enabled: true"):
+        documents: tuple[object, ...] = (
+            None, {}, [], "", " ", "## Policy\nscene_image_enabled: true",
+        )
+        for document in documents:
             with self.subTest(document=document):
                 self.assertTrue(scene_contract_errors(document))
         self.assertTrue(GUIDE.is_file())
@@ -136,14 +140,21 @@ class SeedGenjutsuSceneImageTests(unittest.TestCase):
         for heading, patterns in CONTRACTS.items():
             for pattern in patterns:
                 with self.subTest(heading=heading, pattern=pattern):
-                    section = re.search(
+                    match = re.search(
                         rf"(?ms)^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", document,
-                    ).group(1)
+                    )
+                    if match is None:
+                        self.fail(f"Missing section: {heading}")
+                    section = match.group(1)
                     changed, count = re.subn(pattern, "", " ".join(section.lower().split()))
                     self.assertGreaterEqual(count, 1)
+
+                    def replace_section(match: re.Match[str], text: str = changed) -> str:
+                        return match.group(1) + text + "\n"
+
                     replacement = re.sub(
                         rf"(?ms)(^## {re.escape(heading)}\n).*?(?=^## |\Z)",
-                        lambda match, text=changed: match.group(1) + text + "\n",
+                        replace_section,
                         document, count=1,
                     )
                     self.assertIn(heading, scene_contract_errors(replacement))
@@ -197,7 +208,10 @@ class SeedGenjutsuSceneImageTests(unittest.TestCase):
         self.assertIn("@Image 2 (full", disabled)
         self.assertIn("keep source outfit", character.lower())
         for heading in ("Product swap", "Outfit swap", "Prop or object swap", "Location swap"):
-            section = re.search(rf"(?ms)^## {heading}\n(.*?)(?=^## |\Z)", text).group(1)
+            match = re.search(rf"(?ms)^## {heading}\n(.*?)(?=^## |\Z)", text)
+            if match is None:
+                self.fail(f"Missing section: {heading}")
+            section = match.group(1)
             with self.subTest(heading=heading):
                 self.assertNotIn("scene_image_enabled", section)
                 self.assertNotIn("scene appearance", section.lower())

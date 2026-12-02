@@ -3,6 +3,18 @@
 Details for [restyle](restyle.md) within Seed Genjutsu.
 The [entrypoint](../SKILL.md) owns scope and caller boundaries.
 
+Enabled still selection and reuse follow
+[visual-reference.md](visual-reference.md#selection-and-invalidation).
+The caller inspects the actual full-scene still against frame, approved brief
+and role refs before selection: same people/place/layout, complete medium
+coverage, count, identity cues, contacts, occlusions, scale and lighting.
+Style refs contribute no subjects/layout. Provider success is not selection;
+failed or unselected images stay pending, never a first_frame/editing master/
+mask/motion substitute. Missing source or canonical evidence stays pending.
+Recheck both full-stage combinations and current hashes/dependencies before
+reuse; changed dependencies need a new video Draft. Explicit off adds no still
+QA dependency. These are caller-owned checks, not manual-review invocation.
+
 - [Picture checks](#picture-checks)
 - [Audio checks](#audio-checks)
 - [Failures and repairs](#failures-and-repairs)
@@ -52,7 +64,10 @@ No mux or repair is a prerequisite to these read-only checks.
 
 ## Failures and repairs
 
-Change one variable per retry: wording, style reference, anchor or route.
+Offer a scoped delta per authorized retry: wording, style reference, anchor
+or route. Show the exact changed prompt and confirm each submit; rebuild
+dependent still/video selection when dependencies change. Missing capability
+does not authorize dropping refs, implicit off or model downgrade.
 
 | Symptom | Likely cause | Repair |
 | --- | --- | --- |
@@ -62,7 +77,7 @@ Change one variable per retry: wording, style reference, anchor or route.
 | Extra chair, ashtray or cup appears | The environment image holds objects the shot lacks | Name each in the Environment Reference Role as not to be used; remove them from the image |
 | Hair or face colour changes toward a style frame | A style frame carries a different look | Say the source owns identity and keep hair colour in the scope; prefer an environment image to person-bearing frames |
 | Faces stay photographic inside a drawn world | Face protection or photoreal anchor | Remove photoreal wording; use a medium-matched anchor |
-| Layout or subjects change | Style image read as content | Use a style image with different content, or drop it |
+| Layout or subjects change | Style image read as content | Tighten style-only roles and source people/place/layout locks; offer a different or omitted supplied style ref only for explicit resolution, then rebuild affected handoffs |
 | Style drifts between cuts | Fragment too long or conflicting | Shorten to the medium lock; one style only |
 | Extra people or props appear | Count not stated | State per-cut counts in the scope |
 | Lettering appears on signs | Text surfaces not given a disposition | State abstract shapes for each text surface |

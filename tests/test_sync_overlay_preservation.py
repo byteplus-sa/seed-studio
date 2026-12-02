@@ -492,6 +492,14 @@ class SyncOverlayPreservationTests(unittest.TestCase):
             self.source, "seed-genjutsu", "references/scene-image.md",
             "Upstream production scene workflow\n",
         )
+        self.write(
+            self.destination, "seed-genjutsu", "references/visual-reference.md",
+            "Local frame-first restyle and motion prompt handoff\n",
+        )
+        self.write(
+            self.source, "seed-genjutsu", "references/visual-reference.md",
+            "Upstream production visual workflow\n",
+        )
         aliases = self.destination / ".claude/skills"
         aliases.mkdir(parents=True)
         alias = aliases / "seed-genjutsu"
