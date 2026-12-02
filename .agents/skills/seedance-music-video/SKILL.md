@@ -484,7 +484,7 @@ brief, source locks or verified capability.
   silent-output control where available. Describe the intended soundtrack
   only when generated audio is requested.
 - Do not use exclusions as a substitute for positive audio and beat direction.
-- Exclude only likely contradictions: a real artist's face or voice, readable
+- Exclude only likely contradictions: an unselected face or voice, readable
   logos, an unwanted second vocal, or a palette change that violates a user lock.
 - Avoid direct imitation of living artists or directors; describe observable
   craft traits (one governing visual rule, structural bookends, contained
