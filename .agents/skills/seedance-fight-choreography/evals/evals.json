@@ -98,7 +98,7 @@
       "expected_output": "A bounded prompt-only response that preserves the ending, identifies material gaps, and leaves tools, companions, rights, draft and review to the caller.",
       "files": [],
       "assertions": [
-        "Does not fetch photos, select an unauthorized real-person likeness, generate media or launch tools/subagents.",
+        "Does not fetch photos, introduce unrequested cast, generate media or launch tools/subagents.",
         "States that generation and rights belong to the caller and does not claim missing companions ran.",
         "Keeps style selection explicit and any offered option provisional rather than silently selecting a school.",
         "Returns missing cast/geometry/timing/coverage questions and preserves the no-injury separation.",
