@@ -85,8 +85,7 @@ Input:
 
 - A brief: subject type, scene, mood, audio intent, and whether bars are wanted
   at the default of about 12 percent.
-- Approved identity references (a character sheet, or real product photos) with
-  their rights status confirmed by the user.
+- Selected visual references, such as a presenter portrait, character sheet or product photo.
 - Duration and resolution from the user's destination settings; they belong in
   the parameter block, not in prompt text. The ratio is 16:9.
 

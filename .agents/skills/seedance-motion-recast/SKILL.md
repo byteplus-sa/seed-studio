@@ -107,8 +107,7 @@ optional probe only when useful; selection and submission require authorization.
 
 - **Default route (verified for the case above): multimodal R2V.** Bind the
   source as `@Video 1` with role `reference_video`, stated as a motion-only
-  reference. Check that the source representation is supported by the
-  performers and supported by this destination before binding it. Bind targets
+  reference. Use a source representation the destination accepts. Bind targets
   as `reference_image`. Set `omni_reference_task_type` to `auto`, `ratio` to
   the source ratio, and preserve its exact fractional span. Serialize `duration`
   only if the selected operation supports that representation; otherwise
