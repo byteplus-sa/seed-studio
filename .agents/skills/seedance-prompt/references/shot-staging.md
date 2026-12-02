@@ -13,8 +13,7 @@ mode selection and caller responsibilities.
 ## Shots or stages
 
 When a multi-shot prompt or shot plan is requested or supplied, a clip that cuts
-is staged by **shot**: each shot is one camera setup with its
-own size, angle, move and light. A clip that never cuts is staged by **stage**
+is staged by **shot**. Describe each setup using the facts the brief or plan supplies. A clip that never cuts is staged by **stage**
 (see [Scene staging](scene-action.md#scene-staging)). A shot or stage may carry
 readable ordered actions, reveals or a sustained state; it is not a single-event
 container. Preserve any requested camera path or hold for the continuous take.
@@ -77,10 +76,9 @@ Rules:
 
 ## Carrying a shot plan
 
-When a shot plan exists for the scene, copy each shot's size, angle, framing, featured subjects, move and
-light facts into its shot line without softening them. If the prompt cannot hold
-a planned fact, report the conflict to the plan owner instead of dropping it. A
-confirmed project axis appears in the shot lines or carries a scene override.
+Carry the plan’s actual choices into the corresponding shot lines. A staging-only
+plan may simply place the people and the handoff. A lighting or camera plan can
+specify its source or path. Raise a conflict before changing a confirmed choice.
 Storyboard grids and blockout images are planning aids; the plan's facts go in
 the prompt text.
 
