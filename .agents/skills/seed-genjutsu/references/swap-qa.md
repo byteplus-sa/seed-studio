@@ -7,6 +7,15 @@ The [entrypoint](../SKILL.md) owns scope and caller boundaries.
 - [Audio checks](#audio-checks)
 - [Failures and repairs](#failures-and-repairs)
 
+For enabled character swaps, use [scene-image](scene-image.md) acceptance
+criteria on the actual still against both inputs before caller selection.
+Check identity, target anatomy and garment layers, source camera/distance/
+uniform scale, pose intent, contact anchors, occlusions and unrelated content.
+Joint positions and outline may differ; do not demand the source silhouette.
+Provider success is not selection; missing or failed evidence leaves the
+scene slot pending. Video keeps source motion and timing, never a frozen pose.
+These are caller-owned acceptance checks, not an automatic manual review gate.
+
 ## Picture checks
 
 Inspect the output side by side with the source, frame by frame around
@@ -28,7 +37,9 @@ each contact window and cut. Note each item as pass, fail or not applicable.
   surroundings' key direction, reflections and contact shadow.
 - **Character identity.** A swapped character matches its approved identity reference on
   every appearance, including profiles and after occlusions, and wears only the
-  referenced wardrobe.
+  referenced wardrobe unless keeping the source outfit is explicitly selected.
+  Target anatomy and garment layers win without deforming limbs to fit the
+  source outline; contacts stay coherent throughout the moving performance.
 - **Location integration.** The new environment holds its layout across the
   camera move, parallax is plausible, and kept subjects show no cut-out edge or
   halo.

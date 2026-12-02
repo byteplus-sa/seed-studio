@@ -91,12 +91,27 @@ so the reference role excludes only what the target does not own: the
 reference's pose and lighting for a character, its people, vehicles and
 signage for a location.
 
-**Character.** The target uses a selected visual reference bound by
-position, for example `@Image 1` (close-up) and `@Image 2` (full body). The
-image defines only face, hair, build, wardrobe and accessories; the
-performance, gaze and timing stay with `@Video 1`. Name the source person's
-accessories that must not carry over (glasses, earrings, cap) and state that
-the target wears only what the reference shows. Replacing more than one person
+**Character.** Use the default-on [scene-image handoff](scene-image.md) unless
+explicitly off. `scene_image_enabled` is a workflow choice, not an API field.
+Image-stage Image1 is an individual character view and Image2 the actual
+unmodified source frame, with available timestamp and lineage retained.
+Downstream `@Image1` defines target identity, hair, body proportions, clothing
+and accessories; `@Image2` is reserved for selected generated scene appearance
+only, pending until actual inspection and selection. Additional target views
+start at `@Image3`; count the scene and every view with the original video.
+The original `@Video1` remains sole editing master for performance, camera,
+gaze changes, cuts and timing. Never use the scene as `first_frame`, mask or
+motion authority.
+
+Target anatomy and clothing win over the source silhouette and outfit unless
+the brief explicitly says keep source outfit/clothing. Adapt source pose at
+uniform scale and apparent camera distance, keeping physical contact anchors
+and depth order, not source joint coordinates or an identical outline.
+Name source accessories that must not carry over; preserve target garment
+layers and accessories, or the named source locks for the explicit exception.
+Conflicting contacts or missing facts remain provisional. Explicit off retains
+direct target views, for example `@Image 1` (close-up) and `@Image 2` (full body),
+with source performance and timing unchanged. Replacing more than one person
 is a Motion Transfer.
 
 **Location.** The kept subjects stay as filmed: their pixels, lighting,

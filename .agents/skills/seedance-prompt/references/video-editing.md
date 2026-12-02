@@ -45,6 +45,19 @@ Keep <visual content, motion, audio, and timing relationships that must not chan
 The target object **inherits every appearance, motion, occlusion, and exit** of
 the original object, including timing, duration, path, and speed changes.
 
+For character-class object swaps, the caller composes with the local
+[scene-image handoff](../../seed-genjutsu/references/scene-image.md).
+`scene_image_enabled: true` is a default-on workflow choice, not an API field;
+explicit off wins and other classes/modes are unchanged. Original `@Video1`
+owns motion, camera and timing, `@Image1` target identity/anatomy/clothing,
+and `@Image2` selected generated scene appearance only, pending until actual
+inspection and selection. Additional target views start at `@Image3`; count
+the scene and all views with the video and verify image-stage inputs before
+dependent assets. Never turn the scene into `first_frame`, mask or motion
+authority. Preserve exact pins and surface conflicts; missing support or
+permission is unresolved, not an implicit off. This is a caller composition
+hint, not a directive to load or invoke another skill or authorize generation.
+
 ```
 [Edit Goal]
 Edit @Video 1. Change only <original object> to <target object>.

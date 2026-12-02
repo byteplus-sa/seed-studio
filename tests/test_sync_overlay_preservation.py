@@ -484,6 +484,14 @@ class SyncOverlayPreservationTests(unittest.TestCase):
                 f"Local {mode}\n",
             )
         self.write(self.destination, "seed-genjutsu", "evals/evals.json", '{"local": true}\n')
+        self.write(
+            self.destination, "seed-genjutsu", "references/scene-image.md",
+            "Local default-on prompt handoff\n",
+        )
+        self.write(
+            self.source, "seed-genjutsu", "references/scene-image.md",
+            "Upstream production scene workflow\n",
+        )
         aliases = self.destination / ".claude/skills"
         aliases.mkdir(parents=True)
         alias = aliases / "seed-genjutsu"

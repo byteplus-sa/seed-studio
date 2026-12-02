@@ -99,6 +99,71 @@ preserve list so they neither vanish nor migrate onto the new garment.
 
 ## Character swap
 
+Use the [scene-image handoff](scene-image.md), default-on for this class only.
+`scene_image_enabled` is a workflow choice, not an API control. Explicit off
+wins. Keep model and supported settings separate from either creative prompt.
+
+### Scene image enabled (default)
+
+Return the still prompt from the guide first, followed by this dependent video
+prompt. Bind original `@Video1`, target identity `@Image1` and
+`@Image2: PENDING selected scene still` until the caller supplies an inspected,
+selected actual scene result. Additional selected target views use `@Image3`
+onward; count the scene plus every view with the original video before assets.
+
+```text
+[Edit Goal]
+Edit @Video1. Replace only <original person, position + clothing + action>
+with <target character> defined by @Image1, using @Image2 for scene appearance.
+
+[Source Video Role]
+@Video1 is the sole editing master. It defines performance, body motion,
+gestures, gaze changes, mouth movement, placement, camera movement, cuts and
+exact timing. Preserve the original scene and every unrelated person and prop.
+
+[Target Reference Role]
+@Image1 defines identity, hair, body proportions, clothing and accessories.
+Ignore its background, pose and studio lighting.
+@Image2 defines scene appearance only for the replacement in this source scene.
+It cannot freeze performance or override source motion, camera, cuts or timing.
+Never use @Image2 as first_frame, a mask or editing master.
+<Any additional selected views at @Image3 onward, each with its identity role.>
+
+[Edit Scope]
+Modify only <original person>. The entire video contains exactly one
+<target character>. The original person is fully replaced in every frame;
+only <target character> occupies that role.
+Target body proportions and clothing win over the source silhouette and outfit.
+Preserve <target garment layers, sleeve coverage and accessories>;
+remove <unwanted source accessories>. Ignore incidental @Image2 artifacts
+outside the replacement; @Video1 owns all unrelated content.
+
+[Timeline Inheritance]
+<Target character> inherits every movement, gesture, gaze change, mouth movement,
+entrance, exit and occlusion of the original person at the same timing and speed.
+Adapt each source pose to the target anatomy at uniform overall scale and the
+source subject's apparent camera distance, preserving contact anchors,
+perspective and depth order. Joint positions and outline may differ.
+Do not stretch limbs or shorten legs to fit the source silhouette, pin feet
+to invented coordinates, or lock the moving performance to the still pose.
+
+[Contact and Occlusion]
+<Observed contact/occlusion windows, or explicit PENDING facts, without invented times.>
+
+[Content to Preserve]
+Keep every other person, prop, environment, camera, cuts, fractional source
+timing and lighting from @Video1. Match existing light and contact shadows.
+```
+
+For explicit **keep source outfit** or **keep source clothing**, replace the
+target clothing/accessory lines in both prompts with named source locks;
+target identity and body proportions still win. Surface conflicting contacts,
+missing inputs, model-pin conflicts or unsupported combined roles as unresolved.
+Use the brief's existing audio block unchanged; no sound edit follows from this
+stage. Scene generation and each video submit remain separate caller opt-ins.
+
+### Scene image disabled (explicit off)
+
 `@Image 1` and `@Image 2` are approved views of the target in the selected image roles.
 
 ```text

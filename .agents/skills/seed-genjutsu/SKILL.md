@@ -1,6 +1,6 @@
 ---
 name: seed-genjutsu
-description: Compose source-video transformation prompts for object swaps, motion recasts, restyles and VFX edits. Use for replacing or transforming existing footage, not new shots or character sheets.
+description: Compose source-video swap, recast, restyle and VFX prompts, with default-on Seedream 5.5 scene-image preparation for character swaps. Not for new shots, character creation or production execution.
 ---
 
 # Seed Genjutsu
@@ -8,6 +8,13 @@ description: Compose source-video transformation prompts for object swaps, motio
 Write a source-bound prompt package, chat-first and save-on-request. This is
 one prompt-composition leaf with four modes, not a production orchestrator.
 Read the selected mode and only its relevant same-bundle details.
+
+Character-class object swaps use a **default-on** two-stage
+[scene-image prompt handoff](references/scene-image.md).
+`scene_image_enabled: true` is a workflow choice, not an API field; explicit
+off wins. Still generation is not authorized by this default. Return both
+prompts with the scene slot pending; preserve conflicting model pins for
+resolution. Other swap classes and modes remain unchanged.
 
 ## Select the Mode
 

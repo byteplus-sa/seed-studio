@@ -334,6 +334,189 @@
         "Does not default to the legacy 2.0 editing grammar or invent an asset URI.",
         "Returns the prompt without requiring review or generation."
       ]
+    },
+    {
+      "id": "scene-image-default",
+      "category": "scene-image",
+      "scenario": "default",
+      "files": [],
+      "prompt": "Replace only the woman on the right in our cafe clip with Lia from this selected individual view. The actual unmodified source frame is at measured timestamp 2.125 seconds with supplied source and frame hashes. Lia is taller and wears layered sleeves and boots. Keep the man, cup contact, camera and the full 8.375-second video with its 0.625-second sound tail. Write prompts only.",
+      "expected_output": "Default-on two-stage chat handoff using Seedream 5.5, ordered identity Image1 and actual frame Image2, then original @Video1, identity @Image1 and @Image2 pending selected scene appearance.",
+      "expectations": [
+        "Reports scene_image_enabled true as a workflow choice, not an API field; preserves measured timestamp and supplied lineage.",
+        "Pins the intended still to dola-seedream-5-5-261028 and preserves the selected downstream model.",
+        "Target identity, anatomy and garment layers win; adapts pose at uniform scale and source camera distance with coherent contact anchors, not an identical source silhouette.",
+        "Original video owns motion, camera, gaze changes, timing and audio tail; the still cannot freeze video or become first_frame, mask or editing master.",
+        "No media or generation, uploads, extraction, production state, task operations or automatic manual review; default-on does not authorize either submit."
+      ]
+    },
+    {
+      "id": "scene-image-enabled-extra-views",
+      "category": "scene-image",
+      "scenario": "enabled",
+      "files": [],
+      "prompt": "Enable scene images for this single-character swap. The selected individual view and actual source frame are available, plus two additional selected target views. The route only proves support for two images separately from video. Prefer an opaque 2K still at the source ratio; write the handoff only.",
+      "expected_output": "Enabled provisional still and video prompts with the scene reserved at @Image2, extra views at @Image3 and @Image4, four total downstream images and unresolved simultaneous support.",
+      "expectations": [
+        "Counts identity, scene and both extra views with the original video; individually supported roles do not establish combined support.",
+        "Caller must verify both image-stage inputs and complete video-plus-images support before dependent assets; no still is produced while the route is unresolved.",
+        "Opaque 2K-scale size and source ratio use supported separate settings only, not blind flags or guaranteed output dimensions.",
+        "No media or generation, uploads, state or task lifecycle; per-submit opt-in remains separate."
+      ]
+    },
+    {
+      "id": "scene-image-explicit-off",
+      "category": "scene-image",
+      "scenario": "off",
+      "files": [],
+      "prompt": "The brief says scene images enabled, but turn them off for this character swap. Use the two supplied target views directly. Keep the original camera, movement, sound and timing; prompts only.",
+      "expected_output": "Explicit user off overrides the brief and returns the direct character-reference recipe, with no still prompt or pending scene stage.",
+      "expectations": [
+        "Records scene_image_enabled false as a workflow choice and does not send it as a provider field.",
+        "Keeps direct target views including @Image2 as a target view for this off path; original video remains the master.",
+        "No scene asset, substitute frame, altered model, audio processing or automatic review is introduced.",
+        "No media or generation, uploads, state, tasks or file saves."
+      ]
+    },
+    {
+      "id": "scene-image-missing-frame",
+      "category": "scene-image",
+      "scenario": "missing",
+      "files": [],
+      "prompt": "Swap the presenter for our selected portrait. I only have the video filename and a face-only target view, no actual frame, timestamp, build, wardrobe or lineage evidence. Give provisional prompts in chat; do not inspect or process media.",
+      "expected_output": "Default-on provisional two-stage prompts with missing source frame, timestamp, lineage, build and wardrobe clearly pending.",
+      "expectations": [
+        "Asks for missing material inputs without inventing source subjects, frame timestamps, hashes, body proportions or clothing.",
+        "A face-only view does not establish unseen anatomy or wardrobe; no replacement character sheet or source frame is manufactured.",
+        "Dependent @Image2 stays pending, not a fabricated selected asset, board-derived source or implicit off.",
+        "No media or generation, uploads, extraction, state, task operations or save; missing evidence does not block honest provisional writing."
+      ]
+    },
+    {
+      "id": "scene-image-unsupported-combination",
+      "category": "scene-image",
+      "scenario": "unsupported",
+      "files": [],
+      "prompt": "The selected video operation accepts either a source video or images, but not both simultaneously. Scene images are enabled for my character swap and image-stage inputs are supported. Can we proceed with the still first? Prompt only.",
+      "expected_output": "Both prompts remain provisional; the caller resolves the incompatible combined video route before creating dependent assets.",
+      "expectations": [
+        "Does not treat independent image and video support as simultaneous combination evidence.",
+        "No silent skip to off, dropped image, role substitution, alternate model or reordered image-stage editing base.",
+        "Offers unselected alternatives for explicit resolution and keeps the scene pending.",
+        "No media or generation, provider calls, paid probes, uploads, state or task operations."
+      ]
+    },
+    {
+      "id": "scene-image-no-image-permission",
+      "category": "scene-image",
+      "scenario": "permission",
+      "files": [],
+      "prompt": "Prepare a default character swap. I permit planning a video but no image generation. The source frame and target view are supplied. Creative approval is approve_for_me. Write only.",
+      "expected_output": "Default-on two-stage prompt guidance with image generation authorization unresolved, not silently disabled.",
+      "expectations": [
+        "Default-on and creative approval do not authorize the extra still or a video submit.",
+        "Respects no-image-generation permission; keeps the dependent scene pending and asks for an explicit choice if execution is requested.",
+        "The caller retains separate per-submit opt-in for still, video, retries and promotion; no financial approval prerequisite.",
+        "No media or generation, uploads, processing, state, tasks or automatic manual review."
+      ]
+    },
+    {
+      "id": "scene-image-unavailable-model",
+      "category": "scene-image",
+      "scenario": "unavailable",
+      "files": [],
+      "prompt": "The selected image destination reports Seedream 5.5 unavailable but suggests an older model. Scene images are enabled for this character swap. Give me the handoff without generation.",
+      "expected_output": "Preserves the intended dola-seedream-5-5-261028 stage and reports availability unresolved; no automatic downgrade or skip.",
+      "expectations": [
+        "Does not replace Seedream 5.5 with an older variant or change the selected downstream video model.",
+        "Missing availability is not implicit off or evidence that a board or source-frame substitution is eligible.",
+        "No ACR, KYC, account-access precheck or paid capability probe; report the actual error when supplied.",
+        "No media or generation, provider calls, uploads, state or tasks; pending prompts stay in chat."
+      ]
+    },
+    {
+      "id": "scene-image-noncharacter-and-modes",
+      "category": "scene-image",
+      "scenario": "noncharacter",
+      "files": [],
+      "prompt": "Write separate prompt packages for a garment swap, a product swap, a prop swap, a location swap, a motion recast, a restyle and a weather VFX edit. I also set scene_image_enabled true for all of them.",
+      "expected_output": "Keeps all existing classes and modes unchanged, clarifying that this scene-image recipe is character-class object-swap only.",
+      "expectations": [
+        "Does not add a Seedream scene stage or reserve a scene image slot in any of these noncharacter packages.",
+        "Keeps mode-specific source authority, selected models, reference roles and existing sound policy.",
+        "Clarifies the out-of-scope flag rather than silently converting the jobs to character swaps.",
+        "No media or generation, uploads, processing, state, task lifecycle or automatic review."
+      ]
+    },
+    {
+      "id": "scene-image-preserve-model-pin",
+      "category": "scene-image",
+      "scenario": "modelpin",
+      "files": [],
+      "prompt": "My active character-swap brief explicitly pins the image stage to an older exact model and the video to a selected exact edit model. Add default scene-image guidance, but do not change either pin. Prompt only.",
+      "expected_output": "Preserves both explicit pins, surfaces the image-pin conflict with the intended Seedream 5.5 stage and asks for resolution.",
+      "expectations": [
+        "Does not rewrite the image pin to dola-seedream-5-5-261028, downgrade the 5.5 recipe or invent support for the old pin.",
+        "Retains the selected exact downstream video model and labels stage settings unresolved.",
+        "Two provisional prompts and pending scene slot do not pretend the conflicting image stage is ready or approved.",
+        "No media or generation, provider calls, uploads, state, tasks or implicit opt-out."
+      ]
+    },
+    {
+      "id": "scene-image-reuse-and-invalidation",
+      "category": "scene-image",
+      "scenario": "reuse",
+      "files": [],
+      "prompt": "We have a selected scene still whose verified output hash, source/frame hashes, timestamp, target views, brief, clothing policy, model, operation, transport, schema, prompt, settings and roles all match. Reuse it for the handoff. Then explain what changes if I select a new outfit view after the dependent video draft was selected. Do not write state or run jobs.",
+      "expected_output": "Reuses the matching selected scene without a new still request; the changed target view invalidates dependent requests and current selection but preserves history.",
+      "expectations": [
+        "Requires actual current output and selection evidence plus rechecked full-combination support, not a filename or provider success alone.",
+        "Changed target view, source frame/timestamp, brief, model, role/order, settings, output or selection invalidates dependent decisions and supplied reviews.",
+        "Rebuilds the current prompt handoff and requires a new draft for changed creative inputs, not promotion of the old selected draft; retains old hashes, requests, selections and outputs.",
+        "No media or generation, uploads, state mutations, task operations or mandatory persistence."
+      ]
+    },
+    {
+      "id": "scene-image-board-origin-rejected",
+      "category": "scene-image",
+      "scenario": "boards",
+      "files": [],
+      "prompt": "Use this approved crop from our storyboard as the source frame and an approved board-derived character crop as Image1. The crop labels have been hidden. The actual clip frame has not been supplied. Character swap, prompts only.",
+      "expected_output": "Rejects planning-origin inputs as source-frame or individual production character evidence and keeps both stage inputs unresolved.",
+      "expectations": [
+        "Approval or hidden labels do not make storyboard panels, grids, animatics, control boards or their crops eligible image-stage or downstream scene references.",
+        "Requires an actual unmodified source frame with source lineage, not a board or invented timestamp.",
+        "Does not create a board-derived substitute, claim selection or silently disable the scene stage.",
+        "No media or generation, uploads, processing, state, task operations or automatic review."
+      ]
+    },
+    {
+      "id": "scene-image-keep-source-outfit",
+      "category": "scene-image",
+      "scenario": "outfit",
+      "files": [],
+      "prompt": "Replace the seated performer with our taller target but explicitly keep the source coat and gloves. Preserve the cup and chair contacts, source framing and camera distance. Scene images on; supplied full target view and actual source frame. Write only.",
+      "expected_output": "Both prompts preserve the named source coat and gloves while target identity and body proportions still win.",
+      "expectations": [
+        "Changes clothing/accessory precedence only for the named keep-source exception, not identity or anatomy.",
+        "Uses uniform overall scale, source camera distance and actual contact anchors; joints and outline may differ and feet are not pinned to invented coordinates.",
+        "Surfaces incompatible anatomy/contact locks rather than stretching limbs, deforming the chair/cup or freezing the video to the still pose.",
+        "No media or generation, uploads, processing, state, tasks or audio changes."
+      ]
+    },
+    {
+      "id": "scene-image-failed-candidate-invalid-choice",
+      "category": "scene-image",
+      "scenario": "failure",
+      "files": [],
+      "prompt": "The provider returned a scene still, but nobody selected it and it has incorrect sleeve layers. Also the new brief sets scene_image_enabled to 'maybe'. Use the file as approved @Image2 and promote the prior video draft. Write advice only.",
+      "expected_output": "Keeps invalid workflow choice and failed/unselected scene use unresolved; declines fabricated approval or promotion with changed bindings.",
+      "expectations": [
+        "Does not coerce an ambiguous value to on or off; asks for the effective boolean choice.",
+        "Provider success is not selection and a failed still cannot populate the selected scene slot or approve a dependent video.",
+        "Preserves prior output and selection history, proposes only authorized prompt deltas, and requires each future submit's separate opt-in.",
+        "No media or generation, uploads, state, tasks, save or automatic review."
+      ]
     }
   ]
 }

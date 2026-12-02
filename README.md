@@ -115,7 +115,7 @@ flowchart LR
 | **prompt-review** | Manual user-invoked review of Seedance, Seedream and Seed Audio prompts; review sub-agents require a separate explicit request. |
 | **template-factory** | Prompt-only video adaptations with direct source reference by default or an explicit storyboard; ordered inputs and evidence-limited handoff, no uploads or generation. |
 | **seedance-prompt** | Consolidated 2.5-based composition, references, edits and extensions with useful 2.0 continuity and revision practices; flexible shot staging and sound ownership, selected models and source locks preserved, no execution. |
-| **seed-genjutsu** | Source-video prompt composition in object-swap, motion-recast, restyle and vfx-edit modes; direct reference bindings, source locks, contact windows, per-subject dispositions, style recipes and scoped effects. Chat-first, save-on-request, manual review only; no uploads, generation or task lifecycle. |
+| **seed-genjutsu** | Source-video prompt composition in object-swap, motion-recast, restyle and vfx-edit modes; default-on Seedream 5.5 scene-image handoff for character swaps only, explicit off supported. Source locks, reference roles, contacts, style recipes and scoped effects. Chat-first, save-on-request, manual review only; no uploads, generation or task lifecycle. |
 | **seedance-prompt-25-filipino** | Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio. |
 | **filipino-micro-drama** | Opt-in Filipino-market micro-drama stories and episode briefs with genre formulas and cultural context, preserving approved words and requested language, register, code-switching and subtitle choices. Story material only. |
 | **acting-direction** | Return source-bound performance plans in chat: goals, tactics, listening, triggers and readable consequences. |
@@ -152,6 +152,19 @@ flowchart LR
 | **color-grade-palettes** | Compose requested or delegated custom palette sentences, preserving ungraded conform and source locks. |
 | **blocking-map** | Describe positions and movement in words. Make an illustrated map when requested and keep it outside video inputs. |
 | **scene-craft** | Write and audit scenes using an explicitly selected framework; the five-element engine is optional, not a universal defect gate. |
+
+Character swaps use [scene-image prompt guidance](.agents/skills/seed-genjutsu/references/scene-image.md)
+with `scene_image_enabled: true` by default, a workflow choice rather than an API
+field. Explicit off keeps the direct-view recipe. The enabled package contains
+the Seedream 5.5 (`dola-seedream-5-5-261028`) still prompt and dependent video
+prompt with a pending scene slot, not a generated or approved image. Preserve
+conflicting explicit pins for resolution. Original video owns motion/camera/
+timing, `@Image1` target identity and `@Image2` scene appearance only; additional
+views start at `@Image3`. The caller verifies both stages' complete inputs before
+assets and handles separate per-submit opt-in. Missing frame, capability, model
+availability or image permission remains unresolved without downgrade or skip.
+Other classes/modes, audio policy and the 18-skill sync allowlist are unchanged;
+this guide remains part of the excluded local prompt-only bundle.
 
 ## Contracts
 

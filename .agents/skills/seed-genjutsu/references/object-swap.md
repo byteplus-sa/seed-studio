@@ -10,6 +10,14 @@ Object Swap changes **one named element** in existing footage and keeps the
 rest of the shot as filmed. `@Video 1` is the sole editing master; one or more
 reference images define only the target's appearance.
 
+For character-class swaps only, default to `scene_image_enabled: true` as a
+workflow choice, never an API field. Follow the same-bundle
+[scene-image guide](scene-image.md): compose a Seedream 5.5 still prompt and
+dependent video prompt in chat, with a pending scene slot. Explicit off wins
+and uses direct character views. Missing frame, image permission, exact-model
+availability or full-combination support stays unresolved, not an implicit off
+or model downgrade. All other classes and modes remain unchanged.
+
 ## Boundary
 
 | Need | Mode | What survives from the source |
@@ -49,7 +57,10 @@ Input:
 Output: a swap prompt package delivered in chat, with ordered
 `@Video 1`/`@Image N` bindings and roles, the five-part contract facts,
 contact windows, the prompt, the parameter block, the sound intent, and
-the test-ladder rung.
+the test-ladder rung. Enabled character swaps return two prompt stages with
+image-stage Image1 identity and Image2 actual source frame; downstream @Image1
+identity and @Image2 pending selected scene appearance. Preserve available
+timestamp and lineage; missing facts are provisional, not fabricated.
 
 ## Hard rules
 
@@ -64,6 +75,11 @@ the test-ladder rung.
    explicit authorization for a separate copy, not a preset assumption.
 4. **Reference budget**: 1–5 target images, one view per image, no collage.
    Several views of one target state that the output contains only one.
+   For enabled character swaps reserve downstream `@Image2` for the scene
+   and place additional target views at `@Image3` onward. Count the scene plus
+   all selected views in the full simultaneous video/image combination before
+   dependent assets; use that route's verified limits, not a blind five-image
+   assumption. Other classes and explicit-off reference recipes stay unchanged.
 5. **No baked text.** A label printed on a product is part of the product;
    captions, taglines, CTAs and end cards are added in post.
 6. **Test ladder**: apply [Preview evidence](#preview-evidence) to the selected
@@ -109,6 +125,11 @@ never prompt text:
 - `videos`: the compatible original source as `@Video 1`, first in order, using the verified source
   representation for this destination and each person in the footage.
 - `images`: target views as `reference_image`, in binding order.
+  Enabled character swaps use identity `@Image1`, selected scene `@Image2`
+  for scene appearance only, then additional views at `@Image3` onward.
+  The generated still is never `first_frame`, a mask or editing master.
+  Verify the total image count and original video together; a pending scene
+  slot cannot be submitted. `scene_image_enabled` is not sent to the provider.
 - `omni_reference_task_type`: `edit` when supported, not an assumed
   `edit_video` alias. Verify the current model and destination's accepted
   operation; test the current target class, contacts and camera motion without
@@ -140,11 +161,17 @@ preparation recipes as conditional on these checks, not default trim instruction
    with the user's agreement.
 3. **Facts.** Inspect the source and note descriptors, counts and contact
    windows. Uncertain facts stay open questions.
-4. **Target.** Confirm the approved element. For a character, bind the supplied views in the supported image role.
+4. **Target.** Confirm the selected element. For a character, resolve the
+   effective scene-image choice. If enabled, follow [scene-image](scene-image.md)
+   for ordered still inputs, anatomy/clothing precedence and the pending scene
+   dependency. Otherwise bind direct views in supported roles.
 5. **Prompt.** Fill the class template in
    [swap templates](swap-templates.md).
 6. **Deliver.** Deliver bindings, facts, prompt, parameter block, audio route
-   and rung in chat.
+   and rung in chat. Enabled character swaps include both prompts, the exact
+   image pin and selected video model, unresolved settings and reuse or
+   invalidation guidance. The caller verifies both stages and handles separate
+   per-submit opt-in; neither default-on nor creative selection authorizes media.
 7. **Acceptance checks.** When the user shares or describes the output,
    apply [swap checks](swap-qa.md), including actual listening.
    Missing evidence remains unresolved; checks do not authorize audio repair.
@@ -182,6 +209,10 @@ route per retry.
 - [ ] Preservation list names faces, accessories, hands, camera and lighting
 - [ ] Source and target references use supported roles
 - [ ] Target reference states what to ignore in the image
-- [ ] 1–5 target images, one view each
+- [ ] Character scene-image choice resolved; explicit off wins
+- [ ] Enabled character handoff has both prompts and a pending scene slot
+- [ ] Scene plus all additional views counted with the original video;
+      `@Image2` reserved for selected scene appearance, not an identity view
+- [ ] Preferred target views are individual images; exact limits verified
 - [ ] Sound intent and capability checked; any audio change explicitly authorized
 - [ ] Ladder rung stated

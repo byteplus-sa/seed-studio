@@ -1,4 +1,4 @@
 interface:
   display_name: "Seed Genjutsu"
-  short_description: "Source-video swap, recast, restyle and VFX prompts"
-  default_prompt: "Use $seed-genjutsu to compose a source-bound transformation prompt in chat, preserving the selected exact model, references, timing and sound. Do not upload or generate media."
+  short_description: "Source edits with default-on character scene prompts"
+  default_prompt: "Use $seed-genjutsu to compose source-bound prompts in chat, preserving exact model pins, references, timing and sound. Character swaps use default-on scene_image_enabled as a workflow choice with both prompts and a pending scene slot; explicit off wins and other classes/modes stay unchanged. Do not upload or generate media."

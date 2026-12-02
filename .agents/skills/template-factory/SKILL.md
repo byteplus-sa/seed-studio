@@ -24,6 +24,16 @@ Recommend direct image/video upload for source and target references, including 
 List the bindings in order. The caller handles any uploads. Report a provider rejection and
 leave the rejected input pending. See [video inputs](../../contracts/video-to-video-inputs.md#template-factory-direct-uploads).
 
+For character-class object swaps, compose with the local source-edit leaf's
+[scene-image handoff](../seed-genjutsu/references/scene-image.md).
+`scene_image_enabled: true` is default-on as a workflow choice, not an API field;
+explicit off wins. Return both prompts with a pending scene slot, not a generated
+or approved asset. Preserve explicit model-pin conflicts for resolution. The
+caller verifies image inputs and original video plus scene and every selected
+target view together before dependent assets, and handles each submit's opt-in.
+Unsupported or unavailable enabled stages stay unresolved, not silently off.
+Other swap classes, adaptation modes and storyboard policy remain unchanged.
+
 ## Scope And Evidence
 
 Inspiration-only footage stays on the inspection path: translate observed

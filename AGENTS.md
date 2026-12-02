@@ -344,3 +344,16 @@ review only when invoked. The caller owns any authorized execution; the leaf
 does not upload, generate, manage tasks or write production state. Preserve
 direct human-reference inputs and brief-led writing when maintaining its modes.
 Character sheets, portraits, Template Factory and `seedance-prompt` remain separate.
+
+Character-class object swaps use the default-on
+[scene-image prompt handoff](.agents/skills/seed-genjutsu/references/scene-image.md):
+`scene_image_enabled: true` is a workflow choice, not an API field. Explicit off
+wins; other classes and modes stay unchanged. Return both prompts in chat with
+the scene slot pending. Pin the intended still stage to Seedream 5.5
+`dola-seedream-5-5-261028`; preserve conflicting explicit pins and surface them.
+The caller verifies image-stage inputs and the complete original-video-plus-
+images combination before dependent assets, counting the scene and every
+selected view, and handles separate per-submit opt-in. Missing frame, support,
+model availability or image permission stays unresolved, not a downgrade or
+implicit off. This same-bundle guide remains excluded from sync and adds no
+runtime, source-analysis dependency, production state or review pipeline.
