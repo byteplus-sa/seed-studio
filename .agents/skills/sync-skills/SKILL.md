@@ -95,6 +95,8 @@ versus final settings, evidence-scoped quotas and measured-stream conform.
 Do not import runtime adapters, a catalog or production/provider machinery
 into Studio. Keep upstream provenance and historical records unchanged.
 No dirty-source override bypasses destination or ownership protection.
+Preserve custom pacing, brief-led motion design, and the edit boundary for
+an explicitly requested audio change when comparing shared skill files.
 
 Prompt review is manual and isolated in both depth modes. Strict adds validity
 detail and candidate inspection, not pipeline invocation. Creative approval

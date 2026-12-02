@@ -295,29 +295,11 @@ Unavailable listening evidence stays unresolved; it does not justify a repair.
     stated. Move simplicity is a heuristic, not a count limit. Return genuine
     simultaneous conflicts; preserve a requested static camera and source locks.
 
-24a. **Requested shot plan carried.** When the user requests or supplies a shot
-    plan, each shot carries its duration, purpose, framing, camera move or
-    static reason, visible lens intent and motivated light. Compare the prompt
-    with that plan and confirmed axes; report dropped facts or broken locks.
-    No separate plan is required for ordinary prompt requests.
+24a. **Requested shot plan carried.** Compare the prompt with the supplied plan and source locks. Check the event, visible action and relevant sound. Assess optics, camera, lighting or other craft choices when requested, supplied or delegated. A staging-only plan can describe a handoff in a held frame.
 
-24b. **Variety fits the requested energy.** For an explicitly requested dynamic
-    sequence, compare neighboring shot sizes, angles, moves and key sides with
-    the requested plan. Treat the shot-design thresholds as craft heuristics,
-    not model guarantees. Preserve dialogue readability, fixed song timing,
-    static formats and source-preserving edits. Actor energy, camera energy and
-    edit rhythm are separate choices. Repeated framing, equal durations,
-    clean singles and sustained holds need no exception count. There is no
-    mandatory cadence, coverage mix, turn shot or "wow" image.
+24b. **Timing and coverage.** Preserve the intended pace, holds and any exact edit or music cues. Where varied coverage is requested, check what each change lets the viewer see. Dialogue can remain readable during energetic movement.
 
-24c. **Motivated light and readable holds.** A planned source keeps its world
-    position across cuts; a new source needs a visible motivating event. A
-    light that goes off, dims or flickers inside a shot matches a cue recorded
-    on a planned source, with its time and trigger. A static hold may
-    emphasize performance or contrast with motion. Never add camera movement
-    against a user lock merely to meet a variety target. Repeated
-    `performance_hold` reasons and a whole held scene are valid when they
-    sustain the intended attention.
+24c. **Light and movement.** For a supplied light or camera cue, check its source, trigger and visible result. Intentional stillness can carry a whole shot or scene.
 
 24d. **Assembly precision and motion remedies.** Exact blink cuts, intercuts or
     vision flashes belong in assembly when prompted timing cannot meet the

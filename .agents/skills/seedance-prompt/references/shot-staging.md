@@ -13,8 +13,7 @@ mode selection and caller responsibilities.
 ## Shots or stages
 
 When a multi-shot prompt or shot plan is requested or supplied, a clip that cuts
-is staged by **shot**: each shot is one camera setup with its
-own size, angle, move and light. A clip that never cuts is staged by **stage**
+is staged by **shot**. Describe each setup using the facts the brief or plan supplies. A clip that never cuts is staged by **stage**
 (see [Scene staging](scene-action.md#scene-staging)). A shot or stage may carry
 readable ordered actions, reveals or a sustained state; it is not a single-event
 container. Preserve any requested camera path or hold for the continuous take.
@@ -26,15 +25,15 @@ container. Preserve any requested camera path or hold for the continuous take.
 | A held reaction or a static-by-design format | Single shot | In the requested hold; no separate justification record |
 
 The six-part formula requires only Subject and Action. Camera, light and other
-axes remain optional unless requested or supplied in an accepted shot plan.
-Preserve those planned facts rather than flattening them into one global setup.
+axes can come from the brief, the accepted plan or the writer’s staging
+choices. Preserve supplied facts in the shots where they apply.
 
 ## Per-shot template
 
-State the subjects and shared scene once, then one line per shot. Include grade,
-camera and light facts only when requested or supplied; the full template below
-illustrates a shot plan containing all three axes. Scope brief-derived look
-transitions to their intended shots or intervals; preserve locked palettes
+State the subjects and shared scene once, then one line per shot. Include the
+camera or lighting details that help the viewer read the scene. The example
+below illustrates a shot plan that also specifies a grade. Scope brief-derived
+look transitions to their intended shots or intervals. Preserve locked palettes
 and unchanged looks.
 
 ```text
@@ -54,7 +53,7 @@ Audio includes <dialogue, ambience, sound effects or music>.
 
 Rules:
 
-1. Open each shot line with the camera facts, then the action, then the light.
+1. Describe the action and carry any supplied camera or light facts into the relevant shot.
    Camera moves use the vocabulary in
    [Camera language](audio-performance-camera.md#camera-language).
 2. One or two camera moves is a simplicity heuristic, not a cap on requested
@@ -77,17 +76,14 @@ Rules:
 
 ## Carrying a shot plan
 
-When a shot plan exists for the scene, copy each shot's size, angle, framing, featured subjects, move and
-light facts into its shot line without softening them. If the prompt cannot hold
-a planned fact, report the conflict to the plan owner instead of dropping it. A
-confirmed project axis appears in the shot lines or carries a scene override.
+Carry the plan’s actual choices into the corresponding shot lines. A staging-only
+plan may simply place the people and the handoff. A lighting or camera plan can
+specify its source or path. Raise a conflict before changing a confirmed choice.
 Storyboard grids and blockout images are planning aids; the plan's facts go in
 the prompt text.
 
-When no plan exists, compose only the requested axes. Ask a focused question
-when a missing decision materially changes the intended result; do not require
-a plan for every prompt. Do not pad the Camera slot with unrequested competing
-presets; fill it from a supplied plan or the user's request.
+When there is no plan, compose directly from the idea. Choose a viewpoint
+that shows the action and the relevant response. A held frame may cover both.
 
 ## Dialogue inside shots
 

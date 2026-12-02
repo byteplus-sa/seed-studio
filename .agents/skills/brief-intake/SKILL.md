@@ -67,8 +67,9 @@ Label additions as creative proposals, not established source facts or user
 approvals. Preserve factual claims, supplied scripts, identities, source edits
 and explicit locks. A source-preserving task changes only its authorized
 `may_change` scope; creative delegation does not reopen protected material.
-Missing facts, rights or consent remain unresolved. Missing technical move or
-preset names need not block an otherwise clear creative brief.
+Missing facts, rights or consent remain unresolved. For a usable one-line idea,
+draft a direction now. Choose the framing, staging and light the scene needs.
+Keep those choices open to revision.
 
 Three questions sharpen a dramatic brief without adding a questionnaire.
 Answer them from the brief when you can and ask only when the answer changes
@@ -107,8 +108,9 @@ Choose by sound ownership: native dialogue or requested diegetic sound in
 wordless scenes, picture-only for an exact master or controlled post sound,
 and purposeful silence serve different needs. Native audio can add unwanted
 music or voices despite exclusions, so propose picture-only when strict control
-matters and confirm supported destination controls. If sound ownership is
-unresolved, ask which route is wanted; wordless does not imply picture-only.
+matters and confirm supported destination controls. A draft can suggest sound
+or leave its route open. If audio ownership is unresolved and affects the
+requested result, ask before generation. Wordless scenes may use native sound.
 Preserve any accepted audio choice; separate lip-sync audio remains opt-in.
 For delegated art direction, a custom
 palette, lens character or film look may be proposed without a named preset.

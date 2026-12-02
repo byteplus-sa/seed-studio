@@ -1,19 +1,16 @@
 # Episode Structure
 
-Read [the entrypoint](../SKILL.md). Use this reference when drafting or
-checking an episode brief. It sets the vertical micro-drama format that the
-Filipino formulas, dialogue and signifiers fill.
+Use this example when the brief selects a vertical cliffhanger serial. Its
+timings, cast size, coverage and cards are adjustable production choices.
+A request for a Filipino setting or language alone goes directly to the
+[episode brief](episode-brief.md).
 
-## Format
+## Example format
 
-- 9:16 vertical, 45–60 s delivered, three scene clips of about 15 / 20 / 15 s.
-- Cast of at most three recurring characters per episode; incidental extras are
-  described in scene direction, not canonized.
-- One or two locations. One location per scene keeps geography stable.
-- Dialogue carries the plot. Aim for 3–5 short lines per clip when measured
-  delivery or a native-language-informed read fits, with pauses, onset and tail.
-  No fixed spoken-second or English word-rate threshold applies to every
-  language. Preserve exact text; propose retiming before authorized rewrites.
+A 9:16 episode might run 45–60 seconds with three clips of about 15 / 20 / 15
+seconds. A small cast and a few locations can simplify continuity. Derive
+speech duration from the actual lines, pauses and a language-informed read.
+Preserve exact dialogue and discuss retiming when it exceeds the slot.
 
 ## Beat template
 
@@ -39,8 +36,8 @@ injury detail and weapons.
 - The victim is revealed to have an agenda of their own.
 - A supernatural tell seen only by the audience (a shadow, a reflection).
 
-End on a held close-up of at least 1.5 s before the card. Do not resolve the
-question inside the episode.
+When an unresolved ending is selected, leave its question open. Choose the final
+framing and hold for the beat or follow the requested recurring signature.
 
 ## Cards
 
@@ -56,15 +53,5 @@ their intent:
 
 ## Episode brief fields
 
-Every brief supplies:
-
-1. `slug`, title, market, language and register, formula.
-2. Logline in one sentence.
-3. Cast table: name, age, look, wardrobe, always-worn items, role.
-4. Locations: layout, light, time of day, geography-critical landmarks.
-5. Props that pass the threshold: story-critical or identity-critical only.
-6. Three scenes, each with duration, action beats, exact locked dialogue in
-   `{braces}` with speaker, the turn or proof beat, and the final visible state.
-7. Subtitle translations only for the requested target languages, or none.
-8. Content limits: fictional characters only, no real brands, no legible
-   signage, non-injurious conflict.
+Use the [episode brief](episode-brief.md) for the general handoff. Include
+the chosen serial devices and any confirmed timing or card locks.

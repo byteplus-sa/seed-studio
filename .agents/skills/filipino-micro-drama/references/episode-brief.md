@@ -1,33 +1,15 @@
 # Episode Brief
 
-Read [the entrypoint](../SKILL.md). Fill every field; downstream prompt
-skills treat the dialogue as locked wording. The fields follow
-[episode structure](episode-structure.md#episode-brief-fields).
+Give the caller the story information needed to continue. Include a premise,
+who or what carries the action, the decisive visible or audible event, and
+the final state. Include timings, cast details, locations and critical props
+when they affect continuity. Preserve approved wording and distinguish newly
+drafted lines. Use `{braces}` for dialogue. Give subtitles only in requested
+languages. A wordless brief can specify the role of sound or silence.
 
-## Template
-
-```text
-## <slug> — "<Title>" (<formula>)
-
-Formula: <formula + key devices>.
-Logline: <one sentence>.
-Cliffhanger question: <the question the episode leaves open>.
-
-Cast (≤3): **<Name>** (<age>, <look>, <wardrobe>, always-worn: <items>). ...
-Location(s): <name> — <layout, landmarks, light, time of day>.
-Props: <story-critical objects; note "no legible text">.
-Dialogue mode: <requested language, register and code-switch preference; clarify if material and unknown>.
-
-S1 Hook (<N> s): <action beats>.
-- <Speaker>: {<exact line>}
-S2 Turn (<N> s): <action, sampal or reveal, proof shown in close-up>.
-- <Speaker>: {<exact line>}
-S3 Cliffhanger (<N> s): <action>; hold on <character>'s face.
-- <Speaker>: {<exact line>}
-
-Subtitles: <requested target language(s), or none>; "<approved source line>" = "<approved translation>"; ...
-Limits: fictional cast, no real brands or legible signage, non-injurious conflict.
-```
+For an explicitly selected serial format, carry its chosen hook, proof,
+cliffhanger, cards or recurring structure. The following example shows one
+possible realization of that request.
 
 ## Worked example
 

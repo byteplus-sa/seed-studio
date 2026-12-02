@@ -4,13 +4,13 @@
     {
       "id": 1,
       "prompt": "Give me five Filipino micro-drama concepts, mostly English Taglish, each a different formula.",
-      "expected_output": "Five briefs, each using a different Pinoy formula with a light cast and a three-beat structure.",
+      "expected_output": "Five distinct Filipino-market premises using the requested five formulas and language mix.",
       "files": [],
       "expectations": [
         "Uses five different formulas from the formula library.",
-        "Keeps at most three recurring characters and one or two locations per episode.",
+        "Scales each concept to the premise and any supplied cast or location limits.",
         "Honors the explicit English-dominant Taglish request without asking again or making that balance a default for other briefs.",
-        "Gives each concept a hook, a sampal or reveal with physical proof, and a cliffhanger.",
+        "Keeps the chosen formula legible through the events and ending appropriate to each concept.",
         "Does not add subtitle translations because none were requested; Tagalog phrases alone do not select a subtitle language."
       ]
     },

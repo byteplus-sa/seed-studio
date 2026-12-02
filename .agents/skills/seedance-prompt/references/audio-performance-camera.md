@@ -196,8 +196,9 @@ support or failure for another model, operation or reference bundle. Preserve
 compatible choreography and source locks; clarify actual simultaneous conflicts.
 
 For a requested or supplied shot plan, keep each shot's size, angle and move on
-its own line; see [Shot Staging](shot-staging.md). Do not add camera axes to a
-prompt that does not request them.
+its own line as shown in [Shot Staging](shot-staging.md). For a new shot with
+open framing, choose a viewpoint that serves the action. Preserve the camera
+in a source-locked edit.
 
 ### Basic terms
 

@@ -7,7 +7,7 @@ want, the agent composes a production-grade prompt from the skill libraries and
 hands you a copy-paste block for the Lumina UI. Want a second opinion? Run
 `/prompt-review` yourself; neither review mode invokes it automatically.
 
-Generation is optional. With `ark-mcp` or `arkcli` connected, an explicit
+Generation is optional. With Seed MCP, legacy Ark MCP or `arkcli` connected, an explicit
 generation request submits the exact prompt you saw after you confirm each
 submit's model, ordered references and parameters. This is generation opt-in,
 not financial approval: no project budget, cap, estimate or spending
@@ -29,8 +29,9 @@ listening remain distinct from editing. Native generation and source-audio
 preservation require exact destination evidence, not a model-family assumption.
 See [Audio-video alignment](.agents/contracts/audio-video-alignment.md).
 
-Ark MCP usage guidance comes from the global skill at
-`~/.agents/skills/ark-mcp/SKILL.md`; no project-local copy or alias is shipped.
+Hosted Seed MCP guidance lives in `~/.agents/skills/seed-mcp/SKILL.md`.
+For a legacy Ark MCP connection use `~/.agents/skills/ark-mcp/SKILL.md`.
+Detect the offered discovery and operation tools on the selected connection.
 Repository contracts remain authoritative for generation scope, review,
 model selection and persistence. If the global skill is missing, report it
 and use live MCP tool schemas and official documentation; do not recreate
@@ -61,7 +62,7 @@ See [Review mode](.agents/contracts/review-mode.md).
 
 | This repo **is** | This repo **is not** |
 |---|---|
-| Prompt composition skills for Seed-family models | A generation pipeline — you paste prompts into the destination UI, or opt in to a confirmed submit through your own `ark-mcp` / `arkcli`, or explicitly requested direct HTTP |
+| Prompt composition skills for Seed-family models | A generation pipeline — you paste prompts into the destination UI, or opt in to a confirmed submit through your own Seed MCP, legacy Ark MCP or `arkcli`, or explicitly requested direct HTTP |
 | An optional, user-invoked review (`/prompt-review`) | A renderer — static and motion graphics are out of scope |
 | Chat-first delivery of paste-ready prompt blocks | A bundled media editor or 3D tool; authorized caller-owned media work uses available tools, not prompt leaves |
 | Optional local prompt drafts under `projects/` | A production canvas — no stage machinery, no task registry |
@@ -130,7 +131,7 @@ flowchart LR
 | **seedance-graybox-world** | Write Seedance edit prompts for Blender-rendered videos (playblasts, graybox/previz, finished renders); change appearance while preserving Blender's motion, camera, and timing. |
 | **seedance-lens-presets** | Translate a lens, focal length, aperture, or sensor request into a canonical visible-result phrase for Seedance prompts or Seedream style. |
 | **seedance-lighting-presets** | Translate a named lighting setup into a canonical Seedream `Lighting:` recipe and a matching Seedance visual-style lighting phrase. |
-| **seedance-pacing-presets** | Turn a named pacing preset (speed ramp, slow motion, bullet time, montage, cut rhythm, impact moment) into a timestamped motion, cut, and pacing block. |
+| **seedance-pacing-presets** | Describe a hold, change of pace or cut in the timing the brief calls for. |
 | **seedance-motion-design** | Write Seedance motion-design prompts; storyboard panels stay planning-only and exact typography/UI stay in post. |
 | **seedance-music-video** | Develop track-informed music-video treatments with intentional escalation, restraint, repetition or counterpoint and optional evidence-based synchronization. |
 | **seedance-restoration** | Write Seedance video-to-video restoration prompts that remove grain, noise, scratch lines, dust, and flicker from aged footage while preserving the shot. |
@@ -152,7 +153,7 @@ flowchart LR
 | **ugc-ad-modes** | Write hooks, scripts and Seedance prompts for nine ad modes using supplied product facts, audience objections, supported claims and accurate CTAs. |
 | **ugc-motion-presets** | Turn a named UGC motion preset (Atomic, Outfit Switch, Eating Zoom, Yacht, ...) into a canonical Seedance prompt block with reference bindings, duration, and constraint flags. |
 | **color-grade-palettes** | Compose requested or delegated custom palette sentences, preserving ungraded conform and source locks. |
-| **blocking-map** | Plan multi-character geometry while preserving the approved medium; control drawings remain optional, explicitly selected references. |
+| **blocking-map** | Describe positions and movement in words. Make an illustrated map when requested and keep it outside video inputs. |
 | **scene-craft** | Write and audit scenes using an explicitly selected framework; the five-element engine is optional, not a universal defect gate. |
 
 ## Contracts
@@ -166,7 +167,7 @@ flowchart LR
 | Canon, props, screens and reference roles | [`.agents/contracts/element-identification.md`](.agents/contracts/element-identification.md) |
 | Dialogue synchronization and assembly | [`.agents/contracts/audio-video-alignment.md`](.agents/contracts/audio-video-alignment.md) |
 | Source footage, Virtual Portrait identities and audio preservation for swap, recast and restyle | [`.agents/contracts/video-to-video-inputs.md`](.agents/contracts/video-to-video-inputs.md) |
-| Optional generation via `ark-mcp` / `arkcli` or explicitly requested direct HTTP | [`.agents/contracts/generation-transport.md`](.agents/contracts/generation-transport.md) |
+| Optional generation via Seed MCP, legacy Ark MCP or `arkcli` or explicitly requested direct HTTP | [`.agents/contracts/generation-transport.md`](.agents/contracts/generation-transport.md) |
 
 ## Repository structure
 
