@@ -26,9 +26,9 @@ they are prompt-composition only and never call the API themselves.
 | Editorial structure: intercut, ellipsis, inserts | `seedance-pacing-presets`, `seedance-shot-design` | Blink cuts, intercuts and vision flashes are assembly-only cuts: each side is generated at a natural length and cut in post; the scene's shot plan records them |
 | Sonic motif and voice treatment | `seed-audio-prompt` | A recurring sound for a power or ordeal (layered voice, abrasive drone, solo vocal) with one curve keyed to the scene's beats |
 | Storyboard prompts | `seedream-storyboard`, `template-factory` | Panel and grid prompts (sketch default, single-image grid or separate images); `template-factory` authors them only for explicitly requested storyboard adaptation; full multi-scene production is out of scope in this workspace |
-| Motion recast of a source clip | `seedance-motion-recast` | Keep a source clip's motion, camera, cuts and timing; rebuild cast, wardrobe, product, location and style from references |
-| Object swap in existing footage | `seedance-object-swap` | Replace one character, outfit, product, prop or location and keep everything else as filmed |
-| Restyle a whole clip | `seedance-restyle` | Redraw the same cast, place, motion and camera in a new visual medium |
+| Motion recast of a source clip | `seed-genjutsu` (`motion-recast` mode) | Keep a source clip's motion, camera, cuts and timing; rebuild cast, wardrobe, product, location and style from references |
+| Object swap in existing footage | `seed-genjutsu` (`object-swap` mode) | Replace one character, outfit, product, prop or location and keep everything else as filmed |
+| Restyle a whole clip | `seed-genjutsu` (`restyle` mode) | Redraw the same cast, place, motion and camera in a new visual medium |
 
 ## Composition rules
 

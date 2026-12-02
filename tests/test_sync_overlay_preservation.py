@@ -79,7 +79,7 @@ class SyncOverlayPreservationTests(unittest.TestCase):
         )
 
     def snapshot(self, repository):
-        result = {}
+        result: dict[str, tuple[str, str] | tuple[str, bytes, int] | tuple[str]] = {}
         for path in sorted((repository / ".agents").rglob("*")):
             relative = str(path.relative_to(repository))
             if path.is_symlink():
@@ -397,7 +397,11 @@ class SyncOverlayPreservationTests(unittest.TestCase):
         )
 
     def test_retired_prompt_bundles_are_rejected_even_when_present_upstream(self):
-        for skill in ("seedance-prompt-20", "seedance-prompt-25"):
+        for skill in (
+            "seedance-prompt-20", "seedance-prompt-25", "seed-genjutsu",
+            "seedance-object-swap", "seedance-motion-recast",
+            "seedance-restyle", "seedance-vfx-prompt",
+        ):
             for repository in (self.source, self.destination):
                 self.write(repository, skill, "SKILL.md", "Retired prompt\n")
                 self.commit(repository)
@@ -409,13 +413,23 @@ class SyncOverlayPreservationTests(unittest.TestCase):
                     self.assertIn("not allowlisted", result.stderr)
 
     def test_retired_prompt_callers_require_scrubbing_but_specialists_survive(self):
-        for skill in ("seedance-prompt-20", "seedance-prompt-25"):
+        for skill in (
+            "seedance-prompt-20", "seedance-prompt-25",
+            "seedance-object-swap", "seedance-motion-recast",
+            "seedance-restyle", "seedance-vfx-prompt",
+        ):
             with self.subTest(skill=skill):
                 self.setUp()
                 self.write(self.source, LOCATION, "SKILL.md", f"Compose with `{skill}`\n")
                 self.commit(self.source)
+                before = self.snapshot(self.destination)
+                plan = self.sync("plan")
+                self.assertEqual(plan.returncode, 0, plan.stdout + plan.stderr)
+                self.assertIn("would bring in 1 reference(s)", plan.stdout)
+                self.assertEqual(self.snapshot(self.destination), before)
                 result = self.sync()
                 self.assertEqual(result.returncode, 4, result.stdout + result.stderr)
+                self.assertIn(skill, result.stdout)
         self.setUp()
         self.write(
             self.source, LOCATION, "SKILL.md",
@@ -425,16 +439,55 @@ class SyncOverlayPreservationTests(unittest.TestCase):
         result = self.sync()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_retired_family_paths_are_scrubbed_except_pinned_source_links(self):
+        pinned = (
+            "https://github.com/byteplus-sa/ark-director/blob/0539a2e3/"
+            ".agents/skills/seedance-vfx-prompt/references/seedance-25-edit.md"
+        )
+        for wording, expected in (
+            (f"Historical [source]({pinned})\n", 0),
+            (f"Historical [source]({pinned}); use `seedance-vfx-prompt` now.\n", 4),
+            (f"Live [source]({pinned.replace('0539a2e3', 'main')})\n", 4),
+            ("Read ../seedance-restyle/SKILL.md\n", 4),
+        ):
+            with self.subTest(wording=wording):
+                self.setUp()
+                self.write(self.source, LOCATION, "SKILL.md", wording)
+                self.commit(self.source)
+                result = self.sync()
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+
     def test_full_sync_ignores_retired_upstream_bundles_and_local_generic_overlay(self):
         text = (SCRIPTS / "sync.sh").read_text()
-        allowlist = re.search(r'^ALLOWLIST="([^"]+)"', text, re.MULTILINE).group(1).split()
+        match = re.search(r'^ALLOWLIST="([^"]+)"', text, re.MULTILINE)
+        if match is None:
+            self.fail("Sync allowlist is missing")
+        allowlist = match.group(1).split()
         for skill in allowlist:
             for repository in (self.source, self.destination):
                 self.write(repository, skill, "SKILL.md", f"# {skill}\n")
-        for skill in ("seedance-prompt-20", "seedance-prompt-25"):
+        retired = (
+            "seedance-prompt-20", "seedance-prompt-25",
+            "seedance-object-swap", "seedance-motion-recast",
+            "seedance-restyle", "seedance-vfx-prompt",
+        )
+        for skill in retired:
             self.write(self.source, skill, "SKILL.md", "Retired upstream bundle\n")
         self.write(self.source, "seedance-prompt", "SKILL.md", "Upstream generic\n")
         self.write(self.destination, "seedance-prompt", "SKILL.md", "Local overlay\n")
+        self.write(self.source, "seed-genjutsu", "SKILL.md", "Upstream production\n")
+        self.write(self.destination, "seed-genjutsu", "SKILL.md", "Local prompt modes\n")
+        self.write(self.destination, "seed-genjutsu", "agents/openai.yaml", "Local metadata\n")
+        for mode in ("object-swap", "motion-recast", "restyle", "vfx-edit"):
+            self.write(
+                self.destination, "seed-genjutsu", f"references/{mode}.md",
+                f"Local {mode}\n",
+            )
+        self.write(self.destination, "seed-genjutsu", "evals/evals.json", '{"local": true}\n')
+        aliases = self.destination / ".claude/skills"
+        aliases.mkdir(parents=True)
+        alias = aliases / "seed-genjutsu"
+        alias.symlink_to("../../.agents/skills/seed-genjutsu")
         for repository in (self.source, self.destination):
             self.commit(repository)
         before = self.snapshot(self.destination)
@@ -442,13 +495,38 @@ class SyncOverlayPreservationTests(unittest.TestCase):
             result = self.sync(mode, skills=("all",), SYNC_ALLOW_DIRTY="1")
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(self.snapshot(self.destination), before)
-            self.assertIn("19 skills", result.stdout)
-        for skill in ("seedance-prompt-20", "seedance-prompt-25"):
+            self.assertIn("18 skills", result.stdout)
+        for skill in retired:
             self.assertFalse(self.bundle(self.destination, skill).exists())
         self.assertEqual(
             (self.bundle(self.destination, "seedance-prompt") / "SKILL.md").read_text(),
             "Local overlay\n",
         )
+        self.assertEqual(
+            (self.bundle(self.destination, "seed-genjutsu") / "SKILL.md").read_text(),
+            "Local prompt modes\n",
+        )
+        self.write(self.source, PROMPT, "SKILL.md", "Updated shared prompt\n")
+        self.commit(self.source)
+        expected = dict(before)
+        shared = f".agents/skills/{PROMPT}/SKILL.md"
+        expected[shared] = (
+            "file", b"Updated shared prompt\n",
+            (self.destination / shared).stat().st_mode,
+        )
+        plan = self.sync("plan", skills=("all",), SYNC_ALLOW_DIRTY="1")
+        self.assertEqual(plan.returncode, 0, plan.stdout + plan.stderr)
+        self.assertEqual(self.snapshot(self.destination), before)
+        result = self.sync("apply", skills=("all",), SYNC_ALLOW_DIRTY="1")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.snapshot(self.destination), expected)
+        self.assertTrue(alias.is_symlink())
+        self.assertEqual(os.readlink(alias), "../../.agents/skills/seed-genjutsu")
+        self.assertEqual(
+            alias.resolve(), self.bundle(self.destination, "seed-genjutsu").resolve(),
+        )
+        for skill in retired:
+            self.assertFalse(self.bundle(self.destination, skill).exists())
 
     def test_committed_specialist_eval_overlay_blocks_both_modes(self):
         for repository in (self.source, self.destination):

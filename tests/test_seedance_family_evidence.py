@@ -24,7 +24,7 @@ class SeedanceFamilyEvidenceTests(unittest.TestCase):
         self.assertNotIn("unverified hypothesis; check a 480p draft", text)
 
     def test_edit_history_does_not_establish_universal_duration_or_camera_caps(self):
-        text = self.text("seedance-vfx-prompt/references/seedance-25-edit.md")
+        text = self.text("seed-genjutsu/references/seedance-25-edit.md")
         self.assertNotIn("caps output at ~5s", text)
         self.assertNotIn("keep the camera block to two moves", text)
         self.assertIn("historical", text)
@@ -32,7 +32,7 @@ class SeedanceFamilyEvidenceTests(unittest.TestCase):
         self.assertIn("operation", text)
 
     def test_conform_requires_actual_stream_profile_and_handles_unknown_conflicts(self):
-        text = self.text("seedance-vfx-prompt/references/seedance-25-edit.md")
+        text = self.text("seed-genjutsu/references/seedance-25-edit.md")
         for concept in ("range", "primaries", "transfer", "matrix",
                         "pixel format", "unknown", "conflicting", "measured"):
             self.assertIn(concept, text)

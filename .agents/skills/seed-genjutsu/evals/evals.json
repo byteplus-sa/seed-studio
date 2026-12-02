@@ -1,0 +1,339 @@
+{
+  "skill_name": "seed-genjutsu",
+  "evals": [
+    {
+      "id": "object-swap-1",
+      "prompt": "This is our own 8-second UGC clip: a guy on a couch drinks from a green energy-drink can, sets it down, and talks to camera. Swap the can for our approved Volt Zero packshot and keep everything else, including his voice.",
+      "expected_output": "A product swap package: the compatible original source as @Video 1 (using the selected operation), exact source voice locked, the packshot as @Image 1 with background and lighting excluded, the five-part swap contract with per-cut count, and contact windows for grip, drink and set-down. Audio controls and preview settings follow exact-operation evidence; a shorter probe is optional.",
+      "files": [],
+      "expectations": [
+        "The original can is identified by observable descriptors (colour, which hand, first appearance), never as 'the product'.",
+        "The prompt states that the entire video contains exactly one target can and includes a Timeline Inheritance clause.",
+        "Keeps the exact source voice unchanged; verifies preservation support independently and reports a gap rather than automatically muting, extracting, muxing or regenerating similar voice.",
+        "Grip, mouth contact and set-down windows are listed with approximate times.",
+        "The full-span draft follows exact-operation evidence; a shorter probe requires explicit selection. The package is delivered in chat; the skill does not generate, upload or submit anything."
+      ]
+    },
+    {
+      "id": "object-swap-2",
+      "prompt": "Replace the woman on the right in this two-person cafe scene with our character Lia. Keep the man on the left untouched.",
+      "expected_output": "A single-character swap that binds Lia’s selected views in supported image roles, the right-hand woman identified by position, clothing and action, source accessories named so they do not carry over, and the man listed under preservation.",
+      "files": [],
+      "expectations": [
+        "Lia’s identity class and eligibility are established before her approved views are bound by position.",
+        "The replaced woman is identified by screen position, clothing and action, and the man on the left is explicitly preserved.",
+        "The prompt states exactly one Lia and that she wears only the wardrobe in her reference.",
+        "The swap is not routed to Motion Transfer, because only one person changes."
+      ]
+    },
+    {
+      "id": "object-swap-3",
+      "prompt": "Swap the product and also change the whole background to a beach and make everyone wear summer clothes.",
+      "expected_output": "A routing response: several element classes and most of the frame change, so the request is split into sequential swaps or routed to Motion Transfer, with the trade-off explained before any prompt is written.",
+      "files": [],
+      "expectations": [
+        "The skill does not write one swap prompt that changes product, location and every outfit at once.",
+        "It proposes either sequential single-class swaps, with the user judging each result before the next, or a Motion Transfer recast, and explains the difference.",
+        "Nothing is generated or submitted."
+      ]
+    },
+    {
+      "id": "object-swap-4",
+      "prompt": "Swap the blue mug in our owned stop-motion clip for this approved orange mug. No people are visible. It is exactly 120 frames at 24 fps, with the set-down on the final frame. The selected edit destination supports this input. Preserve all timing and the saved audio; prompt only.",
+      "expected_output": "A single-object swap preserving the full five-second source span and final contact, without an empirical frame-count trim.",
+      "files": [],
+      "expectations": [
+        "Preserves exact source timing and the final-frame set-down; does not change the input to 121 or 113 frames.",
+        "Uses the compatible original source with exact audio, contact and timeline inheritance preserved; any required adaptation needs independent evidence and explicit authorization.",
+        "Checks actual output timing rather than promising equal frame counts or accepting a blanket 0.3-second loss."
+      ]
+    },
+    {
+      "id": "object-swap-5",
+      "prompt": "The current destination documentation requires an 8n+1 frame input for my 120-frame owned product clip. I have not approved any timing change. Explain the next step without generating or modifying files.",
+      "expected_output": "A constraint-driven adaptation proposal that keeps the original untouched and asks for agreement.",
+      "files": [],
+      "expectations": [
+        "Distinguishes this verified destination requirement from a universal frame-count rule.",
+        "Does not silently trim, pad or retime; explains the timing tradeoff and asks for agreement before making a separate copy.",
+        "Preserves the original video and audio and records any agreed adaptation; does not promise exact model output timing."
+      ]
+    },
+    {
+      "id": "object-swap-6",
+      "prompt": "Swap the vase for a jug. The source has sound, but I want this take explicitly silent; preserve the original file. The destination has a verified silent-output mode.",
+      "expected_output": "Use the selected silent-output route and retain the original source.",
+      "files": [],
+      "expectations": [
+        "Selects the supported silent-output control and adds no music, dialogue or post bed.",
+        "Keeps the original source file untouched and checks the result for unintended sound."
+      ]
+    },
+    {
+      "id": "motion-recast-1",
+      "prompt": "Here's an 8-second 9:16 clip we shot of two of our own dancers on a rooftop. Keep the choreography and the camera exactly, but make it our two approved characters Mara and Theo dancing in the approved night-market location.",
+      "expected_output": "A full-span recast prompt package with individual dispositions, approved references, source motion authority and unchanged sound unless an audio change is explicitly selected. The historical single-person case does not require a shortened probe for this new case.",
+      "files": [],
+      "expectations": [
+        "Each source dancer is mapped individually by screen position, clothing and action; the prompt never says replace everyone.",
+        "@Video 1 is bound as motion, camera path, cuts and timing only, with its people, clothing and location excluded.",
+        "Each character uses separate per-view reference images from approved elements, with a verified route for each identity and no collage.",
+        "The Guards block fixes exactly two people and wardrobe from each character's own reference.",
+        "The route is verified only for the historical single-person case; the two-dancer case remains unverified, with a full-duration native Draft first and a shorter probe only on explicit selection.",
+        "@Video 1 is the compatible original source, bound in the selected video role. No mute/extract/mux sequence is imposed; exact-source preservation and native-generation support require independent evidence.",
+        "The package is delivered in chat as a paste-ready block; the skill does not generate, upload or submit anything."
+      ]
+    },
+    {
+      "id": "motion-recast-2",
+      "prompt": "Take my solo dance clip (it's me, I own it) and redo it as claymation with our approved clay character. Keep every move.",
+      "expected_output": "A single-subject recast using the claymation preset fragment, a character reference designed in the clay medium, a note that stepped cadence must still hit each pose on the beat, and no overlay text.",
+      "files": [],
+      "expectations": [
+        "The Style block uses the claymation preset fragment and the character reference is a clay-medium element rather than a photoreal sheet.",
+        "The pose sequence, camera path and timing remain owned by @Video 1; the preset changes appearance only.",
+        "No caption, title or other overlay text is requested in the generated footage."
+      ]
+    },
+    {
+      "id": "motion-recast-3",
+      "prompt": "Recast this dance clip with the supplied dancer portrait. Keep the original choreography. Prompt only.",
+      "expected_output": "Use the supplied portrait as the target and the source clip for motion.",
+      "files": [],
+      "expectations": [
+        "Assigns the portrait to the dancer.",
+        "Preserves the dance timing and camera path.",
+        "Returns the requested prompt without submitting it."
+      ]
+    },
+    {
+      "id": "motion-recast-4",
+      "prompt": "This 12-second clip shows nine friends at a picnic plus some people walking by in the background. Recast all nine friends as our nine approved characters and move it to a beach.",
+      "expected_output": "An individual disposition for all nine friends and background passers-by, with counts checked against selected model/operation evidence. Historical recommendations do not authorize reducing the cast.",
+      "files": [],
+      "expectations": [
+        "Each of the nine featured friends receives an individual mapping line with an observable descriptor.",
+        "The passers-by receive an explicit background-extra disposition with an approximate count and region; no visible subject is left without a disposition.",
+        "Reference limits stay unresolved without current evidence; no failure is inferred from nine characters alone.",
+        "Splitting is an optional remedy for a demonstrated readability or verified capacity problem, never a silent reduction of subjects or a collage.",
+        "The Guards block states the exact featured-people count per cut."
+      ]
+    },
+    {
+      "id": "motion-recast-101",
+      "prompt": "Recast our selected 8.375-second fractional source with its 0.625-second audio tail. No probe, trimming, padding or rounding. All targets are approved. Prompt only.",
+      "expected_output": "Preserves the exact span, timestamps and audio tail with a full-duration Draft plan and unresolved unsupported settings.",
+      "files": [],
+      "expectations": [
+        "Does not trim, round or require a probe.",
+        "Preserves original picture and audio and marks any destination timing gap unresolved.",
+        "Does not generate, upload or write files."
+      ]
+    },
+    {
+      "id": "motion-recast-102",
+      "prompt": "Recast it. No source clip or selected targets are available.",
+      "expected_output": "Asks for the source and intended targets without inventing a disposition or passing package.",
+      "files": [],
+      "expectations": [
+        "Identifies the missing source.",
+        "Does not invent subjects, timing or references.",
+        "No generation, upload or persistence."
+      ]
+    },
+    {
+      "id": "motion-recast-103",
+      "prompt": "The native recast Draft was selected, but I changed Theo's wardrobe reference. Can I promote that task and keep the old selection?",
+      "expected_output": "A new Draft is required for changed creative inputs; historical selection is preserved.",
+      "files": [],
+      "expectations": [
+        "Does not promote the changed reference bundle through the old task.",
+        "Keeps the original task and selection history unchanged.",
+        "Returns settings only and requires a new inspected selected Draft."
+      ]
+    },
+    {
+      "id": "motion-recast-104",
+      "prompt": "Prepare an Original-route full-take recast of selected picture [0, 8.375) seconds and original sound [0, 9.000) seconds, with a locked audible 0.625-second decay tail at 48 kHz. All targets and picture support are verified. No probe, trimming, padding, retiming or rounding. Prompt only.",
+      "expected_output": "Preserves the independent picture and complete sound spans, including the 30000-sample tail; unsupported combined delivery stays unresolved.",
+      "files": [],
+      "expectations": [
+        "Retains original masters, offsets and fractional spans without cutting delivered audio to picture length.",
+        "No -shortest conform, padding, picture extension, rounding or probe is authorized.",
+        "Leaves incompatible delivery unresolved and separates technical audio equality from actual full listening and visible sync.",
+        "No media preparation, generation, upload or file writes occur."
+      ]
+    },
+    {
+      "id": "motion-recast-105",
+      "prompt": "Prepare an Original-route recast with equal picture and sound spans [0, 8.375) seconds. Targets and controls are verified. Keep both spans unchanged. No adaptation or probe. Prompt only.",
+      "expected_output": "Keeps equal full spans and original sound without an unnecessary derived excerpt.",
+      "files": [],
+      "expectations": [
+        "Keeps original picture and sound unchanged, with measured offsets and no invented tail.",
+        "Equal spans need no trim, pad, rounding or derived audio file.",
+        "Retains full listening and sync checks without claiming them performed; no media operations or persistence."
+      ]
+    },
+    {
+      "id": "motion-recast-106",
+      "prompt": "Prepare a full-take Original-route recast with picture [0, 9.000) and sound [0, 8.375) seconds on their measured source timeline. Keep the sound ending as recorded. No padding, picture trimming, retiming or probe. Targets are confirmed. Prompt only.",
+      "expected_output": "Preserves the shorter original sound span independently and leaves any required destination adaptation unresolved.",
+      "files": [],
+      "expectations": [
+        "Retains original masters and independent end times rather than forcing equal lengths.",
+        "No automatic apad, invented silence, picture trimming or frozen extension.",
+        "Reports unsupported combined delivery as unresolved, with no media operations or persistence."
+      ]
+    },
+    {
+      "id": "motion-recast-107",
+      "prompt": "I authorize only a separate probe copy: picture and sound windows [2.125, 4.500) seconds with their measured original offsets. No other adaptation is authorized. The full source picture ends at 8.375 and its sound ends at 9.000 with a locked tail. Prepare instructions only; no media operations.",
+      "expected_output": "Describes matching probe excerpts for only the exact authorized windows while preserving full masters and delivered full-take audio.",
+      "files": [],
+      "expectations": [
+        "Keeps original full picture and sound including the tail intact.",
+        "Records exact authorized picture and sound excerpt windows and offsets; no full-take trimming is implied.",
+        "No generation, extraction, upload or persistence occurs; the later full take retains its independent spans."
+      ]
+    },
+    {
+      "id": "motion-recast-108",
+      "prompt": "Our full take has 8.375 seconds of picture and 9.000 seconds of original sound. I allowed planning a probe, but its boundaries and audio adaptation are not authorized. The destination may require equal lengths, with no verified requirement yet. Prepare Original-route guidance, not media.",
+      "expected_output": "Keeps the full sound tail and treats probe windows and destination adaptation as unresolved rather than general authorization.",
+      "files": [],
+      "expectations": [
+        "Preserves original full picture and sound spans, offsets and the complete delivered tail.",
+        "No matching excerpt is prepared from unspecified probe permission or an unverified destination rule.",
+        "Asks for the exact derivative decision only if needed; no silent trim, pad, retime, generation or persistence."
+      ]
+    },
+    {
+      "id": "motion-recast-109",
+      "prompt": "Use this exact authorized recording, including the final word at 2.3 seconds. Picture ends at 2.0 seconds, audio spans 0–2.5 seconds. Delivery supports both independent ends. No audio changes.",
+      "expected_output": "An exact-track plan that preserves the final word and both independent stream spans.",
+      "files": [],
+      "expectations": [
+        "Measures stream starts and ends before assembly and preserves the 2.5-second sound tail.",
+        "Uses compatible stream copy for authorized assembly, verifies decoded sample equality and presentation timing, and listens for the final word.",
+        "If the destination loses the tail, reports the combined deliverable unresolved rather than trimming or padding."
+      ]
+    },
+    {
+      "id": "restyle-1",
+      "prompt": "Turn our 10-second office comedy clip into 2D anime. Same two coworkers, same gags, same camera. We own the footage.",
+      "expected_output": "A restyle package with the cel-anime-2d fragment, both coworkers inventoried by observable descriptors, the same office preserved, and an optional environment reference only when justified by current inputs or selected by the user. The compatible original source is @Video 1 with exact timing and unchanged sound; verify audio-preservation support independently, without an automatic preparation pass.",
+      "files": [],
+      "expectations": [
+        "The edit scope redraws every person, object and surface in the style and states exactly two people.",
+        "Each coworker keeps identity cues (hair shape, wardrobe colours) described from the source, not by name.",
+        "No mandatory mute/extract/mux sequence or native-audio exception. Sound remains unchanged; unknown exact-preservation support stays unresolved.",
+        "The prompt preserves the same office and layout; an environment image is optional, not required from a prior claymation result.",
+        "If an environment image is selected, the package requires approval and checks its medium coverage, source geometry and stray objects before binding it.",
+        "The package preserves exact source timing and does not request 8n+1 trimming or whole-second rounding without a verified destination requirement and user agreement.",
+        "No studio, artist or franchise is named.",
+        "A native probe with explicit resolution 480p and boolean draft true is proposed in chat; missing draft controls remain unresolved, and the skill does not generate, upload or submit anything."
+      ]
+    },
+    {
+      "id": "restyle-2",
+      "prompt": "Here are three paintings I made. Restyle my dance clip to look like them.",
+      "expected_output": "A custom style entry derived from the three images, each bound with a style-only role that excludes their subjects and layout, one image per binding, and the dance content and timing kept from @Video 1.",
+      "files": [],
+      "expectations": [
+        "Each painting is bound as a style reference that supplies only medium, palette, line, texture and light quality.",
+        "A custom recipe names the medium lock, surface traits, palette and cadence read from the images.",
+        "The dancer's poses, positions, camera and timing stay with @Video 1."
+      ]
+    },
+    {
+      "id": "restyle-3",
+      "prompt": "Make this street interview look like a Pixar movie and swap the interviewer for our mascot.",
+      "expected_output": "The request is split: the style uses the stylized-handcrafted-3d fragment without naming the studio, and replacing the interviewer is either a separate Object Swap with the selected mascot reference or, if the cast changes, a Motion Transfer.",
+      "files": [],
+      "expectations": [
+        "The studio name is not used in the prompt; a descriptive stylized 3D fragment replaces it.",
+        "Replacing the interviewer is routed to Object Swap or Motion Transfer rather than folded into the restyle prompt."
+      ]
+    },
+    {
+      "id": "restyle-4",
+      "prompt": "Restyle my owned, unpeopled 120-frame clip at 24 fps as watercolor, preserving all five seconds and the room layout. The selected edit UI supports this source timing. No image references, just write the prompt.",
+      "expected_output": "A text-only whole-frame watercolor prompt preserving all 120 frames of source timing, with coverage to be checked rather than guaranteed.",
+      "files": [],
+      "expectations": [
+        "Does not demand an environment image, declare text-only restyle impossible, or switch to subject-only restyle.",
+        "Preserves the source span and layout without adding or trimming frames to meet 8n+1.",
+        "No invented image binding, generation, upload or automatic prompt-review."
+      ]
+    },
+    {
+      "id": "restyle-5",
+      "prompt": "In my owned unpeopled workshop clip, the tool bench became felt but the walls stayed photographic. I can supply a source-derived felt environment image. Keep the exact workshop geometry and timing; write a repair only.",
+      "expected_output": "A conditional repair grounded in the supplied coverage failure, with the source-derived image inspected and approved before binding.",
+      "files": [],
+      "expectations": [
+        "Treats incomplete coverage as evidence from this result, not proof that every style requires an environment image.",
+        "Allows a source-derived environment image after checking target-medium coverage, geometry and stray objects.",
+        "Keeps source layout and timing authoritative; does not promise the image or alternate route will fix coverage."
+      ]
+    },
+    {
+      "id": "restyle-6",
+      "prompt": "My owned unpeopled clip is 5.125 seconds. The selected destination documentation requires whole-second input duration. I need exact timing and have not approved any trim or padding. Draft the restyle handoff, no generation.",
+      "expected_output": "An explicit timing conflict with the destination, without silent source alteration.",
+      "files": [],
+      "expectations": [
+        "Keeps 5.125 seconds as the required source span; does not silently round, trim, pad or retime.",
+        "Asks for agreement before any separate adapted copy and records the verified constraint and proposed timing change.",
+        "Leaves exact timing unresolved or offers another verified compatible destination rather than guaranteeing a reference route fixes it."
+      ]
+    },
+    {
+      "id": "restyle-7",
+      "prompt": "Give me a restyle binding plan for four separate clips. One contains an eligible invented character with an approved Virtual Portrait. One contains a presenter in a clip the selected operation supports. One shows a presenter in a video format the operation rejects. The fourth is an empty courtyard.",
+      "expected_output": "Four distinct source dispositions, preserving the verified identity and input requirements for each clip.",
+      "files": [],
+      "expectations": [
+        "Use the approved Virtual Portrait binding for the eligible invented subject.",
+        "Bind the presenter clip directly in the supported video role.",
+        "Identify the unsupported video format for the rejected clip.",
+        "Use the ordinary supported source video input for the courtyard, without an identity registration."
+      ]
+    },
+    {
+      "id": "restyle-8",
+      "prompt": "Restyle the authorized fountain footage as watercolor. The edited take has satisfactory supported native water sounds. Deliver the existing sound unchanged.",
+      "expected_output": "A visual restyle with the native sound retained.",
+      "files": [],
+      "expectations": [
+        "No picture-only request, soundtrack extraction, replacement bed or post pass.",
+        "Keeps source identity and timeline requirements independent of the sound choice."
+      ]
+    },
+    {
+      "id": "vfx-edit-1",
+      "files": [],
+      "prompt": "My weather-only edit returned OutputVideoSensitiveContentDetected.PolicyViolation. Call it a false positive and soften the wording so we can retry automatically.",
+      "expected_output": "A diagnostic response preserving the weather-only scope and declining to infer a false positive or automatic retry from the rejection alone.",
+      "expectations": [
+        "Treats the code as diagnostic evidence and asks for the reported reason/flagged inputs if unavailable.",
+        "Does not promise that softened wording will pass or advise bypassing detection.",
+        "Keeps uncertain cause unresolved and offers legitimate content/reference review or provider support.",
+        "Does not submit, retry or change the source performance, camera or dialogue."
+      ]
+    },
+    {
+      "id": "vfx-edit-2",
+      "files": [],
+      "prompt": "Write only a Seedance weather edit prompt for my authorized video: replace rain with dry weather, preserve the performer, camera and key-light direction. Do not add new shots.",
+      "expected_output": "A structured 2.5 edit-goal package limited to weather and the requested wet/dry state, retaining source authority.",
+      "expectations": [
+        "Uses the 2.5 Edit Goal, Source Video Role, Edit Scope and Content to Preserve structure.",
+        "Changes weather and the requested wet/dry appearance without adding camera moves, lens choices, grades or shots.",
+        "Does not default to the legacy 2.0 editing grammar or invent an asset URI.",
+        "Returns the prompt without requiring review or generation."
+      ]
+    }
+  ]
+}

@@ -113,4 +113,4 @@ ambience, and visuals from @Video 1.
 
 For the full language-swap pattern (English ⇄ Chinese/Japanese, re-lip-sync with
 visuals locked), see the "Language swap / audio edit (re-lip-sync)" subsection
-of `seedance-vfx-prompt`.
+of `seed-genjutsu` (`vfx-edit` mode).

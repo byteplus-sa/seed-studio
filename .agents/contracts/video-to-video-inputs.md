@@ -1,9 +1,8 @@
 # Video-to-Video Inputs
 
 This contract covers identity references, source footage and audio preservation
-for Seedance video-to-video prompts: Motion Transfer
-(`seedance-motion-recast`), Object Swap (`seedance-object-swap`) and Restyle
-(`seedance-restyle`). These skills write prompts only. In prompt-only mode,
+for the `seed-genjutsu` motion-recast, object-swap, restyle and vfx-edit modes.
+The skill writes prompts only. In prompt-only mode,
 the package describes only the steps required by the selected, verified route.
 The calling agent owns authorized execution under
 [generation transport](generation-transport.md) and the root permissions;

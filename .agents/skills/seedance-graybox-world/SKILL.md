@@ -8,7 +8,7 @@ description: >-
   geometry, motion, camera path, timing, and cuts exactly. Use when the user
   supplies a Blender video (or its frames) and wants it finished, restyled,
   relit, or re-surfaced. Not for new text-to-video shots (seedance-prompt)
-  or general non-Blender footage edits (seedance-vfx-prompt).
+  or general non-Blender footage edits (the seed-genjutsu vfx-edit mode).
 ---
 
 # Seedance Graybox World
@@ -43,7 +43,7 @@ render, swap its environment.
 Do **not** use for:
 
 - new text-to-video or image-to-video shots (use `seedance-prompt`)
-- general edits on non-Blender footage (use `seedance-vfx-prompt`)
+- general edits on non-Blender footage (use `seed-genjutsu` (`vfx-edit` mode))
 - still images, character sheets, or location plates (use the Seedream skills)
 - exact typography, UI, logos, or overlays — out of scope in this workspace
 
@@ -206,7 +206,7 @@ keeping geometry, motion, camera, framing, timing, and cuts exactly as they are.
 
 - `seedance-prompt` — the 2.5 structured-edit grammar and full six-part
   formula; this skill supplies the Blender-source edit block only.
-- `seedance-vfx-prompt` — general edit taxonomy and the legacy 2.0 path when
+- `seed-genjutsu` (`vfx-edit` mode) — general edit taxonomy and the legacy 2.0 path when
   the user selected that exact model and the edit operation is supported.
 
 ## Self-check

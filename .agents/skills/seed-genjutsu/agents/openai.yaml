@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seed Genjutsu"
+  short_description: "Source-video swap, recast, restyle and VFX prompts"
+  default_prompt: "Use $seed-genjutsu to compose a source-bound transformation prompt in chat, preserving the selected exact model, references, timing and sound. Do not upload or generate media."

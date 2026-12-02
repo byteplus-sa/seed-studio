@@ -105,9 +105,9 @@ simultaneous contradictions for clarification without imposing recipe purity.
 | Named visual-effect recipes and effect menu | `seedance-effects-studio` |
 | Reference-led adaptation prompts, direct reference by default or explicit storyboard | `template-factory` |
 | Storyboard panel and grid prompts | `seedream-storyboard` |
-| Motion recast of a source clip (new cast and world, same motion) | `seedance-motion-recast` |
-| Object swap in existing footage (one character, outfit, product, prop or location) | `seedance-object-swap` |
-| Restyle a whole clip into a new visual medium (same cast, place and motion) | `seedance-restyle` |
+| Motion recast of a source clip (new cast and world, same motion) | `seed-genjutsu` (`motion-recast` mode) |
+| Object swap in existing footage (one character, outfit, product, prop or location) | `seed-genjutsu` (`object-swap` mode) |
+| Restyle a whole clip into a new visual medium (same cast, place and motion) | `seed-genjutsu` (`restyle` mode) |
 | Seedance prompt writing, refinement, editing or extension for any selected model; preserve exact model and source locks | `seedance-prompt` |
 | Requested Filipino/Tagalog guidance after model/operation resolution | `seedance-prompt-25-filipino` |
 | Filipino micro-drama stories and episode briefs | `filipino-micro-drama` |
@@ -117,7 +117,7 @@ simultaneous contradictions for clarification without imposing recipe purity.
 | Camera / lens / lighting / pacing presets | `seedance-camera-presets`, `seedance-lens-presets`, `seedance-lighting-presets`, `seedance-pacing-presets` |
 | Frame-break pop-out effect (subject bursts over black bars, 3D billboard look) | `seedance-frame-break` |
 | Animation styles / Blender-video edit prompts | `seedance-animation-styles`, `seedance-graybox-world` |
-| Motion design / music video / restoration / VFX edit prompts | `seedance-motion-design`, `seedance-music-video`, `seedance-restoration`, `seedance-vfx-prompt` |
+| Motion design / music video / restoration / VFX edit prompts | `seedance-motion-design`, `seedance-music-video`, `seedance-restoration`, `seed-genjutsu` (`vfx-edit` mode) |
 | Seedream image prompts, character sheets, location plates, prop sheets | `seedream-prompt`, `seedream-character-sheet`, `seedream-location-asset`, `seedream-prop-asset` |
 | Handcrafted painterly 3D character portraits, sheets and wardrobe material studies | `seedream-handcrafted-3d` |
 | Engraved woodblock-style illustrated posters and cohesive folklore or creature series | `seedream-woodblock-poster` |
@@ -324,7 +324,7 @@ Shared skills are maintained in an upstream source checkout and pulled in with
 Maintenance). The command never overwrites the local `template-factory`,
 `seed-audio-commercial`, `filipino-micro-drama`, `seedream-prop-asset`,
 `seedream-storyboard`, `seedream-character-sheet-cleanup`,
-`seedance-motion-recast`, `seedance-object-swap`, `seedance-restyle`,
+`seed-genjutsu`,
 `seedance-frame-break`, `seedance-graybox-world`, `seedance-music-video`,
 `seedance-shot-design`, `seedance-effects-studio`, `seedream-handcrafted-3d`,
 `seedream-woodblock-poster`, `seedream-character-outfit`, `seedance-ai-avatar`,
@@ -336,3 +336,11 @@ and outside the sync allowlist. Before copying shared-path wording, selectively 
 bundles and preserve the local family overlay; the script cannot identify clean
 committed same-path semantic differences. Studio has no production catalog or
 runtime generation adapter.
+
+The consolidated `seed-genjutsu` leaf is also a local fork and is never
+allowlisted, including its four mode references, evals, metadata and alias.
+It composes prompts only, with chat-first delivery, save-on-request and manual
+review only when invoked. The caller owns any authorized execution; the leaf
+does not upload, generate, manage tasks or write production state. Preserve
+direct human-reference inputs and brief-led writing when maintaining its modes.
+Character sheets, portraits, Template Factory and `seedance-prompt` remain separate.

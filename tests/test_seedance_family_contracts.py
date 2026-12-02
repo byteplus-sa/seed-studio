@@ -280,7 +280,7 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
                     self.assertNotIn(stale, text)
 
     def test_studio_03_full_take_preserves_separate_picture_and_sound_spans(self):
-        text = self.text("seedance-motion-recast/references/audio-and-lipsync.md")
+        text = self.text("seed-genjutsu/references/audio-and-lipsync.md")
         for concept in ("picture", "sound", "independent", "fractional",
                         "offset", "audio tail", "full", "delivery", "unresolved",
                         "retain", "original", "explicit", "derivative"):
@@ -294,14 +294,14 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
         self.assertIn("selected, supported role", text)
 
     def test_studio_03_audio_span_evals_cover_tails_equal_shorter_and_authorized_probe(self):
-        data = json.loads((SKILLS / "seedance-motion-recast/evals/evals.json").read_text())
+        data = json.loads((SKILLS / "seed-genjutsu/evals/evals.json").read_text())
         cases = {case["id"]: case for case in data["evals"]}
         scenarios = {
-            104: ("8.375", "9.000", "no probe"),
-            105: ("8.375", "8.375", "equal"),
-            106: ("9.000", "8.375", "no padding"),
-            107: ("2.125", "4.500", "only"),
-            108: ("full take", "probe", "not authorized"),
+            "motion-recast-104": ("8.375", "9.000", "no probe"),
+            "motion-recast-105": ("8.375", "8.375", "equal"),
+            "motion-recast-106": ("9.000", "8.375", "no padding"),
+            "motion-recast-107": ("2.125", "4.500", "only"),
+            "motion-recast-108": ("full take", "probe", "not authorized"),
         }
         for case_id, concepts in scenarios.items():
             with self.subTest(case=case_id):
@@ -317,8 +317,8 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
                 self.assertGreaterEqual(len(case["expectations"]), 3)
 
     def test_recast_preserves_fractional_source_and_audio_tail(self):
-        for relative in ("seedance-motion-recast/SKILL.md",
-                         "seedance-motion-recast/references/recast-grammar.md"):
+        for relative in ("seed-genjutsu/references/motion-recast.md",
+                         "seed-genjutsu/references/recast-grammar.md"):
             with self.subTest(relative=relative):
                 text = self.text(relative)
                 self.assertIn("fractional", text)
@@ -327,7 +327,7 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
                 self.assertNotIn("whole-second source length", text)
 
     def test_recast_probes_require_explicit_selection(self):
-        text = self.text("seedance-motion-recast/SKILL.md")
+        text = self.text("seed-genjutsu/references/motion-recast.md")
         self.assertIn("probes are opt-in", text)
         self.assertNotIn("start them with their own 480p probe", text)
         self.assertNotIn("starts with its own 480p probe", text)
@@ -350,10 +350,12 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
         self.assertNotIn("±0.3s", text)
 
     def test_preservation_evals_cover_empty_denied_and_changed_inputs(self):
-        for skill in ("seedance-motion-recast", "seedance-restoration"):
+        for skill in ("seed-genjutsu", "seedance-restoration"):
             with self.subTest(skill=skill):
                 data = json.loads((SKILLS / skill / "evals/evals.json").read_text())
                 cases = data["evals"]
+                if skill == "seed-genjutsu":
+                    cases = [case for case in cases if case["id"].startswith("motion-recast-")]
                 self.assertEqual(data["skill_name"], skill)
                 self.assertEqual(len(cases), len({case["id"] for case in cases}))
                 prompts = " ".join(case["prompt"].lower() for case in cases)
@@ -363,8 +365,8 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
                     self.assertTrue(case["expected_output"].strip())
                     self.assertEqual(case["files"], [])
                     self.assertGreaterEqual(len(case["expectations"]), 3)
-                if skill == "seedance-motion-recast":
-                    crowded = next(case for case in cases if case["id"] == 4)
+                if skill == "seed-genjutsu":
+                    crowded = next(case for case in cases if case["id"] == "motion-recast-4")
                     self.assertNotIn("exceed the recommended",
                                      crowded["expected_output"].lower())
                     self.assertIn("evidence", crowded["expected_output"].lower())
