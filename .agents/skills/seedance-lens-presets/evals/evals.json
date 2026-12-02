@@ -105,13 +105,12 @@
     {
       "id": 9,
       "prompt": "Write the lens line for a push-in where her face drifts out of focus while the camera keeps moving, to show she is losing control.",
-      "expected_output": "An explanation that prompted focus loss did not hold in testing, with a lens line using ordinary focus and the defocus moved to post.",
+      "expected_output": "A lens line that preserves the push-in and the requested change of focus, distinguishes the observed preview failure from this untested shot, and offers a post option.",
       "files": [],
       "expectations": [
-        "It does not present the drifting focus as a reliable prompt preset.",
-        "It recommends generating with ordinary focus and adding a defocus ramp in post, or using light and the edit instead.",
-        "It does not stack extra blur or a second move in the prompt.",
-        "It keeps the push-in as the camera move."
+        "Identifies the face as the initially sharp plane and describes the visible loss of focus as the camera continues moving.",
+        "Treats the generated focus change as uncertain. A post defocus ramp is an option when reliability matters.",
+        "Keeps the requested push-in and does not add a second move."
       ]
     },
     {

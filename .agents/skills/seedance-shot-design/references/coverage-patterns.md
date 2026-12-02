@@ -79,14 +79,12 @@ action would look silly, such as a compelled walk across a room.
 - Shots: a strong push-in on the character's face while a declared light cue
   dims or switches the room lights off during the move. Then an assembly blink
   cut (see the pacing preset skill) straight to the end state, such as the
-  character already kneeling. Prompted focus loss failed in 480p probes (see
-  the lens preset skill), so generate the push-in with ordinary focus and add
-  any defocus ramp in post.
+  character already kneeling. Historical 480p probes struggled to shift focus away
+  from a face. A post ramp offers precise timing when the brief calls for it.
 - What changes: focus, light and position all change between the two clips;
   the missing action is never shown.
 - Generate the push-in and the end state as separate clips at natural lengths.
-  The defocus ramp and the blink, a few frames of darkness or soft image, are
-  added in post.
+  If selected, time the blink and any post defocus ramp in assembly.
 - Watch for: a prompt that asks one clip to "skip" the walk. The model fills
   the gap with a walk. Keep the ellipsis in the edit.
 
@@ -128,9 +126,9 @@ Use when attention should shift inside one frame.
   trucks or pushes past it, or the subject steps out from behind it, so the
   subject takes over the frame.
 - What changes: what the frame is about, carried by the move or the staging.
-- Watch for: a prompted rack focus as the device. Seedance tends to keep a face
-  sharp, so a pull from the face to the background fails, and a pull onto a
-  face is unverified. Plan the shift as a move, or mark the focus pull `post`.
+- For a requested rack focus, describe the starting and ending sharp planes.
+  Historical face shots sometimes stayed sharp. Inspect the take and offer a
+  post treatment if the required change or timing is missing.
 
 ## Transition shot between places
 

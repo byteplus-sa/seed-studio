@@ -20,7 +20,7 @@ and revalidate them when the user supplies the missing reference.
 
 The example is a 12-second family-drama kitchen scene at standard energy with
 full shot planning requested. For a narrower request, omit unrequested axes
-and apply only their relevant variety rules.
+and use only the rows that express a requested choice or a supplied lock.
 
 ```yaml
 shot_plan:
@@ -93,16 +93,19 @@ shot_plan:
 
 ## Field rules
 
+The rows below describe fields when they apply. A blocking or framing plan can
+carry only the subjects, their positions and the required visible action.
+
 | Field | Rule |
 | --- | --- |
 | `status` | `draft` until the scene's locations are approved, then `ready` after revalidation |
-| `energy` | restrained, standard or kinetic |
+| `energy` | Optional description of actor, camera or edit energy |
 | `axis_carry` | Where each confirmed project axis appears (camera, lens, lighting, pacing, energy), or the scene override and its reason |
 | `sources` | Every light source the scene uses, with a fixed world position and the event that switches it on |
 | `cues` | Optional, per source. Each cue has `at_s` (scene time), `change` (`on`, `off`, `dim` or `flicker`), `trigger` (the visible or story event) and, when it lands inside a shot, that shot's `id`. A shot's `light` describes the state at its start and names any cue inside it |
 | `duration_s` | Shot length from supplied speech, listening, action and rhythm; equal lengths are valid |
 | `turn` | Optional `true` for a supplied turn; omit for sustained or observational scenes |
-| `job` | One of establish, reveal, emphasize, connect, escalate, hold, release |
+| `job` | What the viewer needs to see or hear during the shot |
 | `size` | Extreme wide, wide, medium, medium close-up, close-up, extreme close-up or insert |
 | `framing` | Single, dirty single, two-shot, three-shot, group, over-the-shoulder, over-the-hip, point of view or insert, per [framing](framing.md). Required in a scene with two or more characters |
 | `featured` | The subjects the shot is about, with screen sides when it matters; empty for an insert or an unpeopled point of view |
@@ -112,7 +115,7 @@ shot_plan:
 | `angle_reason` | Required for any angle other than eye level |
 | `move` | The primary move with subject, start and end, or `static hold` |
 | `move_reason` | What the move reveals or emphasizes |
-| `static_reason` | Required with a static hold; a value from the entrypoint table |
+| `static_reason` | For a requested camera plan, name the source lock or the purpose of a hold in plain language |
 | `lens_intent` | A visible result (sharp plane, soft background, compression), never a number alone |
 | `light` | A declared `source`, the `key_side` relative to the lens, and the quality and contrast |
 | `contrast_with_previous` | Optional description of what changes or intentionally repeats; `n/a` for the first shot. No minimum contrast count |
@@ -142,8 +145,8 @@ shots:
       that goes out at about 2 s into the shot, leaving his face just above black}
 ```
 
-In Seedance 2.5 drafts a stated cue time is honoured closely (2 s asked, 2 s
-delivered) and an `off` cue switches the source instantly. When a fade is
+One observed Seedance 2.5 draft switched a light off at the requested 2 s.
+Check timing on the selected take. When a fade is
 wanted, write it into the light line ("fades out over about one second"). An
 untimed "partway through" switch lands at an unplanned moment.
 

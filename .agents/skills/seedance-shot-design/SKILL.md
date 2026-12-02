@@ -87,8 +87,8 @@ silently changing coverage, performance or timing.
    energy and edit rhythm. Energetic dialogue is valid when the brief supports
    it and speaker, words, action and relevant responses remain readable at the
    planned framing and speed. Speech alone is not an energy ceiling.
-3. **Give every beat a job:** establish, reveal, emphasize, connect, escalate,
-   hold or release. A shot with no job is cut or merged into its neighbor.
+3. **Identify what the viewer needs to see or hear.** A single shot can carry
+   several beats or sustain one observation. Use the brief’s wording.
 4. **Set the shot count and lengths** from the beats. About 7 shots and 0.8 s
    per shot are provisional feasibility heuristics from limited upstream
    observations, not provider limits or acceptance quotas. If density prevents
@@ -118,7 +118,7 @@ silently changing coverage, performance or timing.
    reliable prompted defocus.
 6. **Apply the relevant craft checks below** within requested axes, recording
    source-led exceptions. Flag a turn only when the supplied scene has one.
-7. **Tell one light story per scene.** The sources stay fixed in the room. A cut
+7. **Keep requested lighting continuous.** The sources stay fixed in the room. A cut
    changes which side of a source the camera sees, or a motivated event adds or
    removes a source (a door opens, a lamp is switched on, the room lights go
    out). A light cue may land inside a shot, even during a move, when the plan
@@ -127,7 +127,7 @@ silently changing coverage, performance or timing.
    intended and speaker identity and delivery are clear. Where lip or facial
    evidence is required, keep those features readable, including in contre-jour.
 8. **Write the plan** per [shot plan format](references/shot-plan-format.md).
-   Choose recurring structures from
+   For a requested coverage technique, consult
    [coverage patterns](references/coverage-patterns.md).
 
 ## Variety rules
@@ -137,7 +137,7 @@ silently changing coverage, performance or timing.
 | V1 Neighbor relationship | Compare size, angle, move and key side for what the cut reveals or sustains. Contrast is optional; repeated framing and stable light are valid without a minimum number of changes or an exception count. |
 | V2 Viewpoint purpose | Choose eye level, low, high, overhead, first-person or over-the-shoulder for the supplied intent. No scene needs a non-eye-level shot merely for variety. |
 | V3 Motivated motion or stillness | Derive motion from the supplied scene and requested directing intent. Motion ratios are optional planning aids, not quotas. A whole clip or scene may remain held with a stated rationale; repeated stillness is valid. Do not add moves, cuts or light changes to satisfy a count. |
-| V4 Light named | Every shot names a declared source and a key side. "Cinematic lighting" and "soft fill" without a source and a side are not light facts. |
+| V4 Light named | In a requested lighting plan, every shot names a declared source and a key side. "Cinematic lighting" and "soft fill" without a source and a side are not light facts. |
 | V5 Turn readable | When a turn is supplied, choose readable emphasis within the locks. Do not invent a turn, contrast or changed duration for an observational scene. |
 | V6 Move clarity | Preserve compatible requested paths with subject, start, end and readable handoffs; return simultaneous conflicts. Move count is a heuristic, not a quota. |
 | V7 Readable performance | A move never stands in for a cue that cannot be read at that size; match shot size to the cues the beat needs. |
@@ -173,9 +173,8 @@ need their own verified preview policy; unknown controls remain unresolved.
 
 Before returning a plan, confirm:
 
-1. Every shot has a job, duration, size, angle, move (or `static_reason`), lens
-   intent, source and key side, framing and featured subjects where relevant,
-   and supplied performance beats remain readable, within the requested axes.
+1. The requested event and relevant reactions are readable in the available time.
+   Check framing, movement, optics or light only where supplied or requested.
 2. V1 through V10 support the supplied intent; no numerical variety score applies.
 3. Locks and confirmed axes are carried, not overwritten.
 4. The shot count and lengths fit the duration, the energy level and any
