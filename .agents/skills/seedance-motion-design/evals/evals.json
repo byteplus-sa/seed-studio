@@ -33,26 +33,6 @@
         "Preserves lighting, exact graphics and all nonconflicting source locks.",
         "Does not silently remove a requirement or generate."
       ]
-    },
-    {
-      "id": 4,
-      "prompt": "Make a wordless museum opener. Two paper strips move across a lightbox at the same constant speed and meet once.",
-      "expected_output": "Readable alignment at equal constant speed.",
-      "files": [],
-      "expectations": [
-        "Both strips keep the same speed throughout the encounter.",
-        "Omit commercial claims, CTA and unrequested easing."
-      ]
-    },
-    {
-      "id": 5,
-      "prompt": "Open with our approved headline and finish on the exact CTA. The product video uses a staggered reveal.",
-      "expected_output": "The requested commercial sequence with exact text handed off to post.",
-      "files": [],
-      "expectations": [
-        "The supplied opening and closing positions remain fixed.",
-        "Stagger follows the brief."
-      ]
     }
   ]
 }

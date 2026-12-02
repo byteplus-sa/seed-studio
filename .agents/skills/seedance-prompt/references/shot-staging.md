@@ -54,7 +54,7 @@ Audio includes <dialogue, ambience, sound effects or music>.
 
 Rules:
 
-1. Open each shot line with the camera facts, then the action, then the light.
+1. Describe the action and carry any supplied camera or light facts into the relevant shot.
    Camera moves use the vocabulary in
    [Camera language](audio-performance-camera.md#camera-language).
 2. One or two camera moves is a simplicity heuristic, not a cap on requested

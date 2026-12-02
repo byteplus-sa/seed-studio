@@ -1,7 +1,7 @@
 # Framing
 
 Focused reference for `seedance-shot-design`. Read [the entrypoint](../SKILL.md)
-for the procedure and the variety rules, and [shot plan
+for the scope and handoff, and [shot plan
 format](shot-plan-format.md) for the `framing` field.
 
 - [Source and status](#source-and-status)
@@ -94,15 +94,7 @@ importance does not require a close-up.
 
 ## Framing in the plan
 
-- Every shot in a scene with two or more characters carries a `framing` value
-  and its `featured` subjects. Other scenes may omit it.
-- Framing type is checked by V10 for readable relationships, not a variety
-  score. A single and a two-shot may serve different attention even with
-  unchanged size, angle, move and key side. Preserve physical `angle`,
-  `viewpoint` and `framing` independently:
-  a low-angle OTS remains low, and an overhead POV remains overhead. Derive
-  the single V1/V2 comparison class per [field rules](shot-plan-format.md#field-rules)
-  without overwriting these directions or counting framing a second time.
+- For a requested framing plan, identify the subjects whose relationship needs to be readable. A low-angle over-the-shoulder remains low and an overhead point of view remains overhead. Keep angle and viewpoint distinct in the [shot plan](shot-plan-format.md#field-rules).
 - Preserve standalone POVs without an exception record. If ownership or a
   required response is unreadable, clarify the owner or propose looker/reaction
   coverage within the requested scope; do not silently add shots.

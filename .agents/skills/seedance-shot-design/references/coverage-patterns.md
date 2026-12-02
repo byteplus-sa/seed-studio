@@ -1,7 +1,7 @@
 # Coverage patterns
 
 Focused reference for `seedance-shot-design`. Read [the entrypoint](../SKILL.md)
-for the procedure and the variety rules.
+for the scope and handoff.
 
 Each pattern is an optional artistic technique and a starting structure, not a
 guarantee of an outcome. Adapt the sizes and moves to the energy level, then

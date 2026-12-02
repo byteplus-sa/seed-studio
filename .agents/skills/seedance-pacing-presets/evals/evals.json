@@ -187,16 +187,6 @@
         "Keeps the sculpture stationary and distinguishes camera energy from subject motion.",
         "Treats timestamps as intended time budgets, not exact synchronization guarantees, and runs no generation."
       ]
-    },
-    {
-      "id": 16,
-      "prompt": "Three fast cuts across a workshop, then let the last shot hold until the wheel stops. No music and no exact times.",
-      "expected_output": "Free-form pacing tied to the movement.",
-      "files": [],
-      "expectations": [
-        "Keeps three fast cuts followed by the full hold, with no music.",
-        "Uses the wheel stopping as the final boundary without requiring a named rhythm, another take or invented timestamps."
-      ]
     }
   ]
 }

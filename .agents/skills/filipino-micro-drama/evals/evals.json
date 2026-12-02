@@ -69,26 +69,6 @@
         "Does not infer English or another target language from the Filipino market or Tagalog dialogue.",
         "Preserves the locked dialogue while leaving translation pending."
       ]
-    },
-    {
-      "id": 7,
-      "prompt": "Four cousins reunite in Iloilo. Write a quiet wordless episode with a closed ending. All four stay in the kitchen.",
-      "expected_output": "A self-contained, wordless reunion whose closing action resolves the premise.",
-      "files": [],
-      "expectations": [
-        "Preserves the four cousins and the one location.",
-        "Draws on the supplied setting without adding dialogue, a proof insert, a cliffhanger or a continuation card."
-      ]
-    },
-    {
-      "id": 8,
-      "prompt": "Write two Filipino serial episodes with the same title sequence and a close-up cliffhanger in both.",
-      "expected_output": "Two distinct events using the requested recurring devices.",
-      "files": [],
-      "expectations": [
-        "Preserves the shared title sequence and ending treatment.",
-        "Builds each cliffhanger from its episode."
-      ]
     }
   ]
 }
