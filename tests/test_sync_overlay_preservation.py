@@ -500,6 +500,14 @@ class SyncOverlayPreservationTests(unittest.TestCase):
             self.source, "seed-genjutsu", "references/visual-reference.md",
             "Upstream production visual workflow\n",
         )
+        for name in ("restyle-example.md", "recast-example.md", "swap-example.md"):
+            relative = f"references/{name}"
+            content = (ROOT / ".agents/skills/seed-genjutsu" / relative).read_text()
+            self.write(self.destination, "seed-genjutsu", relative, content)
+            self.write(
+                self.source, "seed-genjutsu", relative,
+                "Upstream production example must not replace the local example\n",
+            )
         aliases = self.destination / ".claude/skills"
         aliases.mkdir(parents=True)
         alias = aliases / "seed-genjutsu"

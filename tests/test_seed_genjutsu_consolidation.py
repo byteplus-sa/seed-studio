@@ -19,6 +19,7 @@ DETAILS = (
     "compact-legacy", "fidelity-and-continuity", "integration-and-timing",
     "legacy-source-and-change", "legacy-vfx-levels", "seedance-25-edit",
     "scene-image", "visual-reference",
+    "restyle-example", "recast-example", "swap-example",
 )
 EVAL_BASELINES = {
     "object-swap": "822a049f730f2b98a9f13675169260238a49c0dc1d2e4c6b7d082ce8a8ccda25",
