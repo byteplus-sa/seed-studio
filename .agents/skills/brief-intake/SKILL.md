@@ -109,8 +109,8 @@ wordless scenes, picture-only for an exact master or controlled post sound,
 and purposeful silence serve different needs. Native audio can add unwanted
 music or voices despite exclusions, so propose picture-only when strict control
 matters and confirm supported destination controls. A draft can suggest sound
-or leave its route open. Resolve material audio choices before generation.
-Wordless scenes may use native sound.
+or leave its route open. If audio ownership is unresolved and affects the
+requested result, ask before generation. Wordless scenes may use native sound.
 Preserve any accepted audio choice; separate lip-sync audio remains opt-in.
 For delegated art direction, a custom
 palette, lens character or film look may be proposed without a named preset.
