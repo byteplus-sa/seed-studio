@@ -25,15 +25,15 @@ container. Preserve any requested camera path or hold for the continuous take.
 | A held reaction or a static-by-design format | Single shot | In the requested hold; no separate justification record |
 
 The six-part formula requires only Subject and Action. Camera, light and other
-axes remain optional unless requested or supplied in an accepted shot plan.
-Preserve those planned facts rather than flattening them into one global setup.
+axes can come from the brief, the accepted plan or the writer’s staging
+choices. Preserve supplied facts in the shots where they apply.
 
 ## Per-shot template
 
-State the subjects and shared scene once, then one line per shot. Include grade,
-camera and light facts only when requested or supplied; the full template below
-illustrates a shot plan containing all three axes. Scope brief-derived look
-transitions to their intended shots or intervals; preserve locked palettes
+State the subjects and shared scene once, then one line per shot. Include the
+camera or lighting details that help the viewer read the scene. The example
+below illustrates a shot plan that also specifies a grade. Scope brief-derived
+look transitions to their intended shots or intervals. Preserve locked palettes
 and unchanged looks.
 
 ```text
@@ -82,10 +82,8 @@ specify its source or path. Raise a conflict before changing a confirmed choice.
 Storyboard grids and blockout images are planning aids; the plan's facts go in
 the prompt text.
 
-When no plan exists, compose only the requested axes. Ask a focused question
-when a missing decision materially changes the intended result; do not require
-a plan for every prompt. Do not pad the Camera slot with unrequested competing
-presets; fill it from a supplied plan or the user's request.
+When there is no plan, compose directly from the idea. Choose a viewpoint
+that shows the action and the relevant response. A held frame may cover both.
 
 ## Dialogue inside shots
 
