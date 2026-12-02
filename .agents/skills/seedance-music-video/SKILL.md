@@ -472,8 +472,6 @@ brief, source locks or verified capability.
   from a prior project, an uploaded track, a filename or a generation request.
   With permission unresolved, ask; offer an original, non-imitative alternative
   without reproducing the protected song.
-- Voice-cloning a real, named artist's voice requires written consent from the
-  artist or estate.
 - Keep `watermark: false` where the tool supports it; enable the AIGC watermark only when the
   user explicitly requests it.
 - When a new master is requested, propose original music from an approved

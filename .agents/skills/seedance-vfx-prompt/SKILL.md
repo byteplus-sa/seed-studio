@@ -196,7 +196,7 @@ do not impose legacy headings or 4K parameters on that branch.
       window (if lip-sync is the payoff)
 - [ ] **`Audio:`** — every sound has a physical source; `SFX [and source
       dialogue] only` declared
-- [ ] **`Quality and constraints:`** — applicable rights, visible face detail,
+- [ ] **`Quality and constraints:`** — visible face detail,
       source locks, and quality criteria included
 - [ ] **Supported resolution** — validated for the selected model and operation;
       faces require output QA rather than an automatic switch to 4K

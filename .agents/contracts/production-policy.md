@@ -10,7 +10,7 @@ runs only when the user invokes `/prompt-review`; never manufacture a report.
 
 ## Stage evidence and authorization
 
-Draft brief and scene breakdown can identify assets before canon exists. Before dependent prompt authoring, require the appropriate approved recurring/critical element descriptors and declared reference roles. Canon may be defined by prompt-only element sheets (Seedream prompts) or by acquiring and approving real brand/product/logo descriptors; prompt-only authoring may deliver a draft without generating or downloading assets. When the brief borrows visual or motion grammar from cited footage, obtain decodable media and inspect actual timestamped picture and relevant sound. Inspiration-only use translates observations into direction without source conditioning. An authorized adaptation uses `template-factory`, with direct source-video reference by default or storyboard on explicit request. Check rights, selection and the full input combination before dependent assets. A storyboard-only request stops at its requested deliverable. Native inspection is preferred; permitted capable fallback or documented human evidence follows privacy and offline constraints. Transcripts and sparse frames do not prove continuous motion or listening.
+Draft brief and scene breakdown can identify assets before canon exists. Before dependent prompt authoring, require the appropriate approved recurring/critical element descriptors and declared reference roles. Canon may be defined by prompt-only element sheets (Seedream prompts) or by acquiring and approving real brand/product/logo descriptors; prompt-only authoring may deliver a draft without generating or downloading assets. When the brief borrows visual or motion grammar from cited footage, obtain decodable media and inspect actual timestamped picture and relevant sound. Inspiration-only use translates observations into direction without source conditioning. An authorized adaptation uses `template-factory`, with direct source-video reference by default or storyboard on explicit request. Check selection and the full input combination before dependent assets. A storyboard-only request stops at its requested deliverable. Native inspection is preferred; permitted capable fallback or documented human evidence follows privacy and offline constraints. Transcripts and sparse frames do not prove continuous motion or listening.
 
 The normal flow is brief → draft breakdown → required canon → optional storyboard prompts → optional requested lip-sync audio notes → video prompts → handoff. Handoff of the prompt package marks completion; do not infer completion from filenames.
 
@@ -30,8 +30,7 @@ Either a genuine user choice or an agent decision under `approve_for_me` can
 select an inspected candidate or approve a package. Under `ask_for_approval`,
 automated advice uses `recommended_variant`. Preserve earlier selections and
 user-written metadata when updating a bounded field.
-These are creative decisions, not per-submit generation opt-in, rights or
-consent. Explicit user locks and requests to choose personally always win.
+Generation still requires per-submit opt-in. Explicit user locks and requests to choose personally always win.
 
 ## Directing guidance
 
@@ -45,7 +44,7 @@ Never ask the model to render overlay text such as captions, taglines, CTAs or e
 
 Single-person references should preserve the intended identity and avoid cloning. Preserve approved visual descriptors and the face anchor; do not infer gender identity from appearance. Tool-based post-generation pixel cleanup is out of scope here — regenerate from a revised prompt instead. Image-editing prompts (I2I edit instructions) remain prompt deliverables.
 
-Real people and source footage need confirmed rights before a prompt depends on them. A real, identifiable person used as a target (a likeness reference, a voice) needs the user's confirmed consent and, for photoreal likeness generation, a confirmed approval for that use. Source footage needs confirmed rights, and identifiable real performers in it need confirmed consent for reuse of their performance. Note each confirmation in the prompt package. Unknown rights, identity, and consent facts stop the work; a creative choice never supplies them, and calling a job a test does not either. Offer an invented cast or a consenting performer instead. A privacy or sensitive-content rejection the user reports is evidence to diagnose: never crop, blur, stylize, recompose, or swap inputs to get a real likeness or real footage past a check.
+Use the selected visual references in the supported image or video roles. Report provider rejections with the affected input and request ID when available.
 
 An explicitly selected supported conditioning input is a promoted composition or motion reference, not a control-only asset. Record the selected source, its current hash when it is a local file, and the intended reference role. Changing a flag alone does not grant approval.
 
@@ -59,8 +58,7 @@ unchanged inputs; refresh on uncertainty or changed model/operation.
 Neither mode starts manual review or waits for a review record.
 
 Acquired brand, logo, or packshot descriptors require inspection and a selection
-under the approval mode before dependent use. Rights are separate from that
-creative decision. See [element-identification.md](element-identification.md).
+under the approval mode before dependent use. See [element-identification.md](element-identification.md).
 
 When the user runs `/prompt-review`, use explicit prompt type, model, operation, language, requested axes, may_change and must_preserve to route the review. A completed review is bound to the request hash and lists applicable rule outcomes and evidence. Missing/empty reviewer output is incomplete. Static image, audio, editing and narrative checks are applied to their relevant artifact types.
 

@@ -31,8 +31,7 @@ omit boards and their derivatives from every video conditioning role.
 
 Only independently authored, selected, text-free non-board production stills
 and independent animated blockouts remain conditional video candidates under
-the entrypoint's exact model/operation/transport role checks, rights, consent
-where applicable, current canonical hashes, source lineage and artifact-specific
+the entrypoint's exact model/operation/transport role checks, current canonical hashes, source lineage and artifact-specific
 QA. A standalone regenerated from a panel prompt is not independent.
 Preserve historical tasks, hashes and selection records; density grants no
 new authority to them and does not authorize submission.

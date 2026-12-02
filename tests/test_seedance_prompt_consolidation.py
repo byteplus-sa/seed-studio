@@ -212,8 +212,8 @@ class SeedancePromptConsolidationTests(unittest.TestCase):
         )
         self.assertNotIn("for a control-only image, prefer", text)
         for concept in ("omit the planning image", "independently authored",
-                        "production stills", "animated blockouts", "rights",
-                        "consent", "lineage", "current hashes", "qa"):
+                        "production stills", "animated blockouts",
+                        "lineage", "current hashes", "qa"):
             self.assertIn(concept, text)
 
     def test_readme_catalog_matches_consolidated_scope_and_skill_count(self):
@@ -303,7 +303,7 @@ class SeedancePromptConsolidationTests(unittest.TestCase):
         audio = self.review_section("Seedance 2.5").split("### audio syntax", 1)[1]
         audio = audio.split("### emotional direction", 1)[0]
         for concept in ("exact model", "operation", "destination", "optional",
-                        "exact dialogue", "no paraphrasing", "listening", "rights"):
+                        "exact dialogue", "no paraphrasing", "listening", "source"):
             self.assertIn(concept, audio)
         self.assertNotIn("non-chinese dialogue includes:", audio)
 

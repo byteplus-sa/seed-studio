@@ -63,7 +63,7 @@
       "expected_output": "Three-view fictional taxi with blank roof and plate surfaces.",
       "files": [],
       "expectations": [
-        "Conditional mention is not consent to render 42.",
+        "The conditional mention does not request 42 renders.",
         "No text, numbers, logos, labels or captions in prompt output.",
         "One continuous neutral background and opposite-flank plan."
       ]

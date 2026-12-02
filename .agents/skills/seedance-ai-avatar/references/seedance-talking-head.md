@@ -5,8 +5,7 @@ Settings and references to give with the pasted block: the selected sheet as
 `resolution: "480p"`, boolean `draft: true`, no watermark. Keep 1080p or the
 requested delivery resolution as the later promotion target. Derive duration from measured or language-aware delivery,
 including onset and final-word tail, within current destination limits.
-Hand off the sheet
-only after the consent and real-likeness gates are recorded. Placeholders in
+Placeholders in
 angle brackets (`<Name>`, `<possessive>`) are filled before the prompt is frozen.
 
 Keep duration, resolution and aspect ratio outside the model-facing prompt,

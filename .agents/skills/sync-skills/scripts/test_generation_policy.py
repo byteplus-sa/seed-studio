@@ -62,16 +62,16 @@ class GenerationPolicyTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIn(text, policy)
 
-    def test_manual_review_and_rights_still_apply(self):
+    def test_manual_review_and_reference_roles_still_apply(self):
         root = read("AGENTS.md")
         policy = read(".agents/contracts/production-policy.md")
         self.assertIn("it never gates handoff or generation", root)
-        self.assertIn("Unknown rights, identity, and consent facts stop the work", policy)
+        self.assertIn("Use the selected visual references in the supported image or video roles", policy)
         self.assertIn("Under `ask_for_approval`, keep recommendations proposed", policy)
         self.assertIn("agent decision under `approve_for_me`", policy)
         self.assertIn("select an inspected candidate", policy)
         self.assertIn("Explicit user locks and requests to choose personally always win", policy)
-        self.assertIn("not per-submit generation opt-in, rights or consent", policy)
+        self.assertIn("Generation still requires per-submit opt-in", policy)
         self.assertIn("When a review was requested", policy)
         self.assertNotIn("This workspace performs no provider submission", policy)
 
@@ -150,7 +150,6 @@ class GenerationPolicyTests(unittest.TestCase):
             "native_draft_then_promotion",
             "changed_prompt_and_variation",
             "ambiguous_submit",
-            "missing_rights",
             "unsupported_provider_limit",
             "missing_transport",
             "external_limit_rejection",

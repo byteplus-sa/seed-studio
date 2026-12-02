@@ -45,7 +45,7 @@ settings and its own final inspection.
 Missing, malformed, expired, wrong-destination or unknown evidence leaves
 execution unresolved, not prompt-only creative writing.
 
-Keep per-submit confirmation, rights and selection separate; no automatic review.
+Keep per-submit confirmation and selection separate; no automatic review.
 Prompt-only authoring does not authorize generation. Preserve historical task
 identity and selection records; relabeling cannot make an ordinary task native.
 The caller owns execution under [Generation transport](../../../contracts/generation-transport.md).

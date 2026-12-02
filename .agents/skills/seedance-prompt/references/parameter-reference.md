@@ -133,7 +133,7 @@ the source of truth. An independent production still must be independently
 authored, selected and text-free, not a cropped, cleaned or renamed board panel.
 Independently authored, selected, text-free non-board production stills and
 independent animated blockouts require verified exact model, operation,
-transport and role support, rights, consent where applicable, current canonical
+transport and role support, current canonical
 hashes, source lineage and artifact-specific QA. Independent blockouts are
 animated geometry, not storyboard animatics; inspect motion separately from
 appearance. A standalone image regenerated from a panel prompt remains

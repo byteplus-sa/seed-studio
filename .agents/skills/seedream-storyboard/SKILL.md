@@ -168,7 +168,7 @@ still a board; regenerating a standalone from its panel prompt is not independen
 
 Independently authored, selected, text-free non-board production stills and
 independent animated blockouts remain eligible only with verified exact
-model/operation/transport roles, rights, consent where applicable, current
+model/operation/transport roles, current
 canonical hashes, source lineage and artifact-specific QA. Independent first-frame
 stills use only supported roles; R2V uses eligible canonical assets and any
 eligible independent stills, with board staging in text. Independent blockout

@@ -83,8 +83,7 @@ rather than relying on "no aura" constraints.
 
 Storyboard grids, panels, crops and animatics remain planning-only; approval,
 cleanup or regeneration cannot change their origin. Independently authored
-production stills and animated blockouts need their own selected role, rights,
-consent, lineage, current hashes and artifact-specific QA.
+production stills and animated blockouts need their own selected role, lineage, current hashes and artifact-specific QA.
 
 ### Stable subject definitions
 

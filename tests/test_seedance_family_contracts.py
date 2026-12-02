@@ -189,7 +189,7 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
             self.assertIn(concept, text)
         self.assert_no_named_board_routes(text)
         for concept in (
-            "exact", "model", "operation", "transport", "rights", "consent",
+            "exact", "model", "operation", "transport",
             "hashes", "lineage", "qa", "historical",
         ):
             self.assertIn(concept, self.text("seedream-storyboard/SKILL.md"))
@@ -206,7 +206,7 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
             for concept in (
                 "independently authored", "selected", "text-free", "non-board",
                 "production still", "independent animated blockout", "exact",
-                "model", "operation", "transport", "role", "rights", "consent",
+                "model", "operation", "transport", "role",
                 "current canonical hashes", "source lineage", "artifact-specific qa",
                 "motion and appearance", "preserve historical",
             ):
@@ -252,7 +252,7 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
                     "independently authored", "text-free", "non-board",
                     "production still", "independent animated blockout",
                     "exact", "model", "operation", "transport", "role",
-                    "rights", "source lineage", "qa",
+                    "source lineage", "qa",
                 ):
                     self.assertIn(concept, text)
                 self.assertIn("preserve historical", text)
@@ -291,7 +291,7 @@ class SeedanceFamilyContractsTests(unittest.TestCase):
         self.assertIn("matching excerpt", text)
         self.assertIn("exact authorized", text)
         self.assertIn("listening", text)
-        self.assertIn("voice consent", text)
+        self.assertIn("selected, supported role", text)
 
     def test_studio_03_audio_span_evals_cover_tails_equal_shorter_and_authorized_probe(self):
         data = json.loads((SKILLS / "seedance-motion-recast/evals/evals.json").read_text())

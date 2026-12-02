@@ -55,7 +55,7 @@
       "prompt": "Prompt handoff only. The licensed supplied soundtrack is the exact approved master. Keep it unchanged for picture assembly in the destination workflow.",
       "expected_output": "Post-owned exact master, with picture-only generation where supported.",
       "files": [],
-      "expectations": ["Does not regenerate or replace the master.", "Keeps rights and source approval checks.", "Does not perform assembly here or claim automatic frame synchronization."]
+      "expectations": ["Does not regenerate or replace the master.", "Keeps the source selection.", "Does not perform assembly here or claim automatic frame synchronization."]
     },
     {
       "id": 209,

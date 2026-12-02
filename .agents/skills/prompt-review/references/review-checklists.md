@@ -221,7 +221,7 @@ This check does not make manual `/prompt-review` mandatory.
     Independent production stills must be independently authored, selected and
     text-free, not cleaned or renamed planning imagery. Eligible non-board
     conditioning requires selection, current source hashes, supported tool/mode
-    inputs, rights and QA; labels alone do not grant eligibility.
+    inputs and QA; labels alone do not grant eligibility.
 
 14. **Reference count limits.** Verify per-modality and total limits for the
     selected model/operation. The earlier 30-image, 10-video, 10-audio snapshot
@@ -255,7 +255,7 @@ music; negative wording is not proof of compliance. Explicitly post-owned sound
 may use picture-only where supported; preserve exact masters and scope any
 necessary assembly. A bed is not automatically frame-synced. Silence adds no bed and
 requires verified removal if native audio cannot be disabled. Confirm supported
-destination controls, reference roles, rights and approvals. Missing or conflicting
+destination controls, reference roles and selections. Missing or conflicting
 ownership stays unresolved. A contradicted route or reliance on wording alone to
 guarantee silence is MAJOR. Require destination playback and listening for
 unwanted audio, sync and master fidelity, again after promotion. Reject
@@ -408,7 +408,7 @@ once with unambiguous continuity is not. Preserve locked reveal timing.
     staging and continuity into text; report a proposed board binding as a
     finding without repairing the prompt. An independently authored, selected
     text-free production still remains eligible with verified role support,
-    rights and approval. Preserve historical board-linked records and hashes;
+    selection. Preserve historical board-linked records and hashes;
     review does not rewrite them or authorize new conditioning.
 
 ### Revision diff
@@ -575,7 +575,7 @@ and record why.
    disposition (removed or replaced by a plain surface); overlay copy is added
    in post.
 
-### Limits and rights
+### Input limits
 
 8. **Reference counts.** Count each modality and total against current
    model/operation evidence. Exceeding a verified hard limit is CRITICAL;
@@ -588,8 +588,7 @@ and record why.
 ### Video-to-video inputs (swap, recast, restyle)
 
 Shared by the object swap items, the recast section and the restyle section.
-Template Factory direct-reference adaptations also use these checks, with the
-direct-upload precedence in the shared contract.
+Template Factory direct-reference adaptations also use these checks.
 Policy source: the
 [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 
@@ -601,29 +600,11 @@ V1. **Audio preservation (`v2v.audio_preservation`).** Keep acceptable native
     Check explicit silence, exact-source locks and any authorized edits against
     their scope; generation support does not prove exact passthrough. Preserve
     independent spans and audio tails, without automatic padding or truncation.
-    Check source eligibility under V2 before binding. Template Factory direct
-    uploads do not require stripping sound or excluding real people by default;
-    live destination restrictions and separate voice consent still apply.
+    Check each source binding in its supported role.
 
-V2. **Identity eligibility (`v2v.virtual_portrait_identity`).** For each source
-    and target, apply the
-    [Template Factory direct uploads precedence](../../../contracts/video-to-video-inputs.md#template-factory-direct-uploads)
-    when that route is selected. Direct image/video inputs, including real
-    people, are recommended as caller-owned uploads. Missing ACR, liveness or
-    asset registration is not a defect for this route. Confirm rights,
-    likeness/performance consent, live provider support and account entitlement
-    for the exact model, operation, destination and full input combination.
-    Future rollout is not current ModelArk support; blocked or unknown direct
-    inputs stay pending without automatic fallback, onboarding or bypass.
-    For explicitly selected separate asset workflows, check that an invented
-    Virtual Portrait is eligible or that a real performer has consent and a
-    verified authorized real-person asset route. Leave unknown or rejected
-    roles unresolved. Use binding positions in prompts. This manual review
-    neither uploads inputs nor authorizes generation or production state.
-
-V3. **Source rights.** The package notes the user's confirmed rights for the
-    footage and the people in it. A missing confirmation is CRITICAL. Do not
-    suggest wording that routes around a provider rejection.
+V2. **Reference bindings (`v2v.virtual_portrait_identity`).** Template Factory direct uploads
+    can include real people. Use the selected image and video bindings in order.
+    Report any provider rejection and leave that submission pending.
 
 V4. **Exact source timing (swap, recast and restyle).** Preserve the fractional source span,
     frame timestamps, cuts and playback speed. Do not require 8n+1 frames or
@@ -954,10 +935,8 @@ Source skill: `seedance-vfx-prompt`
 
 ### Quality and constraints
 
-26. **NON-IP.** No recognizable real persons, no copyrighted characters, no brand logos.
-    For Template Factory direct uploads, apply V2's rights, consent and live
-    eligibility checks instead of the blanket real-person prohibition. This
-    exception does not waive provider, copyright or brand restrictions.
+26. **Source scope.** Preserve the selected people and follow any brief-specific
+    restrictions on brands and characters.
 
 27. **Face protection.** Preserve the selected medium and the source identity.
     Use skin texture and catchlights for a photoreal target. For an approved
@@ -1441,8 +1420,7 @@ Source skill: `seedream-character-sheet`
     only when saving was explicitly requested.
 
 18. **Selected variant.** An inspected, mode-authorized selection is recorded
-    in chat or an explicitly requested file; it never replaces user locks,
-    rights, consent or per-submit generation opt-in.
+    in chat or an explicitly requested file; it never replaces user locks or per-submit generation opt-in.
 
 ---
 
@@ -1646,7 +1624,7 @@ Source skills: `seedream-storyboard`, plus `template-factory` (storyboard prompt
    cleanup, style overrides and promotion labels cannot change planning origin.
    Translate staging into text. An independently authored, selected text-free
    production still is a separate eligible asset subject to verified role
-   support, rights and approval. Historical board-linked records remain unchanged.
+   support and selection. Historical board-linked records remain unchanged.
 
 4. **Explicit canon.** Recurring identities, locations, props, and style are in an
    explicit canon section.

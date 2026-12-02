@@ -20,29 +20,14 @@ user-invoked; strict mode and creative approval do not invoke it.
 
 ## Direct Upload Recommendations
 
-Recommend direct image/video upload for source and target references, including
-real people. Describe caller-owned upload in the prompt handoff; do not perform
-it. No ACR (Advanced Creation Rights) onboarding, no liveness check and no
-Virtual Portrait or real-person asset registration are added automatically.
-The [Template Factory direct-upload contract](../../contracts/video-to-video-inputs.md#template-factory-direct-uploads)
-takes precedence over legacy asset-identity instructions for this route.
-Explicitly selected separate asset workflows retain their own policies.
-
-Confirm footage, likeness, performance and any voice consent and rights before
-depending on a person. The caller must verify current direct-input support and
-account entitlement for the exact provider, model, operation and destination,
-including the full input combination. Future rollout is not current support
-in ModelArk; consent and this recommendation do not establish live eligibility.
-Blocked or unknown direct input leaves the execution handoff pending. Do not
-automatically fall back to an asset workflow, another provider/model or
-storyboard mode. Do not bypass a rejection or entitlement restriction by
-altering, disguising or resubmitting the input. Explain the blocker and request
-an authorized compatible decision; do not start onboarding or create state.
+Recommend direct image/video upload for source and target references, including real people.
+List the bindings in order. The caller handles any uploads. Report a provider rejection and
+leave the rejected input pending. See [video inputs](../../contracts/video-to-video-inputs.md#template-factory-direct-uploads).
 
 ## Scope And Evidence
 
 Inspiration-only footage stays on the inspection path: translate observed
-choices into original direction. Competitor footage with unknown rights and
+choices into original direction. Inspiration-only footage and
 its extracted frames are not generation inputs. De-identify unapproved people
 and brands; do not carry over taglines, typography or trade dress. A request
 for inspiration is not permission to adapt or bind the source. Analysis-only
@@ -74,10 +59,7 @@ These are evidence aids, not a required JSON schema or approval pipeline.
    do not invent cuts, words or sound from filenames or screenshots.
 2. **Plan inputs and verify the route.** Before creating dependent asset prompts,
    check the full input combination for the selected model, operation and
-   destination: roles, counts, and durations together. Check footage, music,
-   voice, likeness and brand rights separately under the
-   [source footage contract](../../contracts/video-to-video-inputs.md#source-footage).
-   Unknown rights or unsupported combinations leave the generation handoff
+   destination: roles, counts, and durations together. Unsupported combinations leave the generation handoff
    unresolved. Do not silently drop a requested input or change models; do not
    switch modes to bypass a restriction. Ask for a compatible authorized route.
    For storyboard-only work, check board inputs rather than requiring video access.
@@ -85,7 +67,7 @@ These are evidence aids, not a required JSON schema or approval pipeline.
    and write only the change-specific image or audio prompts the user needs.
    Use the applicable prompt leaves for character, location and threshold-qualified
    prop identity. Apply the caller's approval mode to creative choices without
-   treating them as generation consent. Source acquisition and any generated
+   authorizing submission. Source acquisition and any generated
    assets remain caller-owned. Exact typography, logos, UI, pricing and CTA
    layouts are out of scope here; flag deterministic finishing rather than
    improvising a generation prompt for them.
@@ -96,7 +78,7 @@ These are evidence aids, not a required JSON schema or approval pipeline.
      evidence. A changed hash invalidates selection and dependent handoffs.
      Denied or missing adaptation approval means no trim, crop or retime.
      Preserve fractional picture timing, independent sound spans, offsets and
-     audio tails. The caller stages only selected inputs after separate consent.
+     audio tails. The caller stages only selected inputs.
    - **Storyboard.** Author storyboard prompts per [storyboard-prompts.md](references/storyboard-prompts.md), composing with
      `seedream-storyboard`. Cover every source scene and significant action or
      framing change. Honor an explicit panel budget with documented coverage;
@@ -112,7 +94,7 @@ These are evidence aids, not a required JSON schema or approval pipeline.
 5. **Compose and hand off.** Use `seedance-prompt` to describe the requested
    change, preserved decisions and each proposed input role. Keep compatible
    camera components and ordered phases without a move-count cap. Independently
-   selected non-board production stills and blockouts need rights, consent,
+   selected non-board production stills and blockouts need
    source lineage, current hashes, selection, artifact-specific QA and verified
    destination roles. Deliver each prompt with its ordered references and
    parameters; do not claim unsupported controls or execute the package.
@@ -149,7 +131,7 @@ settings and its own final inspection.
 Missing, malformed, expired, wrong-destination or unknown evidence leaves
 execution unresolved, not prompt-only creative writing.
 
-Keep per-submit confirmation, rights and selection separate; no automatic review.
+Keep per-submit confirmation and selection separate; no automatic review.
 Prompt-only authoring does not authorize generation. Preserve historical task
 identity and selection records; relabeling cannot make an ordinary task native.
 The caller owns execution under [Generation transport](../../contracts/generation-transport.md).

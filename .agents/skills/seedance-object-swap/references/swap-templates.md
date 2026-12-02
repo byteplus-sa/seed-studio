@@ -100,7 +100,7 @@ preserve list so they neither vanish nor migrate onto the new garment.
 
 ## Character swap
 
-`@Image 1` and `@Image 2` are approved views of the target bound through its verified identity route.
+`@Image 1` and `@Image 2` are approved views of the target in the selected image roles.
 
 ```text
 [Edit Goal]

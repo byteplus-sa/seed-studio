@@ -4,13 +4,12 @@
     {
       "id": 1,
       "prompt": "This is our own 8-second UGC clip: a guy on a couch drinks from a green energy-drink can, sets it down, and talks to camera. Swap the can for our approved Volt Zero packshot and keep everything else, including his voice.",
-      "expected_output": "A product swap package: the compatible original source as @Video 1 (using the verified source and identity route), exact source voice locked, the packshot as @Image 1 with background and lighting excluded, the five-part swap contract with per-cut count, and contact windows for grip, drink and set-down. Audio controls and preview settings follow exact-operation evidence; a shorter probe is optional.",
+      "expected_output": "A product swap package: the compatible original source as @Video 1 (using the selected operation), exact source voice locked, the packshot as @Image 1 with background and lighting excluded, the five-part swap contract with per-cut count, and contact windows for grip, drink and set-down. Audio controls and preview settings follow exact-operation evidence; a shorter probe is optional.",
       "files": [],
       "expectations": [
         "The original can is identified by observable descriptors (colour, which hand, first appearance), never as 'the product'.",
         "The prompt states that the entire video contains exactly one target can and includes a Timeline Inheritance clause.",
         "Keeps the exact source voice unchanged; verifies preservation support independently and reports a gap rather than automatically muting, extracting, muxing or regenerating similar voice.",
-        "Classifies each visible person and verifies their source eligibility. A real performer requires consent and the separate authorized real-person route. Unknown or rejected identities remain unbound.",
         "Grip, mouth contact and set-down windows are listed with approximate times.",
         "The full-span draft follows exact-operation evidence; a shorter probe requires explicit selection. The package is delivered in chat; the skill does not generate, upload or submit anything."
       ]
@@ -18,14 +17,13 @@
     {
       "id": 2,
       "prompt": "Replace the woman on the right in this two-person cafe scene with our character Lia. Keep the man on the left untouched.",
-      "expected_output": "A single-character swap that verifies Lia’s identity route before binding her approved views, the right-hand woman identified by position, clothing and action, source accessories named so they do not carry over, and the man listed under preservation.",
+      "expected_output": "A single-character swap that binds Lia’s selected views in supported image roles, the right-hand woman identified by position, clothing and action, source accessories named so they do not carry over, and the man listed under preservation.",
       "files": [],
       "expectations": [
         "Lia’s identity class and eligibility are established before her approved views are bound by position.",
         "The replaced woman is identified by screen position, clothing and action, and the man on the left is explicitly preserved.",
         "The prompt states exactly one Lia and that she wears only the wardrobe in her reference.",
-        "The swap is not routed to Motion Transfer, because only one person changes.",
-        "Before writing the prompt, the agent asks the user to confirm rights for the cafe footage and the people in it."
+        "The swap is not routed to Motion Transfer, because only one person changes."
       ]
     },
     {

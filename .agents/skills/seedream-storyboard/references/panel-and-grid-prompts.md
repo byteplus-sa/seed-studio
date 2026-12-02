@@ -145,7 +145,7 @@ inspection and selection do not grant video conditioning eligibility.
 For a video handoff, translate the board staging into text and apply
 [the owner's Seedance handoff](../SKILL.md#seedance-handoff). Independently
 authored non-board production stills and independent animated blockouts remain
-subject to that handoff's exact-role, rights, applicable consent, current hashes,
+subject to that handoff's exact-role, current hashes,
 source lineage and artifact-specific QA gates. Preserve historical board-linked
 tasks and selection records unchanged.
 

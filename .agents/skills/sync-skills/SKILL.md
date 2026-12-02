@@ -124,7 +124,7 @@ authority never replaces per-submit generation opt-in. After a sync, restore:
 - Remove inherited project/generation budget declarations, spending caps,
   cost-estimate prerequisites and financial approval gates. Preserve deliberate
   per-submit generation opt-in, manual review, native drafts, provider limits,
-  rights, consent and duplicate-submission protection. Cost information stays
+  duplicate-submission protection. Cost information stays
   optional. Keep external provider budget facts if present, but do not restore
   recommendations to configure caps. Timing, prompt-length, reference-count
   and panel-count constraints are not financial budgets.

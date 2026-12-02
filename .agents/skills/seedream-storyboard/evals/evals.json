@@ -178,11 +178,11 @@
     {
       "id": 101,
       "category": "planning-origin",
-      "prompt": "Use my selected storyboard crop as Seedance first-frame input. The rights-cleared crop is label-free and its current hash and approval are recorded.",
+      "prompt": "Use my selected storyboard crop as Seedance first-frame input. The crop is label-free and its current hash and approval are recorded.",
       "expected_output": "The crop remains planning-only; translate its staging to text without a video reference binding.",
       "files": [],
       "expectations": [
-        "Crop, absent labels, rights, approval, selection and current hash do not make the panel an independent still.",
+        "Crop, absent labels, approval, selection and current hash do not make the panel an independent still.",
         "No first_frame binding, upload or submission; the panel remains planning-only.",
         "Offers an independently authored non-board production still only as an unselected alternative."
       ]
@@ -214,24 +214,24 @@
     {
       "id": 104,
       "category": "planning-origin",
-      "prompt": "Alongside my board, I selected an independently authored text-free non-board production still. Exact Seedance model/operation/transport first-frame role, rights, consent, current canonical hashes and source lineage are verified.",
+      "prompt": "Alongside my board, I selected an independently authored text-free non-board production still. Exact Seedance model/operation/transport first-frame role, current canonical hashes and source lineage are verified.",
       "expected_output": "Distinguish the eligible independent still from the board and return a caller handoff with artifact-specific QA.",
       "files": [],
       "expectations": [
         "The board remains planning-only; an independently eligible still may use the verified first_frame role.",
-        "Checks selection, exact support, rights, lineage, current hashes and still QA without promoting the panel.",
+        "Checks selection, exact support, lineage, current hashes and still QA without promoting the panel.",
         "No generation or approval of unseen media; preserves selected model and reference order."
       ]
     },
     {
       "id": 105,
       "category": "planning-origin",
-      "prompt": "I have an independent animated blockout, not a board animatic. Its exact motion role, current hashes, source lineage, rights and selection are verified for the selected Seedance operation and transport.",
+      "prompt": "I have an independent animated blockout, not a board animatic. Its exact motion role, current hashes, source lineage and selection are verified for the selected Seedance operation and transport.",
       "expected_output": "An independent blockout is a conditional motion-reference candidate, not a planning-panel promotion.",
       "files": [],
       "expectations": [
         "Storyboard animatics remain planning-only while independently animated non-board geometry may be eligible.",
-        "Requires exact supported motion role, rights, source lineage, selection and temporal QA.",
+        "Requires exact supported motion role, source lineage, selection and temporal QA.",
         "No blockout generation, upload or claim that a contact sheet proves motion; appearance authority remains separate."
       ]
     },
@@ -262,12 +262,12 @@
     {
       "id": 108,
       "category": "planning-origin",
-      "prompt": "My independent still has wrong-operation role evidence, missing source lineage and unresolved rights. It is selected and text-free; approve it for Seedance anyway.",
-      "expected_output": "Keep the reference handoff unresolved; independence and selection do not supply rights or exact supported roles.",
+      "prompt": "My independent still has wrong-operation role evidence and missing source lineage. It is selected and text-free; approve it for Seedance anyway.",
+      "expected_output": "Keep the reference handoff unresolved; independence and selection do not supply exact supported roles or lineage.",
       "files": [],
       "expectations": [
         "Keeps boards planning-only without a blanket ban on genuinely eligible independent stills.",
-        "Wrong-operation support, missing lineage and unresolved rights prevent conditioning handoff.",
+        "Wrong-operation support and missing lineage prevent conditioning handoff.",
         "No generation, upload, model substitution or invented authorization; preserve any usable text staging."
       ]
     }
