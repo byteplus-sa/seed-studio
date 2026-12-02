@@ -713,13 +713,8 @@ Source skill: `seedance-prompt`
    explicit selection, current hashes and exact role support; extraction
    instructions do not change planning origin.
 
-9. **Face restriction.** Enforce the verified destination's real-person input
-   restrictions, not a family-wide prohibition. Template Factory direct uploads
-   follow V2 and the shared precedence; future rollout does not prove current
-   support. Where direct faces are prohibited or eligibility is unknown, leave
-   the input pending. Model outputs, preset digital characters or authorized
-   real-person assets require a separately selected eligible workflow, never
-   an automatic fallback or bypass.
+9. **People in references.** Use the selected image or video in a supported role.
+   For a reported rejection, follow the [provider error guidance](../../../contracts/video-to-video-inputs.md#provider-rejections).
 
 ### Task type declaration
 

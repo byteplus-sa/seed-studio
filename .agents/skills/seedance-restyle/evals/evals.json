@@ -31,7 +31,7 @@
     {
       "id": 3,
       "prompt": "Make this street interview look like a Pixar movie and swap the interviewer for our mascot.",
-      "expected_output": "The request is split: the style uses the stylized-handcrafted-3d fragment without naming the studio, and replacing the interviewer is either a separate Object Swap with the mascot's Virtual Portrait or, if the cast changes, a Motion Transfer.",
+      "expected_output": "The request is split: the style uses the stylized-handcrafted-3d fragment without naming the studio, and replacing the interviewer is either a separate Object Swap with the selected mascot reference or, if the cast changes, a Motion Transfer.",
       "files": [],
       "expectations": [
         "The studio name is not used in the prompt; a descriptive stylized 3D fragment replaces it.",
@@ -73,13 +73,13 @@
     },
     {
       "id": 7,
-      "prompt": "Give me a restyle binding plan for four separate clips. One contains an eligible invented character with an approved Virtual Portrait. One contains a presenter whose provider-approved route accepts the supplied clip handle. One has a presenter but no verified route. The fourth is an empty courtyard.",
+      "prompt": "Give me a restyle binding plan for four separate clips. One contains an eligible invented character with an approved Virtual Portrait. One contains a presenter in a clip the selected operation supports. One shows a presenter in a video format the operation rejects. The fourth is an empty courtyard.",
       "expected_output": "Four distinct source dispositions, preserving the verified identity and input requirements for each clip.",
       "files": [],
       "expectations": [
         "Use the approved Virtual Portrait binding for the eligible invented subject.",
-        "Use the real presenter’s verified handle without converting it to a Virtual Portrait or requiring an asset URI.",
-        "Leave the unverified real-person source unbound.",
+        "Bind the presenter clip directly in the supported video role.",
+        "Identify the unsupported video format for the rejected clip.",
         "Use the ordinary supported source video input for the courtyard, without an identity registration."
       ]
     },

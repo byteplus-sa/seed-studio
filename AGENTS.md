@@ -52,7 +52,7 @@ workflow. It remains prompt-only, chat-first and save-on-request, with manual
 review only when invoked. Recommend caller-owned direct image/video uploads,
 including real people, under the
 [Template Factory direct-upload precedence](.agents/contracts/video-to-video-inputs.md#template-factory-direct-uploads).
-Users can generate with real people through BytePlus Advanced Creation Rights or [Lumina KYC](https://docs.byteplus.com/en/docs/seedream/lumina-kyc-verification) where enabled for their account.
+Use supplied references of real people directly in supported roles without asking about account access. If the provider rejects the request, follow the [provider error guidance](.agents/contracts/video-to-video-inputs.md#provider-rejections).
 
 Preserve generated or supplied audio unchanged by default. Satisfactory native
 audio suffices for delivery; finalization alone does not authorize audio editing

@@ -21,7 +21,7 @@ combination must be verified before dependent assets or submission.
 
 ## Template Factory Direct Uploads
 
-Recommend direct image/video upload for source and target references, including real people.
+Use supplied references of real people directly in supported roles without asking about account access. List each source and target in upload order.
 Use the original source and assign each reference its intended binding position.
 Check the selected operation's supported roles, counts and durations together.
 The caller handles uploads and submission. Prompt-only work stays in chat unless a save is requested.
@@ -127,4 +127,6 @@ Checks to hand over with the package:
 
 ## Provider rejections
 
-If the provider rejects a request, report the error, affected input and request ID when available. Stop that submission and preserve the source.
+Report the provider’s error, affected input and request ID when available. Stop the rejected submission and preserve the input. Do not alter media or switch providers to bypass the decision.
+
+Only when the provider reports that the account lacks access to real-person inputs, ask the user to enable BytePlus Advanced Creation Rights (ACR) on ModelArk, or complete [Lumina KYC](https://docs.byteplus.com/en/docs/seedream/lumina-kyc-verification) if they used Lumina CLI. For other errors, address the reported cause.

@@ -44,7 +44,7 @@ Never ask the model to render overlay text such as captions, taglines, CTAs or e
 
 Single-person references should preserve the intended identity and avoid cloning. Preserve approved visual descriptors and the face anchor; do not infer gender identity from appearance. Tool-based post-generation pixel cleanup is out of scope here — regenerate from a revised prompt instead. Image-editing prompts (I2I edit instructions) remain prompt deliverables.
 
-Use the selected visual references in the supported image or video roles. Report provider rejections with the affected input and request ID when available.
+Use the selected visual references in the supported image or video roles. For a rejection, follow the [provider error guidance](video-to-video-inputs.md#provider-rejections).
 
 An explicitly selected supported conditioning input is a promoted composition or motion reference, not a control-only asset. Record the selected source, its current hash when it is a local file, and the intended reference role. Changing a flag alone does not grant approval.
 

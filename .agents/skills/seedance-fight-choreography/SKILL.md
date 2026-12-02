@@ -26,8 +26,7 @@ it does not supply a new winner, emotional arc or compulsory fighting style.
 - Treat physical stunt execution as outside scope. Apparent contact and
   falls in this plan are not rehearsal instructions or safety certification.
   Live performance needs qualified stunt supervision.
-- The caller owns authorization, canon, reference selection, rights and
-  likeness handling, any separately requested generation, media inspection
+- The caller owns authorization, canon, casting, reference selection, any separately requested generation, media inspection
   and approval. This skill grants none of them and requires no review gate,
   task registry or production files. Return plans in chat; save only on request.
   Parameter handoff follows [Preview evidence](#preview-evidence) for the

@@ -81,7 +81,7 @@ words unchanged. Use native draft mode for the first take and creative retries;
 resolve a missing draft control rather than substituting ordinary 480p.
 Re-check the actual final. Deliver the frozen
 prompt with
-the references named in binding order: the selected portrait or sheet as `@Image 1` and the
+the references named in binding order: the selected portrait or sheet as `@Image 1` and, when requested, the
 voice clip as `@Audio 1`.
 
 Keep duration, resolution and aspect ratio in the separate parameter note,
@@ -89,7 +89,7 @@ not the model-facing prompt. The prompt describes performance, framing and
 relative action; preserve the exact script in its dialogue block.
 
 ### 5. Take QA
-- Compare a contact sheet against the selected sheet: face, hairline,
+- Compare a contact sheet against the selected portrait or sheet: face, hairline,
   wardrobe, accessories, props.
 - Transcribe the take audio and diff it against the script. No words from the
   voice clip may appear. Treat automatic transcription as fallible evidence;

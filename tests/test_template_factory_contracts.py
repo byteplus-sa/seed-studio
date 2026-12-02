@@ -31,9 +31,13 @@ class TemplateFactoryContractsTests(unittest.TestCase):
 
     def test_supplied_people_references_can_use_direct_upload(self):
         self.require("direct image/video upload", "real people", "provider rejection")
-        policy = (ROOT / "AGENTS.md").read_text()
-        self.assertIn("BytePlus Advanced Creation Rights", policy)
-        self.assertIn("https://docs.byteplus.com/en/docs/seedream/lumina-kyc-verification", policy)
+        policy = (ROOT / ".agents/contracts/video-to-video-inputs.md").read_text()
+        direct_inputs, errors = policy.split("## Provider rejections", 1)
+        self.assertIn("without asking about account access", direct_inputs)
+        self.assertIn("account lacks access to real-person inputs", errors)
+        self.assertIn("Advanced Creation Rights (ACR) on ModelArk", errors)
+        self.assertIn("[Lumina KYC]", errors)
+        self.assertIn("if they used Lumina CLI", errors)
 
     def test_full_input_combination_precedes_supporting_assets(self):
         self.require(

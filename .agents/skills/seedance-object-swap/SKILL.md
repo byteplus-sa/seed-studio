@@ -40,7 +40,7 @@ most of the frame changes, the job is a Motion Transfer.
 | Class | Target reference | Typical scope |
 | --- | --- | --- |
 | Character | Verified identity views | One person replaced; others kept |
-| Outfit | Garment packshot, flat-lay or mannequin view | One garment on one person |
+| Outfit | Garment photo on a person or mannequin, packshot or flat-lay | One garment on one person |
 | Product | Official or authorized packshot | One product, including grip and labels |
 | Prop or object | Prop sheet view | One object, including its path and contacts |
 | Location | Location sheet or plate | Environment behind kept subjects |

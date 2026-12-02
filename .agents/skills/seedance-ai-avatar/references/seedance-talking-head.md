@@ -1,7 +1,7 @@
 # Seedance talking-head templates
 
-Settings and references to give with the pasted block: the selected sheet as
-`@Image 1` (reference image), the voice clip as `@Audio 1`, audio on,
+Settings and references to give with the pasted block: the selected portrait or sheet as
+`@Image 1`. Include the audio reference block and bind `@Audio 1` only when a voice clip is selected. For spoken dialogue, use audio on,
 `resolution: "480p"`, boolean `draft: true`, no watermark. Keep 1080p or the
 requested delivery resolution as the later promotion target. Derive duration from measured or language-aware delivery,
 including onset and final-word tail, within current destination limits.
@@ -23,7 +23,7 @@ Choose the source crop and safe area from the actual destination layout.
 
 ```
 [Character]
-<Name> corresponds to @Image 1. Use only <possessive> face, hairstyle, skin tone, build and outfit: <outfit list>. Do not use the grey backdrop or the multi-panel layout of @Image 1. All three panels of @Image 1 show the same one person; the output contains only one person, <Name>, throughout.
+<Name> corresponds to @Image 1. Use only <possessive> face, hairstyle, skin tone, build and outfit: <outfit list>. Keep only <Name> in the shot throughout. Use the requested scene and framing.
 
 [Scene]
 A small studio with a dark charcoal gradient backdrop, slightly lighter behind <possessive> head and falling off to near-black at the edges. A small black lavalier mic is clipped at the center of <possessive> sweater collar.
@@ -34,13 +34,13 @@ A small studio with a dark charcoal gradient backdrop, slightly lighter behind <
 [Style and camera]
 Soft frontal key light slightly above eye level with gentle falloff into the dark background, clean 50mm-equivalent look, neutral slightly cool studio grade with natural skin tones. Static locked-off medium close-up at eye level, no camera movement, no cuts.
 
-[Audio reference]
-@Audio 1 defines <Name>'s voice timbre, accent and pacing only; do not reuse any words from @Audio 1.
-
 [Audio]
 Dialogue language: <requested language and accent>. <Name> says with <brief-selected delivery, emphasis and pauses>: {<full approved script>}
 Quiet studio room tone only. No background music. No subtitles or on-screen text.
 ```
+
+When a voice clip is selected, add an `[Audio reference]` line binding `@Audio 1`
+for timbre, accent and pacing. The script supplies the spoken words.
 
 ## B. Vertical take with camera beats (ratio 9:16)
 
