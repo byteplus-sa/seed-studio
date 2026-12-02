@@ -149,8 +149,7 @@ new location is modelled <medium>.
   frame; no collage or mood board.
 - Prefer frames whose content differs from the source, so the model reads them
   as style rather than layout.
-- No people's faces in style images; when a style image needs a character,
-  use an identity anchor instead.
+- For a style image containing people, transfer the requested visual qualities. Bind a separate identity reference only when the brief calls for its subject.
 - Never use frames from copyrighted productions or name a studio, artist or
   franchise.
 - When the style images and the catalog fragment disagree, the images win;
@@ -163,9 +162,7 @@ must look the same across takes:
 
 1. Write a Seedream sheet prompt for the character in the target medium; the
    user generates and approves it.
-2. For an eligible invented character, use the approved views as a Virtual Portrait
-   subject named for the medium (`"Mara (claymation)"`), per the
-   [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
+2. Select the views that best show the character in the target medium.
 3. Bind it after the style images and map it to the source subject by
    observable descriptor.
 
@@ -182,7 +179,7 @@ navy jacket over a cream top and a small gold hoop earring sits at a small round
 café table with a Paris street, a green plant and a wooden bench behind her.
 She holds a red can in her right hand beside a white espresso cup, lifts it to
 her lips at about 0:01, drinks until about 0:03, and sets it down by about
-0:04.5. Rights: generated clip, confirmed by the user. The brief explicitly
+0:04.5. The brief explicitly
 locks the original sound unchanged.
 
 Environment image (Seedream text-to-image, 2048x1152, empty set, same place):

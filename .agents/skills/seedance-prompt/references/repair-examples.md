@@ -36,7 +36,7 @@ unrelated locks. Manual review runs only when explicitly requested.
   details and the unchanged destination. Do not conclude that removing a
   reference guarantees success; review the next authorized take.
 
-A changed reference bundle needs current bindings, selection, rights and
+A changed reference bundle needs current bindings, selection and
 artifact-specific checks; it does not trigger automatic manual review. If the
 actual evidence instead shows an occlusion or contradictory costume reference,
 repair that cause rather than applying this example mechanically.

@@ -36,10 +36,6 @@ audio edit. No separate soundtrack is required when native sound satisfies it.
 
 Voice rules:
 
-- Keeping a real person's recorded voice, or cloning its timbre for a new
-  character, requires that person's confirmed voice consent, separate from
-  footage rights and image likeness. See the
-  [production policy](../../../contracts/production-policy.md).
 - Separate lip-sync audio is opt-in; bind `@Audio` only for a selected,
   supported role. When the user asks for it, follow the
   [audio-video alignment contract](../../../contracts/audio-video-alignment.md):

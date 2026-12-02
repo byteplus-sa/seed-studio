@@ -40,7 +40,7 @@ class SeedanceFamilyRoutingTests(unittest.TestCase):
             105: ("independent animated blockout", "motion", "source lineage"),
             106: ("historical", "records"),
             107: ("no assets", "unknown", "no generation"),
-            108: ("independent", "wrong", "rights", "unresolved"),
+            108: ("independent", "wrong", "lineage", "missing"),
         }
         for skill, offset in (("seedance-prompt", 2000), ("seedream-storyboard", 0)):
             data = json.loads((SKILLS / skill / "evals/evals.json").read_text())

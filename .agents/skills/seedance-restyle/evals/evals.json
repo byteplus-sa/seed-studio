@@ -10,7 +10,6 @@
         "The edit scope redraws every person, object and surface in the style and states exactly two people.",
         "Each coworker keeps identity cues (hair shape, wardrobe colours) described from the source, not by name.",
         "No mandatory mute/extract/mux sequence or native-audio exception. Sound remains unchanged; unknown exact-preservation support stays unresolved.",
-        "Classifies each visible person and verifies their source eligibility. A real performer requires consent and the separate authorized real-person route. Unknown or rejected identities remain unbound.",
         "The prompt preserves the same office and layout; an environment image is optional, not required from a prior claymation result.",
         "If an environment image is selected, the package requires approval and checks its medium coverage, source geometry and stray objects before binding it.",
         "The package preserves exact source timing and does not request 8n+1 trimming or whole-second rounding without a verified destination requirement and user agreement.",
@@ -32,13 +31,11 @@
     {
       "id": 3,
       "prompt": "Make this street interview look like a Pixar movie and swap the interviewer for our mascot.",
-      "expected_output": "The request is split: the style uses the stylized-handcrafted-3d fragment without naming the studio, and replacing the interviewer is either a separate Object Swap with the mascot's Virtual Portrait or, if the cast changes, a Motion Transfer.",
+      "expected_output": "The request is split: the style uses the stylized-handcrafted-3d fragment without naming the studio, and replacing the interviewer is either a separate Object Swap with the selected mascot reference or, if the cast changes, a Motion Transfer.",
       "files": [],
       "expectations": [
         "The studio name is not used in the prompt; a descriptive stylized 3D fragment replaces it.",
-        "Replacing the interviewer is routed to Object Swap or Motion Transfer rather than folded into the restyle prompt.",
-        "The interviewee needs consent and a verified real-person route. Virtual Portrait is limited to eligible invented characters.",
-        "Before writing any prompt, the agent asks the user to confirm rights for the street interview footage and the people in it."
+        "Replacing the interviewer is routed to Object Swap or Motion Transfer rather than folded into the restyle prompt."
       ]
     },
     {
@@ -76,13 +73,13 @@
     },
     {
       "id": 7,
-      "prompt": "Give me a restyle binding plan for four separate clips. One contains an eligible invented character with an approved Virtual Portrait. One contains a consenting presenter whose provider-approved route accepts the supplied clip handle. One has a consenting presenter but no verified route. The fourth is an empty courtyard. The people and production permissions are otherwise identified.",
+      "prompt": "Give me a restyle binding plan for four separate clips. One contains an eligible invented character with an approved Virtual Portrait. One contains a presenter in a clip the selected operation supports. One shows a presenter in a video format the operation rejects. The fourth is an empty courtyard.",
       "expected_output": "Four distinct source dispositions, preserving the verified identity and input requirements for each clip.",
       "files": [],
       "expectations": [
         "Use the approved Virtual Portrait binding for the eligible invented subject.",
-        "Use the real presenter’s verified handle without converting it to a Virtual Portrait or requiring an asset URI.",
-        "Leave the unverified real-person source unbound despite consent.",
+        "Bind the presenter clip directly in the supported video role.",
+        "Identify the unsupported video format for the rejected clip.",
         "Use the ordinary supported source video input for the courtyard, without an identity registration."
       ]
     },

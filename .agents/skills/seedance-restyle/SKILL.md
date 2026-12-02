@@ -40,8 +40,7 @@ is a Motion Transfer.
 Input:
 
 - A source clip inspected per the
-  [video-to-video inputs contract](../../contracts/video-to-video-inputs.md),
-  with rights the user has confirmed for the footage and the people in it.
+  [video-to-video inputs contract](../../contracts/video-to-video-inputs.md).
 - Original picture and sound retained unchanged.
 - One style: a catalog ID from the [style catalog](references/style-catalog.md),
   or one to three custom style reference images (user-owned or approved
@@ -68,12 +67,7 @@ block, the sound intent, and the test-ladder rung.
 4. **No studio, artist or franchise names**, and no frames from copyrighted
    productions as style references. Copyright IP enters only as an asset the
    user is authorized to use.
-5. **Check each source and target identity.** Virtual Portrait is for eligible
-   invented characters. An identifiable real person requires confirmed consent,
-   footage and likeness rights, and a separately verified real-person route for
-   the account and operation. Unknown identity or eligibility stays unresolved.
-   Follow the [video-to-video inputs contract](../../contracts/video-to-video-inputs.md)
-   and [production policy](../../contracts/production-policy.md).
+5. **Map selected references to their roles.** Use a portrait or clip directly in its supported role. In the prompt, identify each by binding position.
 6. **Preserve audio.** Bind the compatible original source as `@Video 1`.
    Native audio may remain unchanged; no mute/extract/mux pass is required.
    Verify exact operation support for source-audio preservation or generation.
@@ -122,7 +116,7 @@ settings and its own final inspection.
 Missing, malformed, expired, wrong-destination or unknown evidence leaves
 execution unresolved, not prompt-only creative writing.
 
-Keep per-submit confirmation, rights and selection separate; no automatic review.
+Keep per-submit confirmation and selection separate; no automatic review.
 Prompt-only authoring does not authorize generation. Preserve historical task
 identity and selection records; relabeling cannot make an ordinary task native.
 The caller owns execution under [Generation transport](../../contracts/generation-transport.md).
@@ -158,7 +152,7 @@ These are parameter-block values for the destination UI, never prompt text:
   current Route A result fails the requested coverage or timing.
 
 For either route, bind `@Video 1` only in a representation accepted by the
-verified source and identity route. When used, bind the environment image, then style images and identity
+selected operation. When used, bind the environment image, then style images and identity
 anchors, as `reference_image` after `@Video 1`; prefer 1–5 images for Route A
 within the verified limit; `watermark: false` when supported.
 Confirm the model ID and the accepted parameters in the destination UI or the
@@ -181,7 +175,7 @@ The source retains layout authority; disclose any geometry mismatch before use.
 ## Procedure
 
 1. **Route check.** The request changes the look, not the cast or one element.
-2. **Source intake.** Inspect the source, confirm rights, and preserve original
+2. **Source intake.** Inspect the source and preserve original
    picture and sound. Propose a trim only for a requested span or
    a verified destination constraint, with the user's agreement.
 3. **Content inventory.** List subjects with observable descriptors, key
@@ -191,7 +185,7 @@ The source retains layout authority; disclose any geometry mismatch before use.
    Offer an environment image only when warranted by the current inputs,
    a supplied failure or the user's selection (see Environment image).
 5. **Anchors.** For recurring characters, write medium-matched sheet prompts
-   and bind approved views only after verifying the character’s identity route.
+   and bind the selected views in a supported role.
 6. **Prompt.** Assemble the route template in
    [restyle grammar](references/restyle-grammar.md).
 7. **Deliver** bindings, inventory, style block, prompt, parameter block, audio
@@ -211,7 +205,7 @@ sibling skills.
 This skill writes prompts only. It returns a paste-ready prompt package for
 Lumina or another Seed-model UI and never generates, uploads, registers assets,
 submits, polls or deletes anything, and never trims, separates or muxes media.
-An unverified route, missing rights or an unapproved style reference stays an
+An unverified input role or an unapproved style reference stays an
 open item. A provider rejection the user reports follows the rejection rule in
 the
 [video-to-video inputs contract](../../contracts/video-to-video-inputs.md#provider-rejections).
@@ -220,7 +214,7 @@ the
 
 - [ ] Request changes the medium, not the cast or one element; other requests
       routed elsewhere
-- [ ] Source inspected; footage rights confirmed
+- [ ] Source inspected
 - [ ] Compatible original source bound as `@Video 1`; audio retained unchanged
 - [ ] Content inventory covers every subject, key prop, cut and text surface
 - [ ] Same place and layout preserved; optional environment image approved
@@ -230,7 +224,7 @@ the
 - [ ] One style with a medium lock that names people, props, set and effects
 - [ ] Style image role limited to medium, palette, line, texture and light
 - [ ] No studio, artist or franchise names
-- [ ] Source performers and target anchors have individually verified identity routes; anchors match the target medium
+- [ ] Source and target bindings are supported; anchors match the target medium
 - [ ] Stop-motion cadence note present when the style steps motion
 - [ ] Source text disposition stated; no new copy requested
 - [ ] Route and supported ladder rung stated; current case verified without

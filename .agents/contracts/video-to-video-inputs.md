@@ -10,11 +10,10 @@ The calling agent owns authorized execution under
 this contract does not expand a leaf's prompt-only boundary.
 
 Template Factory direct-reference adaptations also use this contract. Source
-rights, selection, approved derivatives and the full simultaneous input
+selection, approved derivatives and the full simultaneous input
 combination must be verified before dependent assets or submission.
 
 - [Template Factory direct uploads](#template-factory-direct-uploads)
-- [Human likeness: Virtual Portrait assets](#human-likeness-virtual-portrait-assets)
 - [Source footage](#source-footage)
 - [Audio preservation](#audio-preservation)
 - [Scoped audio changes](#scoped-audio-changes)
@@ -22,93 +21,12 @@ combination must be verified before dependent assets or submission.
 
 ## Template Factory Direct Uploads
 
-Template Factory recommends direct image/video upload for source and target
-references, including real people. This section takes precedence over legacy
-asset-identity and onboarding instructions in this contract and shared review
-guidance for Template Factory direct uploads. Describe caller-owned upload;
-the prompt-only orchestrator does not upload, generate or create production
-state. Keep the handoff in chat, save only on request and leave manual review
-user-invoked.
-
-No ACR (Advanced Creation Rights) onboarding, no liveness check and no Virtual
-Portrait or real-person asset registration are added automatically. These are
-not prerequisites imposed by Template Factory. Explicitly selected separate
-asset workflows retain their own registration, identity eligibility and
-authorization requirements; this precedence does not waive provider policy.
-
-Confirm footage rights and likeness/performance consent for every visible
-real person, including people to be replaced, and any separate voice rights.
-The caller must verify live direct-input support and account entitlement for
-the exact provider, model, operation and destination, with all input roles,
-counts and durations together. Consent alone does not establish eligibility.
-Future rollout is not current support in ModelArk, and this recommendation is
-not evidence that an account or provider currently accepts real-person inputs.
-
-Blocked or unknown direct input leaves the execution handoff pending, not
-approved. Do not automatically fall back to Virtual Portrait, real-person
-assets, another provider/model or storyboard mode, or start ACR/liveness
-onboarding. Do not bypass provider rejections or entitlement checks by
-altering, disguising or resubmitting inputs. Explain the restriction or missing
-evidence and ask for a compatible authorized decision. Missing consent or
-rights stops dependent use; missing execution evidence does not block
-otherwise authorized prompt-only creative writing.
-
-## Human likeness: Virtual Portrait assets
-
-The following legacy asset-identity rules apply to separate asset workflows,
-not automatically to Template Factory direct uploads. For Template Factory,
-apply them only when the user explicitly selects a separate asset workflow;
-they are never an automatic fallback for blocked or unknown direct input.
-
-Classify each person in source footage and target references separately. Use
-Virtual Portrait only for an invented likeness eligible for the selected
-binding. For an identifiable real person, confirm likeness and performance
-rights and verify a separate provider-authorized real-person route for this
-account and operation. Consent alone does not establish eligibility. An
-unknown identity, missing authorization or rejected asset stays unresolved.
-The following registration steps apply only to eligible invented people.
-- **Where.** In the ModelArk console: Model Playground > My assets > Virtual
-  Portrait. The library is isolated by project, and an asset works only with an
-  endpoint in the same project. The account needs Advanced Creation Rights, and
-  the user signs the console authorization when creating the first group. The
-  user waits until the asset is active before binding it.
-- **One subject per group.** Never mix two characters in one asset group. A
-  medium-specific design, such as a clay or anime version of a character, is
-  its own subject (`"Mara (claymation)"`).
-- **Sources.** One image per view, never a collage or turnaround strip. The
-  best set is a front-facing close-up plus a full-body view in portrait
-  orientation.
-- **Order of work.** Seedream does not accept `asset://` inputs, so design and
-  approve the sheet first, then upload the approved views.
-- **Review outcome.** BytePlus reviews every upload, and its documentation says
-  a Virtual Portrait asset must not resemble any real person's likeness, so an
-  upload of a real, identifiable person may be rejected. When an asset is
-  rejected, report the outcome the user shares and follow the
-  [production policy](production-policy.md); never alter the asset to get it
-  accepted. For a real performer whose likeness is rejected, BytePlus's
-  separate authorized real-person asset route (invite-only, verified with the
-  person's own liveness check) applies; it sits outside this workspace.
-- **Package.** Identify the verified route and binding position for each
-  eligible source or target. The user handles any external registration.
-  Keep actual asset identifiers and credentials out of prompts and records.
-- **Prompt wording.** Refer to each asset by its binding position
-  (`@Image 1`), never by asset ID. A short production label tied to that
-  binding (`Mara: @Image 1 and @Image 2`) may name the character in later
-  lines.
-
-Non-identity references (products, props, locations, style frames) need no
-asset library; choose views without people. When a garment or product exists
-only on a model, use a flat-lay, mannequin or packshot view, or verify the appropriate identity route for that person.
-
-Rights and consent for real people still follow the
-[production policy](production-policy.md); the asset route does not replace
-them.
+Use supplied references of real people directly in supported roles without asking about account access. List each source and target in upload order.
+Use the original source and assign each reference its intended binding position.
+Check the selected operation's supported roles, counts and durations together.
+The caller handles uploads and submission. Prompt-only work stays in chat unless a save is requested.
 
 ## Source footage
-
-- **Rights.** The user confirms rights that cover the footage and the people
-  visible in it, with its scope (for example, private test or client
-  delivery). Unknown rights stop the work.
 - **Inspection.** Note duration, frame rate, aspect ratio, resolution, audio
   streams and cut times before writing a prompt. Watch the clip with an agent
   video pass when the client can; otherwise read local `ffprobe` output and
@@ -131,14 +49,7 @@ them.
     previous run. If the current route requires it, disclose the timing change
     and obtain authorization; measure output duration rather than promising
     exact frame-count preservation.
-- **Source video identity.** Check every visible person under the selected
-  route: Template Factory direct uploads follow the precedence section above;
-  separate asset workflows follow the legacy asset-identity rules. Include
-  performers who will later be replaced. For mixed casts, verify that the
-  destination accepts the full source and all roles. A registered target image
-  does not authorize a source video. An unresolved or rejected source stays
-  unbound. For footage without people, use the ordinary source input when the
-  selected operation supports it.
+- **Source binding.** Use the compatible source video, including footage with people, in its selected role. A target image has its own binding position.
 
 ## Audio preservation
 
@@ -170,7 +81,7 @@ acceptable audio requires none of them.
 | **Original** | Exact source sound is required | Retain it unchanged; if separate assembly is necessary, disclose the method and use compatible stream copy within the authorized scope |
 | **New** | New music, SFX, ambience or voice is requested | Use supported native generation or an explicitly selected separate track |
 | **Mixed** | Only named sound layers may change | Describe the authorized separation/mix; preserve all locked layers |
-| **Re-voiced** | New words or voice are requested | Scope the new performance and verify voice consent and lip-sync support |
+| **Re-voiced** | New words or voice are requested | Scope the new performance and verify the selected audio role and lip-sync support |
 | **Silent** | The user requests silence | Use a supported silent-output control or scoped removal; never add a bed |
 
 For authorized assembly, preserve source masters and use compatible stream copy
@@ -213,26 +124,9 @@ Checks to hand over with the package:
   count, end time and offset relative to picture as separate timing checks.
   Stream-copy packet equality alone cannot demonstrate sync. Listen through
   the final word or cue and inspect visible mouth timing.
-- Voice reuse or timbre cloning of a real person needs that person's confirmed
-  voice consent, separate from footage rights.
 
 ## Provider rejections
 
-A `PrivacyInformation` or other sensitive-content rejection the user reports is
-evidence to diagnose. Ask for the request ID and the flagged input, and follow
-the moderation rule in the [production policy](production-policy.md).
+Report the provider’s error, affected input and request ID when available. Stop the rejected submission and preserve the input. Do not alter media or switch providers to bypass the decision.
 
-- For Template Factory direct uploads, keep rejected or unknown direct inputs
-  pending under the precedence section above. Do not automatically redirect
-  invented or real people to asset registration or another route.
-- In a separately selected asset workflow, when the flagged input is an
-  invented or AI-generated character (an AI avatar included) bound as a raw
-  image or video, assess the eligible Virtual Portrait route above. A fresh
-  prompt package needs the user's explicit route choice and verified provider
-  authorization; registration is not a way around a rejection.
-- When the flagged input is source footage or a likeness of a real person,
-  stop. Do not retry the same footage or likeness through another route to get
-  past the check. Offer owned or generated source footage, or an invented
-  Virtual Portrait cast, and revise only on the user's explicit decision.
-- Never blur, crop, stylize, re-encode or swap inputs to get a likeness or
-  footage past the check.
+Only when the provider reports that the account lacks access to real-person inputs, ask the user to enable BytePlus Advanced Creation Rights (ACR) on ModelArk, or complete [Lumina KYC](https://docs.byteplus.com/en/docs/seedream/lumina-kyc-verification) if they used Lumina CLI. For other errors, address the reported cause.

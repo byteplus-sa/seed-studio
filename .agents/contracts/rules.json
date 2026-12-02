@@ -274,9 +274,9 @@
         "recast"
       ],
       "owner_path": ".agents/contracts/video-to-video-inputs.md",
-      "summary": "Classify every source and target likeness under the selected direct-upload or separate asset workflow. Use binding positions in prompts. Real performers require consent, rights and verified live provider/account eligibility; unresolved identities stay unbound.",
+      "summary": "Use selected sources and targets in supported reference roles. Name each by its binding position.",
       "exceptions": [
-        "Template Factory direct uploads recommend caller-owned image/video inputs including real people, without automatic ACR/liveness onboarding or Virtual Portrait/real-person asset registration. Missing registration is not a defect for this route; consent, rights, live direct-input support and account entitlement still apply. Future rollout is not current ModelArk support. Blocked or unknown inputs stay pending without automatic fallback or bypass. Explicitly selected separate asset workflows retain their own policies."
+        "Template Factory direct uploads can include real people. Report provider errors on rejected inputs."
       ]
     },
     {

@@ -137,7 +137,7 @@ into text; omit board bindings and uploads from the video handoff.
 
 Independently authored, selected, text-free non-board production stills and
 independent animated blockouts remain eligible only with verified exact
-model/operation/transport roles, rights, consent where applicable, current
+model/operation/transport roles, current
 canonical hashes, source lineage and artifact-specific QA. Independent blockout
 motion and appearance have separate authorities; storyboard animatics remain
 excluded. Preserve historical board-linked tasks, hashes and selection records

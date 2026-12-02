@@ -158,11 +158,11 @@ Targets (all approved):
 
 | Binding | Element | View |
 | --- | --- | --- |
-| `@Video 1` | original source (`asset://` video) | motion and timing; exact sound lock stated separately |
-| `@Image 1` | `char-mara` Virtual Portrait | front |
-| `@Image 2` | `char-mara` Virtual Portrait | left profile |
-| `@Image 3` | `char-theo` Virtual Portrait | front |
-| `@Image 4` | `char-theo` Virtual Portrait | right profile |
+| `@Video 1` | selected source video | motion and timing; exact sound lock stated separately |
+| `@Image 1` | selected portrait of Mara | front |
+| `@Image 2` | selected portrait of Mara | left profile |
+| `@Image 3` | selected portrait of Theo | front |
+| `@Image 4` | selected portrait of Theo | right profile |
 | `@Image 5` | `loc-night-market` | wide establishing view |
 
 Dispositions: screen-left dancer → Mara; screen-right dancer → Theo; rooftop

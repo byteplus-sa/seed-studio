@@ -14,8 +14,8 @@ Selection, current hashes, mode support, style overrides and promotion labels
 never change board origin. An independent production still must be independently
 authored, selected and text-free, not a cleaned, cropped or renamed planning panel.
 Eligible non-board composition or animated blockout conditioning requires
-explicit selection, current canonical hashes, compatible live tool roles,
-rights and artifact-specific QA.
+explicit selection, current canonical hashes, compatible live tool roles
+and artifact-specific QA.
 A declared motion-master reference remains a selected conditioning input, not a
 shortcut around review. Image text cannot itself enable an unsupported API role.
 

@@ -184,7 +184,7 @@ code, request or task identifier, flagged inputs when supplied, and what is
 actually known. Do not label a generic scene unsafe solely because it was
 rejected, and do not promise that softened wording will pass.
 
-Check the requested content, approved references and rights context. A board
+Check the requested content and selected references. A board
 may carry unintended lettering, composition or a sketch style; inspect its
 role rather than assuming that every board is forbidden or that removing it
 fixes a rejection. Correct a legitimate issue with one recorded change while

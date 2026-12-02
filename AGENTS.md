@@ -34,7 +34,7 @@ Per-submit confirmation is generation opt-in, not financial approval. Do not
 require project or generation budget declarations, caps, cost estimates or
 spending authorization. Cost information is optional and never a prerequisite
 for prompt delivery, analysis or a confirmed submit. Keep native-draft,
-provider-limit, rights, consent and duplicate-submission safeguards intact.
+provider-limit and duplicate-submission safeguards intact.
 
 Within the authorized task, agents may generate media, download references
 and results, prepare audio/video inputs, trim, mux, concatenate, assemble,
@@ -52,11 +52,7 @@ workflow. It remains prompt-only, chat-first and save-on-request, with manual
 review only when invoked. Recommend caller-owned direct image/video uploads,
 including real people, under the
 [Template Factory direct-upload precedence](.agents/contracts/video-to-video-inputs.md#template-factory-direct-uploads).
-Do not automatically add ACR/liveness onboarding or asset registration.
-Consent, rights and live provider/account eligibility remain required; future
-rollout is not current ModelArk support. Blocked or unknown direct input stays
-pending without automatic fallback or bypass. Explicitly selected separate
-asset workflows retain their own policies.
+Use supplied references of real people directly in supported roles without asking about account access. If the provider rejects the request, follow the [provider error guidance](.agents/contracts/video-to-video-inputs.md#provider-rejections).
 
 Preserve generated or supplied audio unchanged by default. Satisfactory native
 audio suffices for delivery; finalization alone does not authorize audio editing
@@ -98,7 +94,7 @@ Load only the contract relevant to the current request:
 Compose requested axes and in-scope proposals under delegated creative
 authorship, including custom looks, compatible light and camera variations, and
 ordered transitions. Camera simplicity is a heuristic, not a move-count cap.
-Preserve explicit locks, the brief, rights, consent and verified capabilities;
+Preserve explicit locks, the brief and verified capabilities;
 source-preserving edits and conform change only authorized axes. Return actual
 simultaneous contradictions for clarification without imposing recipe purity.
 
@@ -127,7 +123,7 @@ simultaneous contradictions for clarification without imposing recipe purity.
 | Engraved woodblock-style illustrated posters and cohesive folklore or creature series | `seedream-woodblock-poster` |
 | Seedream edit prompt that leaves one readable face on a character sheet | `seedream-character-sheet-cleanup` |
 | New outfit on an approved character sheet | `seedream-character-outfit` |
-| Authorized AI avatar or digital twin of a consenting presenter, talking-head takes | `seedance-ai-avatar` |
+| AI avatar or digital twin of a presenter, talking-head takes | `seedance-ai-avatar` |
 | Seed Audio 1.0 or unspecified audio prompts | `seed-audio-prompt` |
 | Explicit Seed Audio 1.5 prompt optimization | `seed-audio-15-prompt` |
 | Audio commercial prompts (story arc, cast, tagline) | `seed-audio-commercial` |

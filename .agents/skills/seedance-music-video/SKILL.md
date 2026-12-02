@@ -472,8 +472,6 @@ brief, source locks or verified capability.
   from a prior project, an uploaded track, a filename or a generation request.
   With permission unresolved, ask; offer an original, non-imitative alternative
   without reproducing the protected song.
-- Voice-cloning a real, named artist's voice requires written consent from the
-  artist or estate.
 - Keep `watermark: false` where the tool supports it; enable the AIGC watermark only when the
   user explicitly requests it.
 - When a new master is requested, propose original music from an approved
@@ -486,7 +484,7 @@ brief, source locks or verified capability.
   silent-output control where available. Describe the intended soundtrack
   only when generated audio is requested.
 - Do not use exclusions as a substitute for positive audio and beat direction.
-- Exclude only likely contradictions: a real artist's face or voice, readable
+- Exclude only likely contradictions: an unselected face or voice, readable
   logos, an unwanted second vocal, or a palette change that violates a user lock.
 - Avoid direct imitation of living artists or directors; describe observable
   craft traits (one governing visual rule, structural bookends, contained

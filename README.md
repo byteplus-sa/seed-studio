@@ -54,7 +54,7 @@ review report, repeated creative approvals or automatic three-image set.
 does not invoke `/prompt-review` or gate handoff. Native video drafts remain
 mandatory in both modes. Neither changes
 who decides: `approve_for_me` selects in-scope creative choices, while
-`ask_for_approval` waits for you. Explicit choices, scope, rights,
+`ask_for_approval` waits for you. Explicit choices, scope,
 privacy and publishing boundaries remain in force.
 See [Review mode](.agents/contracts/review-mode.md).
 
@@ -115,8 +115,8 @@ flowchart LR
 | **prompt-review** | Manual user-invoked review of Seedance, Seedream and Seed Audio prompts; review sub-agents require a separate explicit request. |
 | **template-factory** | Prompt-only video adaptations with direct source reference by default or an explicit storyboard; ordered inputs and evidence-limited handoff, no uploads or generation. |
 | **seedance-prompt** | Consolidated 2.5-based composition, references, edits and extensions with useful 2.0 continuity and revision practices; flexible shot staging and sound ownership, selected models and source locks preserved, no execution. |
-| **seedance-motion-recast** | Write Seedance 2.5 motion-transfer prompts that keep a source clip's motion, camera, cuts and timing while rebuilding cast, wardrobe, product, location and style from references; per-subject mapping, guards, Virtual Portrait identities, unchanged audio and scoped sound choices, and style presets. |
-| **seedance-object-swap** | Write Seedance 2.5 object-swap prompts that replace one character, outfit, product, prop or location in existing footage and keep the rest as filmed: five-part swap contract, contact windows, Virtual Portrait identities, and swap checks. |
+| **seedance-motion-recast** | Write Seedance 2.5 motion-transfer prompts that keep a source clip's motion, camera, cuts and timing while rebuilding cast, wardrobe, product, location and style from references; per-subject mapping, guards, selected identity references, unchanged audio and scoped sound choices, and style presets. |
+| **seedance-object-swap** | Write Seedance 2.5 object-swap prompts that replace one character, outfit, product, prop or location in existing footage and keep the rest as filmed: five-part swap contract, contact windows, selected identity references, and swap checks. |
 | **seedance-restyle** | Write Seedance 2.5 restyle prompts that redraw a whole clip in a new medium (anime, watercolor, claymation, pixel art and more) while keeping its performance, camera and cuts; style catalog, optional same-place environment reference, and restyle checks. |
 | **seedance-prompt-25-filipino** | Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio. |
 | **filipino-micro-drama** | Opt-in Filipino-market micro-drama stories and episode briefs with genre formulas and cultural context, preserving approved words and requested language, register, code-switching and subtitle choices. Story material only. |
@@ -148,7 +148,7 @@ flowchart LR
 | **seed-audio-prompt** | Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience. |
 | **seed-audio-15-prompt** | Repository-managed, prompt-only optimization for explicitly selected Seed Audio 1.5 speech, soundscapes, visual-script conversion and stem separation; no API execution. |
 | **seed-audio-commercial** | Compose dramatic, story-driven audio commercial prompts with a five-act arc, multi-character voice profiles, and commercial SFX/music patterns. |
-| **seedance-ai-avatar** | Prepare an authorized AI avatar of a consenting presenter and write lip-synced Seedance 2.5 talking-head prompts: consent and real-likeness gates, character-sheet and timbre-only voice-clip inputs, 1:1 and 9:16 templates, and take QA. |
+| **seedance-ai-avatar** | Prepare a presenter avatar and write lip-synced Seedance 2.5 talking-head prompts using a portrait or character sheet, a timbre-only voice clip, 1:1 and 9:16 templates, and take QA. |
 | **omnihuman-prompt-20** | Write OmniHuman 2.0 lip-sync prompts for one image plus one driving audio track: speaking state, camera end states, ordered gestures, group-shot speaker choice, long-audio segmentation, input checks and symptom fixes. |
 | **ugc-ad-modes** | Write hooks, scripts and Seedance prompts for nine ad modes using supplied product facts, audience objections, supported claims and accurate CTAs. |
 | **ugc-motion-presets** | Turn a named UGC motion preset (Atomic, Outfit Switch, Eating Zoom, Yacht, ...) into a canonical Seedance prompt block with reference bindings, duration, and constraint flags. |
@@ -166,7 +166,7 @@ flowchart LR
 | Performance plans, cue handoffs and optional manual checks | [`.agents/contracts/performance-direction.md`](.agents/contracts/performance-direction.md) |
 | Canon, props, screens and reference roles | [`.agents/contracts/element-identification.md`](.agents/contracts/element-identification.md) |
 | Dialogue synchronization and assembly | [`.agents/contracts/audio-video-alignment.md`](.agents/contracts/audio-video-alignment.md) |
-| Source footage, Virtual Portrait identities and audio preservation for swap, recast and restyle | [`.agents/contracts/video-to-video-inputs.md`](.agents/contracts/video-to-video-inputs.md) |
+| Source footage, selected identity references and audio preservation for swap, recast and restyle | [`.agents/contracts/video-to-video-inputs.md`](.agents/contracts/video-to-video-inputs.md) |
 | Optional generation via Seed MCP, legacy Ark MCP or `arkcli` or explicitly requested direct HTTP | [`.agents/contracts/generation-transport.md`](.agents/contracts/generation-transport.md) |
 
 ## Repository structure

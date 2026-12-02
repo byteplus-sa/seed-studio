@@ -67,7 +67,7 @@ Label additions as creative proposals, not established source facts or user
 approvals. Preserve factual claims, supplied scripts, identities, source edits
 and explicit locks. A source-preserving task changes only its authorized
 `may_change` scope; creative delegation does not reopen protected material.
-Missing facts, rights or consent remain unresolved. For a usable one-line idea,
+Missing facts remain unresolved. For a usable one-line idea,
 draft a direction now. Choose the framing, staging and light the scene needs.
 Keep those choices open to revision.
 
@@ -190,7 +190,7 @@ Use the caller's review and approval modes independently. Default review means
 one compact self-check, not a checklist report. Under `approve_for_me`, choose
 coherent in-scope defaults and label them `agent_confirmed`; under
 `ask_for_approval`, recommend and wait. Neither mode replaces explicit user
-locks or fills in unknown rights, facts or consequential language choices.
+locks or fills in unknown facts or consequential language choices.
 An exploration request asking the user to choose remains unselected.
 
 Present the proposed direction with reasons, then identify decisions actually

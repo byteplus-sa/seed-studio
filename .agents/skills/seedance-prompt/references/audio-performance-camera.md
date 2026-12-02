@@ -89,7 +89,7 @@ For mixed ownership, name which layers are native and which are post. Keep an
 accepted native route; changing it needs the user's acceptance. Separate lip-sync
 audio remains opt-in. Confirm supported destination controls and reference roles;
 return capability conflicts without pretending an unavailable switch exists.
-Keep rights, consent and source approvals unchanged. This is a prompt handoff,
+Honor the selected sources and any use limits the user specified. This is a prompt handoff,
 not authorization to generate media or perform post-production here.
 
 Describe critical native contact sounds in `<>`, for example

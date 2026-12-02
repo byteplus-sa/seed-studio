@@ -49,7 +49,7 @@ personally overrides automatic selection for that choice.
   unseen candidate passed.
 - Requested generation requires exact-package per-submit confirmation under
   [generation-transport.md](generation-transport.md), in either approval mode.
-  Creative selection is not generation opt-in or real-person consent.
+  Creative selection is not generation opt-in.
   Do not infer unbounded iterations, new private-file uses or new deliverables.
 - Check the final prompt package once. For generated media, check that the
   result exists, decodes and has the expected streams, size and duration, and
@@ -78,8 +78,7 @@ mode; it does not permanently change the project mode.
 
 ## In both modes
 
-Keep explicit user locks, exact approved dialogue, rights and real-person
-consent, privacy, capability validity, source preservation, and single-job
+Keep explicit user locks, exact approved dialogue, privacy, capability validity, source preservation, and single-job
 transport/reconciliation safeguards. Do not manufacture facts, review
 evidence, native-speaker sign-off or user quotes. Missing material inputs
 remain questions. Publishing, destructive actions and work beyond the

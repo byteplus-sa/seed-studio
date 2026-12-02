@@ -6,8 +6,7 @@ description: >-
   cuts and timing while rebuilding cast, wardrobe, product, location and style
   from locked reference images. Covers the motion-only authority split, an
   explicit mapping or disposition for every visible source subject, bleed and
-  extra-people guards, eligible identity references for realistic
-  people, consent gates for real people, unchanged audio and scoped sound
+  extra-people guards, direct image and video references, unchanged audio and scoped sound
   choices, named look presets, and optional selected key-beat probes.
   Inspects the source clip itself. Use to recast performers, localize a take
   for another market, or rebuild its world around the same performance.
@@ -44,14 +43,13 @@ Input:
 
 - A source clip inspected per the
   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md)
-  (duration, fps, aspect ratio, audio presence, cuts, confirmed footage
-  rights), with original picture and sound retained unchanged.
+  (duration, fps, aspect ratio, audio presence, cuts), with original picture and sound retained unchanged.
 - The agent's own inspection of the source: an agent video pass when the client
   can watch it, or local frame extraction read as images when it cannot (see
   [multi-subject mapping](references/multi-subject-mapping.md)). Open
   ambiguities block prompt writing.
 - Approved target elements (character, product, prop, location sheets or
-  authorized images the user supplies), one image per view. Classify invented and real likenesses separately (rule 3).
+  authorized images the user supplies), one image per view.
 - The requested style (a named preset or free text) and sound intent.
 
 Output: a recast prompt package delivered in chat, containing the ordered
@@ -69,19 +67,8 @@ targets.
    authorized images the user supplies). Use separate images per view; never
    collages or turnaround strips. The user attaches them in the order the
    package lists.
-3. **Check each source and target identity.** Virtual Portrait is for eligible
-   invented characters. An identifiable real person requires confirmed consent,
-   footage and likeness rights, and a separately verified real-person route for
-   the account and operation. Unknown identity or eligibility stays unresolved.
-   Follow the [video-to-video inputs contract](../../contracts/video-to-video-inputs.md)
-   and [production policy](../../contracts/production-policy.md).
-4. **Privacy and moderation rejections are diagnosed, not routed around.** When
-   the user reports a `PrivacyInformation` or other sensitive-content rejection,
-   stop and ask for the request ID and the flagged inputs, and follow the
-   [rejection rule](../../contracts/video-to-video-inputs.md#provider-rejections).
-   Never crop, blur, stylize, recompose or swap inputs to get a real likeness or
-   real footage past the check. Offer an invented cast or generated or
-   owned-talent source footage, and revise only on the user's explicit decision.
+3. **Map selected references to their roles.** Use a portrait or clip directly in its supported role. In the prompt, identify each by binding position.
+4. **Provider errors.** Report the rejected input and stop that submission.
 5. **Check evidenced reference limits** for the exact model and operation.
    Earlier 1–8 subjects in R2V and 1–5 images in edit are planning
    recommendations, not family quotas. Count each modality and the total;
@@ -120,8 +107,7 @@ optional probe only when useful; selection and submission require authorization.
 
 - **Default route (verified for the case above): multimodal R2V.** Bind the
   source as `@Video 1` with role `reference_video`, stated as a motion-only
-  reference. Verify that the source representation is authorized for the
-  performers and supported by this destination before binding it. Bind targets
+  reference. Use a source representation the destination accepts. Bind targets
   as `reference_image`. Set `omni_reference_task_type` to `auto`, `ratio` to
   the source ratio, and preserve its exact fractional span. Serialize `duration`
   only if the selected operation supports that representation; otherwise
@@ -150,10 +136,7 @@ current documentation before finalizing the parameter block; do not assume a
 ## Procedure and reference loading
 
 1. **Route check.** Confirm the request is a recast, not a region edit.
-2. **Gates and intake.** Confirm footage rights and real-person consent for the
-   source and every target before asking for references. Preserve the original
-   source unless a required adaptation is verified and authorized. Check each
-   source and target likeness separately (rule 3).
+2. **Source intake.** Preserve the original source unless a required adaptation is verified and authorized. Map each selected reference to its subject.
 3. **Source analysis.** Inspect the source yourself. Build the disposition
    table and per-cut presence.
    Read [multi-subject mapping](references/multi-subject-mapping.md).
@@ -183,8 +166,7 @@ sibling skills.
 This skill writes prompts only. It returns a paste-ready prompt package for
 Lumina or another Seed-model UI and never generates, uploads, registers assets,
 submits, polls or deletes anything, and never separates, trims, transcodes or
-muxes media. Missing
-gates, unapproved references, unresolved source ambiguities or an unconfirmed
+muxes media. Unselected references, unresolved source ambiguities or an unconfirmed
 route remain open items in the package; a draft does not establish approval. A
 provider rejection the user reports is evidence to diagnose (rule 4).
 
@@ -197,10 +179,9 @@ only one of prompt wording, reference bundle or route per retry.
 - [ ] Request is a recast; single-element swaps, same-cast restyles and other
       edits routed to `seedance-object-swap`, `seedance-restyle` and
       `seedance-vfx-prompt`
-- [ ] Source inspected: duration, fps, ratio, audio, cuts; footage rights confirmed
+- [ ] Source inspected: duration, fps, ratio, audio, cuts
 - [ ] Compatible original source bound as `@Video 1`; sound intent and support checked
-- [ ] Each source and target likeness has a verified eligible route or is explicitly unresolved.
-- [ ] Real-person consent and likeness approvals noted, or invented cast used
+- [ ] Source and target references use supported roles.
 - [ ] Source ambiguities resolved; the inspection covers every cut
 - [ ] Every visible source subject and swappable object has a disposition
 - [ ] Each mapped subject has an observable descriptor (position, clothing, action)

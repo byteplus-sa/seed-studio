@@ -142,8 +142,7 @@ Recipes: [effects-product-and-spectacle.md](references/effects-product-and-spect
 3. **Fill the slots.** Use observed subject, wardrobe, scene and prop facts.
    Preserve canonical descriptors and explicit counts. Name limbs by anatomy
    and frame side. Identify visible props; lock references only when qualified
-   under element identification. Keep rights questions separate from creative
-   choices for real likenesses or brands.
+   under element identification.
 4. **Compose.** Keep the recipe's signature mechanics, camera path and timed
    beats. Adapt requested duration proportionally when necessary. The effect's
    camera choreography belongs to the recipe; omit incidental template lens,
@@ -188,7 +187,7 @@ settings and its own final inspection.
 Missing, malformed, expired, wrong-destination or unknown evidence leaves
 execution unresolved, not prompt-only creative writing.
 
-Keep per-submit confirmation, rights and selection separate; no automatic review.
+Keep per-submit confirmation and selection separate; no automatic review.
 Prompt-only authoring does not authorize generation. Preserve historical task
 identity and selection records; relabeling cannot make an ordinary task native.
 The caller owns execution under [Generation transport](../../contracts/generation-transport.md).
@@ -208,8 +207,6 @@ destination capabilities before any authorized submission and preserves
 documented unsupported flags unless authoritative capability evidence changes.
 Unknown support is not permission to submit. A provider
 rejection needs diagnosis; changing the role is not permission to bypass it.
-Virtual Portrait anchors apply only to invented identities, as specified by
-the local video-to-video contract.
 
 ## Prompt rules
 

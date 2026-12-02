@@ -26,8 +26,7 @@ it does not supply a new winner, emotional arc or compulsory fighting style.
 - Treat physical stunt execution as outside scope. Apparent contact and
   falls in this plan are not rehearsal instructions or safety certification.
   Live performance needs qualified stunt supervision.
-- The caller owns authorization, canon, reference selection, rights and
-  likeness handling, any separately requested generation, media inspection
+- The caller owns authorization, canon, casting, reference selection, any separately requested generation, media inspection
   and approval. This skill grants none of them and requires no review gate,
   task registry or production files. Return plans in chat; save only on request.
   Parameter handoff follows [Preview evidence](#preview-evidence) for the
@@ -62,7 +61,7 @@ settings and its own final inspection.
 Missing, malformed, expired, wrong-destination or unknown evidence leaves
 execution unresolved, not prompt-only creative writing.
 
-Keep per-submit confirmation, rights and selection separate; no automatic review.
+Keep per-submit confirmation and selection separate; no automatic review.
 Prompt-only authoring does not authorize generation. Preserve historical task
 identity and selection records; relabeling cannot make an ordinary task native.
 The caller owns execution under [Generation transport](../../contracts/generation-transport.md).
@@ -90,7 +89,6 @@ Do not ingest books, videos or new source libraries as part of this leaf.
    custom, mixed or explicitly no named style. If none was supplied, record
    `style_selection: unspecified`; describe only the supplied action without
    importing JKD or Wing Chun. Ask when recognizability materially matters.
-   A style choice never authorizes a real person's likeness or voice.
 3. **Establish state.** Map stable actor IDs to supplied identities. Record
    world marks, camera-relative positions, facing, posture, visible limbs,
    movement paths and prop ownership. Include silent actors and extras.

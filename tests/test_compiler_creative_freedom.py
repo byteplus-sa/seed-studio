@@ -65,7 +65,7 @@ class CompilerCreativeFreedomTests(unittest.TestCase):
         for path in [COMPILER / "references/audio-performance-camera.md", self.review()]:
             with self.subTest(path=path):
                 text = self.text(path)
-                for concept in ["supported", "rights", "listening", "promot", "unresolved"]:
+                for concept in ["supported", "listening", "promot", "unresolved"]:
                     self.assertIn(concept, text)
 
     def music_review(self):
