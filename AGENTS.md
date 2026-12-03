@@ -18,6 +18,18 @@ destination separately before any authorized generation.
 Maintain this adaptation through explicit repository changes, without
 automatic self-updates; keep it outside automated sync allowlists.
 
+## Seed TTS Prompt Routing
+
+Use `seed-tts-3` only for explicitly selected Seed TTS 3 speech prompting,
+including expressive narration, pronunciation, multilingual speech and dialogue.
+Keep existing audio skills and defaults unchanged. The skill writes literal
+speech with delivery tags; it does not generate audio, call APIs, train voices
+or define script contracts. Preserve approved wording and requested language.
+Catalogue snapshots do not establish live support, accent fidelity or account
+access; actual pronunciation and delivery need listening review.
+Maintain this bundle through explicit repository changes and keep it
+outside automated sync allowlists.
+
 ## Scope and authority
 
 This workspace produces copy-paste prompt blocks. By default the user pastes
@@ -126,6 +138,7 @@ simultaneous contradictions for clarification without imposing recipe purity.
 | AI avatar or digital twin of a presenter, talking-head takes | `seedance-ai-avatar` |
 | Seed Audio 1.0 or unspecified audio prompts | `seed-audio-prompt` |
 | Explicit Seed Audio 1.5 prompt optimization | `seed-audio-15-prompt` |
+| Explicit Seed TTS 3 speech prompting | `seed-tts-3` |
 | Audio commercial prompts (story arc, cast, tagline) | `seed-audio-commercial` |
 | OmniHuman 2.0 lip-sync prompts (one image + driving audio) | `omnihuman-prompt-20` |
 | UGC ad modes / UGC motion presets | `ugc-ad-modes`, `ugc-motion-presets` |

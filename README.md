@@ -144,6 +144,7 @@ flowchart LR
 | **seedream-prop-asset** | Write prop and product identity-sheet prompts: acquisition first, front/back by default, identity-critical side views, continuous background and one canonical state. |
 | **seed-audio-prompt** | Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience. |
 | **seed-audio-15-prompt** | Repository-managed, prompt-only optimization for explicitly selected Seed Audio 1.5 speech, soundscapes, visual-script conversion and stem separation; no API execution. |
+| **seed-tts-3** | Author explicitly selected Seed TTS 3 speech with sentence-level tags, pronunciation guidance, multilingual passages and stable dialogue turns; no API calls or audio generation. |
 | **seed-audio-commercial** | Compose dramatic, story-driven audio commercial prompts with a five-act arc, multi-character voice profiles, and commercial SFX/music patterns. |
 | **seedance-ai-avatar** | Prepare a presenter avatar and write lip-synced Seedance 2.5 talking-head prompts using a portrait or character sheet, a timbre-only voice clip, 1:1 and 9:16 templates, and take QA. |
 | **omnihuman-prompt-20** | Write OmniHuman 2.0 lip-sync prompts for one image plus one driving audio track: speaking state, camera end states, ordered gestures, group-shot speaker choice, long-audio segmentation, input checks and symptom fixes. |
@@ -210,7 +211,7 @@ seed-prompt-studio/
 ├── CLAUDE.md -> AGENTS.md          # symlink so Claude Code loads the same contract
 ├── .agents/
 │   ├── contracts/                  # prompt-only policy, axes, descriptors, rule IDs
-│   └── skills/                     # 41 prompt-composition skills + sync-skills (maintenance)
+│   └── skills/                     # 42 prompt-composition skills + sync-skills (maintenance)
 ├── .claude/skills/<skill> -> ../../.agents/skills/<skill>   # per-skill symlinks for Claude Code
 ├── .opencode/command/
 │   └── sync-skills.md              # opencode /sync-skills wrapper around the shared skill
@@ -221,6 +222,11 @@ seed-prompt-studio/
 ```
 
 ## Maintenance
+
+`seed-tts-3` is adapted from a user-supplied consolidated prompting bundle.
+Its catalogue snapshots retain provenance without internal-only links.
+It is maintained manually outside automated sync allowlists; existing audio
+defaults and generation permissions are unchanged.
 
 Shared skills are maintained in an upstream source checkout. Run the sync from
 any supported agent to sync the 18 allowlisted skill bundles into this repo:
