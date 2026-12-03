@@ -1,9 +1,8 @@
 # Video-to-Video Inputs
 
 This contract covers identity references, source footage and audio preservation
-for Seedance video-to-video prompts: Motion Transfer
-(`seedance-motion-recast`), Object Swap (`seedance-object-swap`) and Restyle
-(`seedance-restyle`). These skills write prompts only. In prompt-only mode,
+for the `seed-genjutsu` motion-recast, object-swap, restyle and vfx-edit modes.
+The skill writes prompts only. In prompt-only mode,
 the package describes only the steps required by the selected, verified route.
 The calling agent owns authorized execution under
 [generation transport](generation-transport.md) and the root permissions;
@@ -11,7 +10,8 @@ this contract does not expand a leaf's prompt-only boundary.
 
 Template Factory direct-reference adaptations also use this contract. Source
 selection, approved derivatives and the full simultaneous input
-combination must be verified before dependent assets or submission.
+combination must be verified before dependent generation or submission.
+Provisional prompt writing may continue with explicit pending evidence.
 
 - [Template Factory direct uploads](#template-factory-direct-uploads)
 - [Source footage](#source-footage)
@@ -25,6 +25,31 @@ Use supplied references of real people directly in supported roles without askin
 Use the original source and assign each reference its intended binding position.
 Check the selected operation's supported roles, counts and durations together.
 The caller handles uploads and submission. Prompt-only work stays in chat unless a save is requested.
+
+Restyle and motion transfer use the default-on
+[visual-reference guide](../skills/seed-genjutsu/references/visual-reference.md).
+Absent `scene_image_enabled` means true as a workflow choice, not an API field.
+Explicit off, words-only or no-image-generation wins; no supplied image is
+not opt-out. Enabled image-stage Image1 is an actual full source frame,
+optional Image2+ are supplied style/identity/scene role refs. Downstream user
+refs stay Image1..N, then the generated selected still is ImageN+1, or Image1
+without refs. Raw frame is not automatically included downstream. Original
+video controls motion/camera/timing; still supplies scene appearance only,
+never first_frame, editing master, mask or motion.
+Restyle keeps people/place/layout and ignores style subjects/layout; motion
+uses explicit per-subject mappings and target anatomy/wardrobe over donor.
+Missing refs use the approved brief; unclear targets/canonical inputs stay
+pending. Pin intended stills to `dola-seedream-5-5-261028`, preserve explicit
+conflicts and video pins, and verify both full simultaneous combinations
+before dependent generation. Unknown/unsupported/unavailable stays pending
+without downgrade or implicit off. Matching selected-still reuse needs current
+mode/source/frame/brief/mapping/roles/refs/prompt/params/model/evidence/hash
+and selection; changed dependencies need a new video Draft.
+The leaf returns two prompts in chat with separate ordered inputs and a pending
+scene. Caller owns extraction, uploads, submits and QA, shows the exact prompt
+and confirms each submit; no runtime, catalog, task state or review invocation.
+Character swaps retain the distinct [scene-image guide](../skills/seed-genjutsu/references/scene-image.md)
+and binding order; other swap classes and VFX remain unchanged.
 
 ## Source footage
 - **Inspection.** Note duration, frame rate, aspect ratio, resolution, audio

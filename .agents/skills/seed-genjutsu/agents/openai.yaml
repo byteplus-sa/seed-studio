@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seed Genjutsu"
+  short_description: "Source edits with default-on visual still prompts"
+  default_prompt: "Use $seed-genjutsu to compose source-bound prompts in chat, preserving exact model pins, references, timing and sound. Character swaps retain their default-on scene-image order. Restyle and motion transfer use default-on scene_image_enabled with actual frame Image1, optional role refs Image2+, and both prompts with a pending selected scene still. Downstream supplied refs stay Image1..N, then the still ImageN+1 or Image1 without refs. No supplied image is not opt-out; explicit off, words-only or no-image-generation wins. Verify both full combinations before dependent generation; missing evidence stays pending. Other swap classes and VFX stay unchanged. Do not upload or generate media."

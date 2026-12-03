@@ -34,8 +34,8 @@ Source lineage does not establish a successful result for the current input.
 | Need | Composition hint |
 | --- | --- |
 | General Seedance grammar | `seedance-prompt` |
-| Whole-clip medium change | `seedance-restyle` |
-| Swap one kept element | `seedance-object-swap` |
+| Whole-clip medium change | `seed-genjutsu` (`restyle` mode) |
+| Swap one kept element | `seed-genjutsu` (`object-swap` mode) |
 | Identity, real products and reference roles | [Element identification](../../contracts/element-identification.md) |
 | Source inspection and audio preservation | [Video-to-video inputs](../../contracts/video-to-video-inputs.md) |
 | Exact text, logos, HUD, UI or fixed layouts | Added in post by the destination workflow; out of scope for this leaf |

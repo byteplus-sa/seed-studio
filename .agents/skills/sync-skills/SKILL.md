@@ -18,9 +18,23 @@ Claude Code, Codex and opencode all run it.
 
 ## Scope
 
-The allowlist lives in [scripts/sync.sh](scripts/sync.sh) — 19 skills. Never
+The allowlist lives in [scripts/sync.sh](scripts/sync.sh) — 18 skills. Never
 sync:
 
+- `seed-genjutsu` is the local prompt-composition replacement family; never allowlist
+  it, its mode references, evals or alias. The retired `seedance-object-swap`,
+  `seedance-motion-recast`, `seedance-restyle` and `seedance-vfx-prompt` bundles
+  and aliases must not be restored. VFX is no longer allowlisted.
+  The leak scan rejects retired family names in active wording and paths;
+  commit-pinned GitHub source-document links remain provenance only.
+  Preserve direct human-reference inputs, brief-led writing, chat-first delivery,
+  save-on-request and manual-review-only behavior. Do not import production
+  execution, source-mapping dependencies, runtime adapters or catalogs.
+  Preserve [visual-reference.md](../seed-genjutsu/references/visual-reference.md)
+  for default-on restyle/motion preparation and the distinct character
+  `scene-image.md` binding order. The guides, metadata and evals stay excluded
+  with the whole local bundle; never expand the 18-skill allowlist. Same-path
+  upstream versions do not authorize overwriting these prompt-only handoffs.
 - `seedance-prompt` is the locally maintained consolidated prompt bundle,
   including its references and evals. The retired `seedance-prompt-20` and
   `seedance-prompt-25` bundles and aliases must not be restored. They are not
@@ -33,8 +47,7 @@ sync:
 - `template-factory` and `seed-audio-commercial` — deliberate local forks
   whose content diverges upstream.
 - `filipino-micro-drama`, `seedream-prop-asset`, `seedream-storyboard`,
-  `seedream-character-sheet-cleanup`, `seedance-motion-recast`,
-  `seedance-object-swap`, `seedance-restyle`, and `seedance-frame-break` —
+  `seedream-character-sheet-cleanup` and `seedance-frame-break` —
   prompt-only local forks of upstream skills, with generation and orchestrator
   references removed.
 - `seedance-graybox-world` and `seedance-music-video` — local rewrites that
@@ -106,8 +119,7 @@ authority never replaces per-submit generation opt-in. After a sync, restore:
   "Manual review (/prompt-review)" description and user-invoked trigger.
   Also remove upstream's `scripts/` folder and its references: this workspace
   ships no code in skills.
-- `seedance-vfx-prompt`, `seedream-prompt`,
-  `seed-audio-prompt`: the "Submission boundary" paragraph must not mention a
+- `seedream-prompt`, `seed-audio-prompt`: the "Submission boundary" paragraph must not mention a
   "hash-bound prompt review" or a review stage.
 - `seedance-prompt-25-filipino`: the caller-ownership sentence must not say
   "complete prompt review".

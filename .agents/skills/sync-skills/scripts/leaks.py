@@ -20,6 +20,11 @@ here = pathlib.Path(__file__).resolve().parent
 TEXT = {'.md', '.json', '.yaml', '.yml', '.txt'}
 CODE = {'.py', '.sh', '.js', '.ts', '.mjs', '.cjs'}
 SKIP_PARTS = {'.git', '__pycache__', 'node_modules'}
+PINNED_FAMILY_SOURCE = re.compile(
+    r'https://github\.com/[\w.-]+/[\w.-]+/blob/[0-9a-f]{7,40}/'
+    r'\.agents/skills/seedance-(?:object-swap|motion-recast|restyle|vfx-prompt)/'
+    r'(?:SKILL\.md|references/[\w.-]+\.md)(?=$|[\s)>])'
+)
 
 
 def load_patterns():
@@ -66,8 +71,9 @@ def scan(paths):
             if f.suffix not in TEXT:
                 continue
             for n, line in enumerate(f.read_text(errors='replace').splitlines(), 1):
+                active_text = PINNED_FAMILY_SOURCE.sub('', line)
                 for src, rx in pats:
-                    if rx.search(line):
+                    if rx.search(active_text):
                         hits.append(f'{f}:{n}: [{src}] {line.strip()[:120]}')
     return hits
 

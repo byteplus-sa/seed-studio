@@ -115,9 +115,7 @@ flowchart LR
 | **prompt-review** | Manual user-invoked review of Seedance, Seedream and Seed Audio prompts; review sub-agents require a separate explicit request. |
 | **template-factory** | Prompt-only video adaptations with direct source reference by default or an explicit storyboard; ordered inputs and evidence-limited handoff, no uploads or generation. |
 | **seedance-prompt** | Consolidated 2.5-based composition, references, edits and extensions with useful 2.0 continuity and revision practices; flexible shot staging and sound ownership, selected models and source locks preserved, no execution. |
-| **seedance-motion-recast** | Write Seedance 2.5 motion-transfer prompts that keep a source clip's motion, camera, cuts and timing while rebuilding cast, wardrobe, product, location and style from references; per-subject mapping, guards, selected identity references, unchanged audio and scoped sound choices, and style presets. |
-| **seedance-object-swap** | Write Seedance 2.5 object-swap prompts that replace one character, outfit, product, prop or location in existing footage and keep the rest as filmed: five-part swap contract, contact windows, selected identity references, and swap checks. |
-| **seedance-restyle** | Write Seedance 2.5 restyle prompts that redraw a whole clip in a new medium (anime, watercolor, claymation, pixel art and more) while keeping its performance, camera and cuts; style catalog, optional same-place environment reference, and restyle checks. |
+| **seed-genjutsu** | Source-video prompt composition in object-swap, motion-recast, restyle and vfx-edit modes; default-on Seedream 5.5 still handoffs for character swaps, restyle and motion transfer, with distinct binding orders and explicit off. Source locks, role refs, contacts, style recipes and scoped effects. Chat-first, save-on-request, manual review only; no uploads, generation or task lifecycle. |
 | **seedance-prompt-25-filipino** | Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio. |
 | **filipino-micro-drama** | Opt-in Filipino-market micro-drama stories and episode briefs with genre formulas and cultural context, preserving approved words and requested language, register, code-switching and subtitle choices. Story material only. |
 | **acting-direction** | Return source-bound performance plans in chat: goals, tactics, listening, triggers and readable consequences. |
@@ -135,7 +133,6 @@ flowchart LR
 | **seedance-motion-design** | Write Seedance motion-design prompts; storyboard panels stay planning-only and exact typography/UI stay in post. |
 | **seedance-music-video** | Develop track-informed music-video treatments with intentional escalation, restraint, repetition or counterpoint and optional evidence-based synchronization. |
 | **seedance-restoration** | Write Seedance video-to-video restoration prompts that remove grain, noise, scratch lines, dust, and flicker from aged footage while preserving the shot. |
-| **seedance-vfx-prompt** | Write structured video-to-video VFX prompts with the `@Video N` / `@Image N` reference grammar, VFX taxonomy, relighting, layered space, and timing triggers. |
 | **seedream-prompt** | Write Seedream prompts for synthesized or edited imagery; exact typography, pricing, CTA, product grids, and logos are out of scope in this workspace. |
 | **seedream-character-sheet** | Write structured Seedream prompts for three-panel character sheets and identity references — the face anchors Seedance uses. |
 | **seedream-handcrafted-3d** | Write prompt-only Seedream packages for handcrafted painterly 3D portraits, character sheets and tactile wardrobe studies, with separate identity, costume and style reference roles. |
@@ -156,6 +153,42 @@ flowchart LR
 | **color-grade-palettes** | Compose requested or delegated custom palette sentences, preserving ungraded conform and source locks. |
 | **blocking-map** | Describe positions and movement in words. Make an illustrated map when requested and keep it outside video inputs. |
 | **scene-craft** | Write and audit scenes using an explicitly selected framework; the five-element engine is optional, not a universal defect gate. |
+
+Character swaps use [scene-image prompt guidance](.agents/skills/seed-genjutsu/references/scene-image.md)
+with `scene_image_enabled: true` by default, a workflow choice rather than an API
+field. Explicit off keeps the direct-view recipe. The enabled package contains
+the Seedream 5.5 (`dola-seedream-5-5-261028`) still prompt and dependent video
+prompt with a pending scene slot, not a generated or approved image. Preserve
+conflicting explicit pins for resolution. Original video owns motion/camera/
+timing, `@Image1` target identity and `@Image2` scene appearance only; additional
+views start at `@Image3`. The caller verifies both stages' complete inputs before
+assets and handles separate per-submit opt-in. Missing frame, capability, model
+availability or image permission remains unresolved without downgrade or skip.
+Other swap classes, VFX, audio policy and the 18-skill sync allowlist are unchanged;
+this guide remains part of the excluded local prompt-only bundle.
+
+Restyle and motion transfer use
+[visual-reference preparation](.agents/skills/seed-genjutsu/references/visual-reference.md)
+with the same default-on workflow choice. Explicit off, words-only or
+no-image-generation wins; **no supplied image is not opt-out**.
+Image-stage Image1 is the actual full source frame; optional Image2+ are
+supplied style/identity/scene role refs. Downstream supplied refs keep Image1..N,
+then the generated selected still is ImageN+1, or Image1 without refs. Raw frame
+is not automatically included. Original video owns motion/camera/cuts/timing;
+still is appearance only, never first_frame, editing master, mask or motion.
+Restyle keeps people/place/layout and ignores style subjects/layout. Motion
+uses explicit per-subject mappings, target anatomy/wardrobe over donor, and
+excludes replaced donor identities/world. Missing refs use the approved brief;
+unclear targets/canonical inputs remain pending without guessing.
+Both prompts stay in chat with a pending scene and separate ordered inputs.
+Pin intended stills to `dola-seedream-5-5-261028`, preserve explicit pin conflicts
+and video pins, and check both full combinations before dependent generation.
+Unknown/unsupported/unavailable stays pending without downgrade or implicit off.
+Reuse only a matching selected still with current mode/source/frame/brief/
+mapping/roles/refs/prompt/params/model/evidence/hash and selection; dependency
+changes need a new video Draft. Caller owns extraction, uploads, submits and QA,
+showing exact prompts and confirming each submit. No runtime, catalog, task
+state or review invocation is added; save only on request.
 
 ## Contracts
 
@@ -178,7 +211,7 @@ seed-prompt-studio/
 ├── CLAUDE.md -> AGENTS.md          # symlink so Claude Code loads the same contract
 ├── .agents/
 │   ├── contracts/                  # prompt-only policy, axes, descriptors, rule IDs
-│   └── skills/                     # 45 prompt-composition skills + sync-skills (maintenance)
+│   └── skills/                     # 42 prompt-composition skills + sync-skills (maintenance)
 ├── .claude/skills/<skill> -> ../../.agents/skills/<skill>   # per-skill symlinks for Claude Code
 ├── .opencode/command/
 │   └── sync-skills.md              # opencode /sync-skills wrapper around the shared skill
@@ -196,7 +229,7 @@ It is maintained manually outside automated sync allowlists; existing audio
 defaults and generation permissions are unchanged.
 
 Shared skills are maintained in an upstream source checkout. Run the sync from
-any supported agent to sync the 19 allowlisted skill bundles into this repo:
+any supported agent to sync the 18 allowlisted skill bundles into this repo:
 
 | Agent | Command |
 | --- | --- |
@@ -209,7 +242,7 @@ All three run the same procedure in
 runs when invoked explicitly. The local `template-factory`,
 `seed-audio-commercial`, `filipino-micro-drama`, `seedream-prop-asset`,
 `seedream-storyboard`, `seedream-character-sheet-cleanup`,
-`seedance-motion-recast`, `seedance-object-swap`, `seedance-restyle`,
+`seed-genjutsu`,
 `seedance-frame-break`, `seedance-graybox-world`, `seedance-music-video`,
 `seedance-shot-design`, `seedance-effects-studio`, `seedream-handcrafted-3d`,
 `seedream-woodblock-poster`, `seedream-character-outfit`, `seedance-ai-avatar`,
@@ -240,3 +273,11 @@ Studio introduces no runtime adapter or production catalog. Historical task,
 selection and upstream provenance records are preserved. Conform is not a
 creative grade: it requires measured range, primaries, transfer, matrix and
 pixel format, with unknown or conflicting metadata unresolved.
+
+The local `seed-genjutsu` bundle and alias are never allowlisted. Its four
+modes consolidate only the former swap, recast, restyle and VFX prompt bundles;
+they do not import production execution or source-mapping machinery.
+Character sheets, portrait creation, Template Factory and `seedance-prompt`
+remain separate. Future family updates require selective manual comparison,
+preserving direct human inputs, brief-led writing and the existing sync guards,
+including both `scene-image.md` and `visual-reference.md` local guides.
