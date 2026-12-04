@@ -39,6 +39,9 @@ mentioned in prose are relative to this skill directory unless a link says other
   spatial boxes, expressive text, resizing, reframing and channel adaptation.
 - [Worked Examples](references/worked-examples.md) — Full example: T2I — Cinematic scene; Full example: Infographic; Full example: Image Editing — Color & Material Replacement; Full example: Multi-image fusion.
 - [Photographic Detail](references/photographic-detail.md) — Avoiding the AI look.
+- [Woodblock Poster Recipe](references/woodblock-poster.md) — Read only when the
+  brief calls for an engraved woodblock-print poster or cohesive art series;
+  flat-ink treatment, series cohesion and optional folklore directions.
 - [Quick Reference](references/quick-reference.md) — Quick reference card.
 
 ## Submission boundary and failure behavior

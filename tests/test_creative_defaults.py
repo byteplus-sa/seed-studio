@@ -311,8 +311,7 @@ class CreativeDefaultsTests(unittest.TestCase):
             "seedance-vfx-prompt", "seed-genjutsu",
             "seedance-frame-break", "seedance-graybox-world",
             "seedance-effects-studio", "seedream-handcrafted-3d",
-            "seedream-woodblock-poster", "seedream-character-outfit",
-            "seedance-ai-avatar",
+            "seedream-character-outfit", "seedance-ai-avatar",
         ]:
             self.assertNotIn(protected, allowlist)
         self.assertIn("--exclude='/agents'", script)
