@@ -77,6 +77,12 @@ native generation and source-audio preservation are not supported by assumption.
 
 Deliver prompts in chat by default. Save a draft under
 `projects/<name>/prompts/` only when the user explicitly asks.
+For authorized native Seedance 2.5 generation, persist every returned Draft ID
+before polling or review under the
+[generation retention contract](.agents/contracts/generation-transport.md#native-draft-id-retention).
+Keep failed, rejected, superseded and expired attempts, with separate records
+for retries and final-to-draft lineage. This narrow generation-record exception
+does not change prompt-only delivery or grant submission permission.
 
 Task scope does not expand into unrelated global configuration, external
 publishing, or production edits. Keep project-specific instructions in
@@ -294,6 +300,7 @@ staging target.
 | `projects/<project>/prompts/prompt_<asset-stem>.md` | Saved prompt drafts, immutable after handoff |
 | `projects/<project>/elements/<element-id>/` | Optional element prompt records and acquired-asset provenance |
 | `projects/<project>/generations/<asset-stem>.md` | Optional generation provenance record, saved on request; no signed URLs |
+| `projects/<project>/generations/<asset-stem>-<attempt-id>.md` | Mandatory native Draft attempt records and promotion lineage for authorized generation; retain every returned provider ID |
 | `projects/<project>/frames/` | Analysis-only frame-extraction scratch; never a deliverable |
 
 Folders and IDs use lowercase kebab-case. Prompt snapshots are saved only on

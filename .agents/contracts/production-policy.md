@@ -81,6 +81,14 @@ cost estimate or spending authorization is required. Cost information is
 optional; this workspace has no task registry or spending ledger.
 Do not introduce a production stage ledger or review-report requirement for
 prompt delivery in either mode.
+Authorized native Seedance 2.5 generation requires caller-owned native Draft
+attempt records under the
+[generation retention contract](generation-transport.md#native-draft-id-retention).
+Persist every returned ID before polling or review, including failed and rejected
+attempts. Preserve superseded and expired IDs, use separate records for retries,
+and link each final's own ID to the selected source Draft ID. These minimal
+generation records do not require prompt files for chat-only work and never
+authorize additional generation.
 
 Provider-side outcomes are diagnostic evidence for revision: rejection is
 evidence to diagnose, not a false positive by default, and reported success

@@ -82,6 +82,13 @@ creative prompt writing. Model names do not establish Draft or 480p support.
 Promotion requires the selected successful native task, unchanged creative
 inputs/reference hashes and matching unexpired profile, followed by final inspection.
 
+For authorized generation, the caller saves **every returned native Draft ID**
+before polling or review, including failed, rejected, superseded and expired
+attempts. Each retry has a separate local record; finals retain their own IDs
+and the selected source Draft ID. See
+[Native Draft ID retention](.agents/contracts/generation-transport.md#native-draft-id-retention).
+Prompt-only work remains chat-first and save-on-request.
+
 All Seedance prompts use `seedance-prompt` without changing the selected model.
 Its 2.5-based conventions retain useful 2.0 continuity and revision practices;
 API controls require exact-model and destination evidence. Manual

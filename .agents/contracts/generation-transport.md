@@ -105,8 +105,9 @@ Confirm
 promotion separately; it is another generation request. Do not resend or change the
 prompt, references, duration, ratio or audio settings during promotion. A
 creative change requires a new native draft. Inspect the final output again.
-Record the returned draft task ID in chat so it can be reused without another
-first test; save provenance only when requested.
+Record every returned native draft task ID durably under
+[Native Draft ID retention](#native-draft-id-retention), not only in chat.
+Retention is not selection or permission to promote.
 
 For verified ordinary previews, do not add an unsupported draft flag or promote
 their task ID; a final is a separately confirmed fresh generation with its own
@@ -138,10 +139,66 @@ supported settings and final inspection.
 - Bulk or unattended generation loops. Submit what was confirmed, then report.
   Retries, variations and promotion each require their own confirmation.
 
+## Native Draft ID retention
+
+**Save every returned Seedance 2.5 native Draft ID before polling, downloading,
+review or another submission; do not wait for success or selection.** This
+includes native 480p attempts returned with failure or moderation rejection.
+Apply this to future attempts only; do not backfill or rewrite historical jobs.
+The calling agent owns these records for authorized generation; prompt leaves
+stay chat-first and do not submit or manage tasks.
+
+1. Resolve a project destination and create a unique local attempt record at
+   `projects/<project>/generations/<asset-stem>-<attempt-id>.md` before submission.
+   Use a distinct, safe lowercase kebab-case attempt ID and exclusive creation;
+   never derive a filename from an unvalidated provider response. Keep resolved
+   paths inside the project. If no destination can be resolved or written,
+   resolve that before submitting. This minimal record does not require saving
+   an authored prompt file or creating a production registry.
+2. Record the exact model, operation, transport/connection, UTC submission time,
+   native controls, prompt SHA-256, effective parameters, ordered reference
+   hashes and roles, and available capability/profile identity. Unavailable
+   values stay explicitly unknown. Local attempt IDs are not provider task IDs.
+3. On the first response containing a provider task ID, persist the exact value
+   as `provider_task_id` immediately and read back the record to verify it.
+   Save the ID before interpreting optional status fields; invalid status
+   metadata must not discard it. A missing or blank ID leaves
+   `submission_unknown` for reconciliation on the original transport; never
+   invent an ID or substitute a request ID. A definitive no-task rejection
+   remains a failed attempt with no provider ID, not a fabricated Draft.
+4. Never clear or replace a returned provider task ID. Keep
+   failed, cancelled, rejected, superseded and expired attempts, including
+   independent variants and retries. Append timestamped provider/review
+   observations and selection decisions; retain earlier observations. Each
+   authorized retry or creative revision has a new attempt ID and a separate
+   record. Serialize writes per record and use atomic replacement while
+   preserving all prior content; concurrent attempts never share a file.
+5. A promotion has its own attempt record and its own returned provider ID.
+   Store `params.draft_task_id` as the selected original provider Draft ID,
+   plus the source attempt record, and link the final back from that source.
+   Preserve the source ID and earlier final attempts. Keep actual provider
+   expiry separately from local save time; unknown expiry requires verification,
+   not an inferred fresh promotion window. Retention is not promotion permission:
+   successful selected native state, unchanged inputs, valid capabilities and
+   separate submit confirmation remain required.
+
+A save failure stops further polling, review and submission. Report the local
+attempt and known provider ID for recovery, inspect the persisted record and
+retry only the local save of that same ID; never regenerate to repair persistence.
+A process crash between a provider response and its local save still needs
+reconciliation. Resume the same task after poll timeouts. A prompt pasted into
+an external UI produces no observable ID here: do not claim it was captured;
+ask for the actual returned ID and selected destination when recording that run.
+
+Never persist credentials, account data, signed URLs or raw responses. Store
+sanitized identifiers, hashes, statuses and durable artifact references only.
+Recording a job does not authorize a download, generation, retry or promotion.
+
 ## Results and records
 
-Report task id, status, and the result reference in chat. Save nothing by
-default. On explicit request, write a provenance record to
+Report task id, status, and the result reference in chat. Native Draft attempts
+and their promotion lineage must be saved as above. Other generation provenance
+remains optional: on explicit request, write a record to
 `projects/<project>/generations/<asset-stem>.md` with the actual transport/connection, model, provider task or request identifier when available,
 date, and the prompt file. Keep historical transport labels intact. Never store signed URLs,
 keys, or account data. Download media only when asked.
