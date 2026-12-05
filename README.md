@@ -280,3 +280,9 @@ Character sheets, portrait creation, Template Factory and `seedance-prompt`
 remain separate. Future family updates require selective manual comparison,
 preserving direct human inputs, brief-led writing and the existing sync guards,
 including both `scene-image.md` and `visual-reference.md` local guides.
+
+## License
+
+Repository-authored code and documentation are licensed under the
+[MIT License](LICENSE). Third-party components and assets retain their own
+licenses and notices; this license does not relicense those materials.
