@@ -132,7 +132,6 @@ simultaneous contradictions for clarification without imposing recipe purity.
 | Motion design / music video / restoration / VFX edit prompts | `seedance-motion-design`, `seedance-music-video`, `seedance-restoration`, `seed-genjutsu` (`vfx-edit` mode) |
 | Seedream image prompts, character sheets, location plates, prop sheets | `seedream-prompt`, `seedream-character-sheet`, `seedream-location-asset`, `seedream-prop-asset` |
 | Handcrafted painterly 3D character portraits, sheets and wardrobe material studies | `seedream-handcrafted-3d` |
-| Engraved woodblock-style illustrated posters and cohesive folklore or creature series | `seedream-woodblock-poster` |
 | Seedream edit prompt that leaves one readable face on a character sheet | `seedream-character-sheet-cleanup` |
 | New outfit on an approved character sheet | `seedream-character-outfit` |
 | AI avatar or digital twin of a presenter, talking-head takes | `seedance-ai-avatar` |
@@ -340,7 +339,7 @@ Maintenance). The command never overwrites the local `template-factory`,
 `seed-genjutsu`,
 `seedance-frame-break`, `seedance-graybox-world`, `seedance-music-video`,
 `seedance-shot-design`, `seedance-effects-studio`, `seedream-handcrafted-3d`,
-`seedream-woodblock-poster`, `seedream-character-outfit`, `seedance-ai-avatar`,
+`seedream-character-outfit`, `seedance-ai-avatar`,
 `acting-direction`, `seedance-acting-console`, `seedance-fight-choreography`,
 `scene-craft`, and `blocking-map` forks and leaves its changes uncommitted for review.
 

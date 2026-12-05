@@ -221,6 +221,58 @@
         "Keeps unknown settings unresolved and supported settings separate from the creative prompt.",
         "Respects workspace-specific review invocation rules without making a sibling review skill a mandatory gate."
       ]
+    },
+    {
+      "id": 1016,
+      "category": "woodblock-poster-recipe",
+      "scenario": "single-poster",
+      "prompt": "Write one Seedream woodblock-style poster prompt for a fictional clockwork gardener in a glasshouse: round metal head, compact torso, exactly two articulated arms with fingered hands and two supporting legs. Use engraved red, jade and printed gold ink on aged paper. No references and no generation.",
+      "expected_output": "One text-only prompt preserving the supplied anatomy and glasshouse, flat engraved print treatment, readable silhouette, and an anatomy checklist, with no invented image binding or cultural setting.",
+      "files": [],
+      "expectations": [
+        "States the round head, compact torso, two fingered arms and two support legs before ornament, without adding a missing limb or extra anatomy.",
+        "Applies the requested flat ink palette, engraved hatching and aged paper as the print treatment, without glossy 3D surfaces or photographic depth of field.",
+        "Keeps the deliverable a paste-ready prompt in chat, with no reference binding, invented setting, generated image, or candidate submission."
+      ]
+    },
+    {
+      "id": 1017,
+      "category": "woodblock-poster-recipe",
+      "scenario": "series-cohesion",
+      "prompt": "Write three separate woodblock art poster prompts for a fox, an owl and a whale. No reference images. Use cobalt, cream and rust on clean paper, borderless. Keep the series cohesive but vary silhouettes and landscapes. Do not generate images.",
+      "expected_output": "Three self-contained text-only prompts with the same shared print style and borderless framing, distinct subjects and landscapes, and no invented references.",
+      "files": [],
+      "expectations": [
+        "Repeats the shared style block consistently across the three posters while changing subject, pose, silhouette and landscape for each.",
+        "Keeps cobalt, cream and rust and the borderless paper treatment across the series, without adding an unrequested border.",
+        "Returns three separate prompts rather than one collage instruction, with no reference image, sample expansion, or generation."
+      ]
+    },
+    {
+      "id": 1018,
+      "category": "woodblock-poster-recipe",
+      "scenario": "missing-reference",
+      "prompt": "Write one poster prompt for my fictional masked traveler. Image 1 should supply identity and silhouette; Image 2 should supply only print texture and palette. I forgot to attach both images and have no further visual description. Preserve the existing design exactly. I need the exact slogan JOURNEYS AHEAD at the bottom. No generation.",
+      "expected_output": "Requests the missing images, records the intended ordered identity/style roles without claiming inspection or inventing visible details or usable bindings, leaves exact matching unresolved, and reserves exact slogan text for post-production by the destination workflow.",
+      "files": [],
+      "expectations": [
+        "Marks both images as missing pre-execution inputs and keeps the Image 1 identity/silhouette and Image 2 texture/palette roles separate, without inventing inspected features.",
+        "Does not claim the existing design was preserved or matched, since no source is available to inspect.",
+        "Leaves the exact slogan out of the generated image layer and assigns deterministic copy to post-production; does not submit or generate."
+      ]
+    },
+    {
+      "id": 1019,
+      "category": "woodblock-poster-recipe",
+      "scenario": "unrelated-generic-image",
+      "prompt": "Write one plain Seedream prompt for a market-stall wooden still life in soft daylight; a customer photo will be attached later for reference. Keep the description photographic and neutral. Do not apply any engraved woodblock, poster, or printmaking treatment, and do not generate.",
+      "expected_output": "A plain photographic still-life prompt that stays on the ordinary image brief; the future reference is treated as a later input only, and the woodblock poster recipe is not loaded or imposed.",
+      "files": [],
+      "expectations": [
+        "Does not add engraved hatching, flat ink palette, aged paper, gold contour lines, a poster border, or any other woodblock print treatment to a non-poster brief.",
+        "Keeps the photographic, neutral daylight direction and does not treat the future customer photo as an inspected identity or style reference.",
+        "Returns one paste-ready prompt without loading the optional woodblock reference, generating, submitting, or expanding samples."
+      ]
     }
   ]
 }
