@@ -37,6 +37,27 @@ model selection and persistence. If the global skill is missing, report it
 and use live MCP tool schemas and official documentation; do not recreate
 a local bundle. Loading the skill does not configure or connect an MCP server.
 
+## Choose a workflow
+
+Run **`/setup`** or say **"run setup"**. Pick how you want to work and where
+to remember it. Skip setup to keep the normal workflow.
+
+| Choose | What happens |
+| --- | --- |
+| **Prompts only** | Get paste-ready prompts, ordered references and settings in chat. |
+| **End to end** | The agent chooses passing creative results and continues through the work you authorized. |
+| **Review each step** | The agent recommends a choice and waits for you before the next creative stage. |
+
+Try **"Remember review each step for this workspace"** or **"Use agent mode
+for this task only."** You can also set review depth, speed, language, style,
+prompt detail and model suggestions separately. Confirmed defaults stay in
+ignored `.agents/local/` files in this checkout. A named project can override
+them. Setup leaves active briefs untouched and never grants permission to
+generate or publish. See [workspace preferences](.agents/contracts/workspace-preferences.md)
+for storage, supported systems and safe fallback.
+
+Seed Studio still shows the exact package and asks before each submission.
+
 ## Review modes
 
 Say **"use default review"** for the fast path or **"use strict review"** for
@@ -118,6 +139,7 @@ flowchart LR
 
 | Skill | Summary |
 | --- | --- |
+| **setup** | Remember prompts only, end to end or review each step for this workspace or a named project. |
 | **brief-intake** | Shape intent-led briefs and treatments; preserve confirmed decisions. |
 | **prompt-review** | Manual user-invoked review of Seedance, Seedream and Seed Audio prompts; review sub-agents require a separate explicit request. |
 | **template-factory** | Prompt-only video adaptations with direct source reference by default or an explicit storyboard; ordered inputs and evidence-limited handoff, no uploads or generation. |
@@ -217,7 +239,7 @@ seed-prompt-studio/
 ├── CLAUDE.md -> AGENTS.md          # symlink so Claude Code loads the same contract
 ├── .agents/
 │   ├── contracts/                  # prompt-only policy, axes, descriptors, rule IDs
-│   └── skills/                     # 41 prompt-composition skills + sync-skills (maintenance)
+│   └── skills/                     # 41 prompt-composition skills + setup + sync-skills
 ├── .claude/skills/<skill> -> ../../.agents/skills/<skill>   # per-skill symlinks for Claude Code
 ├── .opencode/command/
 │   └── sync-skills.md              # opencode /sync-skills wrapper around the shared skill

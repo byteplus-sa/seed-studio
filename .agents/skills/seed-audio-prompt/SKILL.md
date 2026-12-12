@@ -1,6 +1,6 @@
 ---
 name: seed-audio-prompt
-description: Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience. Supports text-to-audio (T2A) and text-plus-audio-to-audio (TA2A) with voice cloning. Invoke when the user asks to generate Seed Audio 1.0 prompts, write audio prompts for BytePlus audio generation, create audiobook/dialogue/soundscape scripts, or design multi-character audio scenes.
+description: Write Seed Audio 1.0 or unspecified audio prompts for dialogue, audiobooks, ambience, music and SFX. Use for T2A or voice-reference TA2A. Exclude explicit Seed Audio 1.5 and Seed TTS 3 requests.
 ---
 
 # Seed Audio Prompt
@@ -109,8 +109,8 @@ When audio is produced by the caller, verify the actual delivered file:
   pitch comparison or automated listening result cannot establish accent
   accuracy or voice resemblance.
 - **Timing:** treat prompt timestamps, tempo and arc points as approximate.
-  Measure actual onsets and duration; trim, pad or place individual effects in
-  assembly when exact timing matters.
+  Measure actual onsets and duration; report mismatches. Trim, pad or place
+  individual effects only within explicitly authorized audio-edit scope.
 - **Short lines:** request the intended clip length and about a second of
   trailing silence. Check that the final word completes before the clip ends.
 - **Sound layers:** listen for unintended speech, music or missing layers;

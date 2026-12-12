@@ -14,8 +14,10 @@ correction, not an inferred fallback.
 
 For chat-only work, "use strict review" or "use default review" sets the mode
 for the current task without creating files.
-Save a mode change only on explicit request in `project.md` frontmatter.
-Read the current task choice first, then that brief, then the defaults.
+Save a mode change only on explicit request. For a brief, use `project.md` frontmatter.
+Use `setup` to remember [local defaults](workspace-preferences.md) separately.
+Read the current task choice first, then the brief, named project preferences,
+workspace preferences and finally the defaults.
 Changing review depth never changes approval authority. A request to choose
 personally overrides automatic selection for that choice.
 

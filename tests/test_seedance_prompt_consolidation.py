@@ -219,14 +219,20 @@ class SeedancePromptConsolidationTests(unittest.TestCase):
                         "lineage", "current hashes", "qa"):
             self.assertIn(concept, text)
 
-    def test_readme_catalog_matches_consolidated_scope_and_skill_count(self):
+    def test_readme_catalog_matches_consolidated_scope(self):
         text = (ROOT / "README.md").read_text()
         rows = re.findall(r"(?m)^\| \*\*seedance-prompt\*\* \| (.+) \|$", text)
         self.assertEqual(len(rows), 1)
         for concept in ("2.5-based", "composition", "references", "edits", "extensions"):
             self.assertIn(concept, rows[0])
-        count = len(list(SKILLS.glob("*/SKILL.md"))) - 1
-        self.assertIn(f"{count} prompt-composition skills + sync-skills", text)
+
+    def test_readme_lists_prompt_and_setup_skills_once_and_counts_only_prompts(self):
+        text = (ROOT / "README.md").read_text()
+        names = {entry.parent.name for entry in SKILLS.glob("*/SKILL.md")}
+        prompts = names - {"setup", "sync-skills"}
+        rows = re.findall(r"(?m)^\| \*\*([a-z0-9-]+)\*\* \|", text)
+        self.assertCountEqual(rows, prompts | {"setup"})
+        self.assertIn(f"{len(prompts)} prompt-composition skills", text)
 
     def test_ui_metadata_and_eval_accept_source_edits_without_execution(self):
         text = (SKILLS / "seedance-prompt/agents/openai.yaml").read_text()

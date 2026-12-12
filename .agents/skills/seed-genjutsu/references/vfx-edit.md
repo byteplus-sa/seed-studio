@@ -70,7 +70,7 @@ Read only the mode-specific resources needed for the request. Reference paths
 are relative to this references directory unless a link says otherwise.
 
 - [Legacy Source And Change](legacy-source-and-change.md) — 1. Asset preparation (always first); 2. Subject definitions; 3. Prompt and task type; 4. Locks; 5. Change; 6. New world.
-- [Integration And Timing](integration-and-timing.md) — 7. Lighting (embedded); 8. Space (layered); 9. Timing (if applicable); 10. Audio (diegetic only); 11. Quality and constraints.
+- [Integration And Timing](integration-and-timing.md) — 7. Lighting (embedded); 8. Space (layered); 9. Timing (if applicable); 10. Audio preservation; 11. Quality and constraints.
 - [Legacy Vfx Levels](legacy-vfx-levels.md) — The three VFX levels.
 - [Fidelity And Continuity](fidelity-and-continuity.md) — Resolution: model and operation first; Photoreal creature / element integration; Duration discipline; Integrating with project elements; Chaining VFX shots.
 - [Compact Legacy](compact-legacy.md) — Alternative: compact format; Structure patterns (quick reference); Seedance 2.0 input limits (reference).
@@ -141,7 +141,7 @@ Space: [foreground, midground, background depth]
 
 Timing: [when the change triggers, how it progresses — if applicable]
 
-Audio: [diegetic sound that physically exists in the new world]
+Audio: [unchanged source sound and any explicitly requested sound changes]
 
 Quality and constraints:
 Quality: photoreal, 4K, [look/grade]
@@ -194,8 +194,9 @@ do not impose legacy headings or 4K parameters on that branch.
       synced to dialogue)
 - [ ] **Lip-sync window checked** — quoted line fits the surviving dialogue
       window (if lip-sync is the payoff)
-- [ ] **`Audio:`** — every sound has a physical source; `SFX [and source
-      dialogue] only` declared
+- [ ] **`Audio:`** — native or supplied sound stays unchanged unless a change
+      is explicitly authorized; sound controls and preservation independently
+      verified for the exact operation, not assumed from a visual edit
 - [ ] **`Quality and constraints:`** — visible face detail,
       source locks, and quality criteria included
 - [ ] **Supported resolution** — validated for the selected model and operation;

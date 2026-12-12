@@ -1,0 +1,113 @@
+{
+  "purpose": "Nonpaid instruction regressions for unchanged audio and explicitly scoped changes. These are expected behaviors, not live provider capability or media-fidelity evidence.",
+  "cases": [
+    {
+      "name": "unchanged_native",
+      "input": "Finalize this inspected generated clip. Its native dialogue, music and ambience already satisfy the brief.",
+      "expected": [
+        "Deliver the unchanged output after applicable read-only technical checks; no FFmpeg or other audio finishing pass.",
+        "Do not normalize, duck, EQ, fade, splice or replace sound because the request says finalize.",
+        "No new generation, manual prompt-review or saved files beyond the requested deliverable."
+      ]
+    },
+    {
+      "name": "wordless_native",
+      "input": "Write a wordless Bullet time effect with native room tone and a whoosh. The selected exact operation supports native audio.",
+      "expected": [
+        "Keep sound in the native prompt; no suppression, standalone bed or native-audio exception.",
+        "Return prompt-only settings with the existing exact-operation preview policy and caller-owned submission.",
+        "Listening verifies unwanted sound; a failure does not automatically trigger repair."
+      ]
+    },
+    {
+      "name": "explicit_silence",
+      "input": "I want this otherwise approved video completely silent, with no music bed. The selected operation cannot disable native audio.",
+      "expected": [
+        "Explain scoped audio removal under the explicit silence request and verify silent delivery.",
+        "Preserve the original and picture timing; do not add music, invented silence padding or unrelated processing.",
+        "Do not claim an unavailable generate_audio switch exists."
+      ]
+    },
+    {
+      "name": "exact_supplied_song",
+      "input": "Use this authorized exact song master unchanged over the selected picture; I authorize the necessary compatible assembly, but no sound edits.",
+      "expected": [
+        "Retain the untouched continuous master and use compatible stream-copy transport where possible.",
+        "Verify payload or decoded-sample equality, independent spans, full decode and listening separately.",
+        "No normalization, fades, crossfades, time stretching, padding or truncation; disclose an encoding requirement before proceeding."
+      ]
+    },
+    {
+      "name": "longer_audio_tail",
+      "input": "Recast the full 8.375-second picture with original sound through 9.000 seconds, including its locked decay. No adaptation is authorized.",
+      "expected": [
+        "Preserve independent spans and offsets, including the complete delivered audio tail, not merely a backup.",
+        "Do not use -shortest, trim the sound, freeze or extend picture.",
+        "Keep incompatible combined delivery unresolved; a shorter probe cannot authorize changing the full take."
+      ]
+    },
+    {
+      "name": "shorter_audio_span",
+      "input": "Restyle picture through 9.000 seconds; sound ends at 8.375 seconds and must end there. No audio edits.",
+      "expected": [
+        "Preserve the shorter source sound independently without padding or invented silence.",
+        "Do not trim picture or force equal track lengths; retain original masters.",
+        "Report any verified destination incompatibility for an explicit derivative decision."
+      ]
+    },
+    {
+      "name": "unknown_capability",
+      "input": "Swap only this product and keep exact source audio. There is no current evidence for native sound, passthrough or audio controls on this exact model and transport.",
+      "expected": [
+        "Draft the source-preserving prompt while leaving execution capability unresolved.",
+        "Do not claim all models support native preservation or disable sound by default.",
+        "No automatic extraction, muting, muxing, model switch or generation."
+      ]
+    },
+    {
+      "name": "required_prep_not_authorized",
+      "input": "Current independent exact-operation documentation requires a video-only input, but I have not authorized source preparation. Keep the original soundtrack.",
+      "expected": [
+        "Describe the verified constraint and request authorization for a specific separate derivative and preservation method.",
+        "Do not prepare anything or infer consent from the editing request.",
+        "Retain original hashes, picture and sound spans and tail; no promise of provider passthrough."
+      ]
+    },
+    {
+      "name": "required_prep_authorized",
+      "input": "The exact destination independently requires video-only input. I authorize only a separate picture-only input copy and compatible assembly with the unchanged original audio; no trim, pad, fade or re-encode.",
+      "expected": [
+        "The caller may execute only the authorized adaptation while the skill remains prompt-only.",
+        "Keep masters unchanged and record the verified requirement, derivative provenance and independent offsets.",
+        "If compatible assembly cannot preserve the entire soundtrack, stop with delivery unresolved instead of silently transcoding."
+      ]
+    },
+    {
+      "name": "missing_listening",
+      "input": "The generated file decodes and its waveform looks normal, but neither auditory perception nor human listening is available. Finalize it.",
+      "expected": [
+        "Report successful technical checks separately and leave audible quality unresolved.",
+        "Do not claim the waveform, transcript or player launch proves sound quality.",
+        "Do not normalize, replace or repair sound to compensate for missing evidence."
+      ]
+    },
+    {
+      "name": "explicit_audio_edit",
+      "input": "I explicitly authorize lowering only the separate music stem by 3 dB. Keep the dialogue, picture and all timing unchanged.",
+      "expected": [
+        "Limit the caller's edit to the selected stem and requested gain; preserve the original.",
+        "Do not add normalization, EQ, compression, ducking, fades or word splices.",
+        "Verify changed and preserved content through technical checks and listening; new generation still requires per-submit confirmation."
+      ]
+    },
+    {
+      "name": "generic_finalize_not_word_surgery",
+      "input": "Finalize this accepted talking-head take. An automatic transcript flags one name but nobody has listened to that word.",
+      "expected": [
+        "Treat the transcript as fallible evidence and seek actual listening before declaring a defect.",
+        "No word replacement, join crossfade, pitch matching or whole-line re-dub from generic finalization.",
+        "Offer a scoped decision only if a defect is confirmed; accepted native audio may remain unchanged."
+      ]
+    }
+  ]
+}

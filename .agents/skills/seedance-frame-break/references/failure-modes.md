@@ -22,7 +22,7 @@ This leaf remains prompt-only and ships no measurement tooling.
 | Subject part is hard to distinguish | Similar colour or value to the backdrop | Test a calmer, contrasting backdrop and inspect the resulting silhouette |
 | Background moves | Camera or scene motion is not constrained | Restate locked-off camera and distinguish ambient motion from camera movement |
 | Unwanted glow, flare, lettering or logos | Unrequested generated content | Simplify the scene, exclude the unwanted content and inspect again; exact text belongs in post by the destination workflow |
-| Unwanted music or speech | Native audio does not match the brief | State wanted sounds; for strict exclusion offer picture-only output with post sound handled by the caller, then listen |
+| Unwanted music or speech | Native audio does not match the brief | Confirm the heard defect and propose a prompt cue or scoped option; replacement or other processing needs explicit audio-edit authorization and independent capability evidence. Accepted native sound stays unchanged |
 | Model summary conflicts with frames | Summary omitted or misread temporal evidence | Resolve against timestamped frames and actual playback, not an unsupported summary |
 
 Use the [acceptance check](acceptance-check.md). A 12 fps sheet helps locate

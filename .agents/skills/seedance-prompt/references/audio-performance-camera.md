@@ -77,11 +77,14 @@ the route below before relying on it.
 Resolve sound ownership from the brief before choosing `generate_audio`.
 Wordless does not mean picture-only. Native audio can add unwanted speech,
 chants or music; negative wording is not a guarantee.
+Satisfactory native audio stays unchanged without a finishing pass. Finalization
+alone does not authorize processing or a separate bed. An exact-source lock
+requires independent evidence for preservation, not just native generation.
 
 | Sound ownership | Route |
 | --- | --- |
 | Requested native dialogue, lip-sync, diegetic action or ambience, including wordless scenes | Native audio (`generate_audio: true` where supported); specify wanted voices/effects, synchronization and exclusions |
-| Exact supplied master or controlled post soundtrack | Preserve the master unchanged; use picture-only generation where supported and place the approved master/bed in post |
+| Exact supplied master or explicitly selected post soundtrack | Preserve the master unchanged; if separate assembly is necessary, disclose and scope it. Picture-only generation is an option where supported, not a universal preparation requirement |
 | Purposeful silence | Disable native audio where supported; otherwise propose authorized removal in post and verify silence; do not add a bed |
 | Ownership unspecified or contradictory | Ask a focused question; keep the route unresolved rather than infer it from absent dialogue |
 
@@ -97,7 +100,7 @@ Describe critical native contact sounds in `<>`, for example
 require playback and listening in the destination workflow. If unwanted audio
 remains, reject it or propose an authorized repair, not automatic muting of
 requested native sound. A post bed is not automatically frame-synced; place
-critical hits in assembly. Re-check a promoted final rather than assume its
+critical hits only within authorized assembly scope. Re-check a promoted final rather than assume its
 soundtrack matches the draft. Exact masters must not be regenerated.
 
 ## Emotional direction

@@ -1,6 +1,6 @@
 ---
 name: seedream-character-outfit
-description: Write a Seedream image-to-image prompt that changes the outfit on an approved three-panel character sheet while keeping face, hair, build, layout, background and lighting identical. Always-worn accessories such as glasses, hats, jewelry and shoes are part of the outfit. Use for a new look, costume or wardrobe for an existing character, from a text description or garment photos. Not for handheld props, scene-only wearables, new identities, or face, hair or body changes. Prompt-only; never edits or submits.
+description: Write Seedream wardrobe edits for an approved character sheet, including always-worn accessories. Keep identity, hair, build and layout. Exclude scene-only props and new characters.
 ---
 
 # Seedream Character Outfit

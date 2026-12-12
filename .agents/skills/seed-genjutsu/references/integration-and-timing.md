@@ -6,7 +6,7 @@ The [entrypoint](../SKILL.md) owns scope and caller boundaries.
 - [7. Lighting (embedded)](#7-lighting-embedded)
 - [8. Space (layered)](#8-space-layered)
 - [9. Timing (if applicable)](#9-timing-if-applicable)
-- [10. Audio (diegetic only)](#10-audio-diegetic-only)
+- [10. Audio preservation](#10-audio-preservation)
 - [11. Quality and constraints](#11-quality-and-constraints)
 
 ## 7. Lighting (embedded)
@@ -108,8 +108,8 @@ it **two ways at once** so it lands even if Seedance's internal timing drifts:
 a semantic cue and a numeric cue.
 
 - **Semantic:** `At the line "<exact words>," the camera <snaps into a hard
-  crash zoom | begins a smooth, steady push-in>…` Requires `SFX and source
-  dialogue only` in the audio section so the talk track survives.
+  crash zoom | begins a smooth, steady push-in>…` Keep source dialogue and
+  other locked sound unchanged; this cue does not prove preservation support.
 - **Numeric:** `At about <T> seconds… the camera…` Derive `T` from the source
   audio — measure the timecode of the spoken line and convert.
 - **Crash zoom** = fast hard punch-in; **smooth push-in** = slow steady glide,
@@ -142,32 +142,35 @@ motion running.
 When the payoff is the subject's mouth matching a specific line, quote it
 **verbatim** and anchor it twice: once inside the change or action
 ("…lips matching the source exactly, saying clearly: '<line>'…") and once in
-the audio section. Require `SFX and source dialogue only` so the talk track
-survives, and add "lips matching the source exactly" to the `Locks:` section.
+the audio section. Keep source sound unchanged and add "lips matching the source
+exactly" to the `Locks:` section; do not discard a locked score or narration.
 Then check the line against the surviving dialogue window (see **Duration
 discipline**) — a line that runs ~6s cannot sit in a 5s tail. If it doesn't fit,
 resolve the runtime before delivering; do not ship a prompt that cannot lip-sync.
 
-## 10. Audio (diegetic only)
+## 10. Audio preservation
 
-Seedance 2.0 generates native audio with video. In VFX, **only diegetic sound**
-— sound that physically exists in the new world — should be requested. Do not
-request non-diegetic music or narration unless the source clip already contains
-it and must be preserved.
+Keep native or supplied audio unchanged by default. A visual edit or finalization
+alone does not authorize sound changes or require a finishing pass. Verify native
+generation and exact-source preservation independently for the selected operation.
+Do not suppress music, score or narration solely because the request is VFX.
+Only explicitly authorized audio edits may change named layers.
+
+Example for an explicitly requested ambience/effect addition:
 
 ```text
 Audio: Jungle ambience — distant waterfall, dripping moisture, insect chirps,
 soft undergrowth crunching under Man@Video 1's boots. The creature emits a
 faint chittering sound when it emerges. Wet footsteps preserved from source.
-SFX and source dialogue only.
+Keep all other source sound unchanged.
 ```
 
-Diegetic audio rules:
-- Every sound must have a **physical source** in the new world.
-- Preserve source-clip diegetic sounds that still make sense (footsteps on a
-  surface, breath, wind if the new world has wind).
-- Do not request background music, score, or voiceover unless it is part of the
-  source footage and must be locked.
+Sound rules:
+- Describe a physical source for requested diegetic effects.
+- Retain all locked layers, offsets and independent tails, not just dialogue.
+- Report capability gaps or heard defects without automatic extraction, muting,
+  muxing or replacement. Required preparation needs independent evidence and
+  explicit authorization for a separate copy.
 
 ## 11. Quality and constraints
 

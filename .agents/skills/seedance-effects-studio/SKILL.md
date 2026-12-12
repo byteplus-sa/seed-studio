@@ -1,12 +1,6 @@
 ---
 name: seedance-effects-studio
-description: >-
-  Write Seedance 2.5 prompts for 45 named visual effects, including street
-  colossus, incline, clones, melting, world morphing, eyes in, bullet time,
-  earth zoom and smash and grab. Match a photo, product or source clip to a
-  recipe and deliver its prompt, reference roles, parameters, post needs and
-  observed limitations. Use for a named effect or an effects menu. Prompt
-  composition only; never generates, submits or loads sibling skills.
+description: Write Seedance 2.5 prompts for 45 named effects, including melting, bullet time, clones and earth zoom. Use for an effect menu or a photo, product or clip recipe. Prompt-only.
 ---
 
 # Seedance Effects Studio

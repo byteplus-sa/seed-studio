@@ -26,15 +26,15 @@ prompt, no code blocks. A short label above each prompt (e.g. `Hook_2 · Variant
 **Compact specs line:**
 
 ```text
-Photoreal. <aspect, default 16:9>. <duration — match the source clip>s. <look / grade>. NON-IP — generic <creature/design>, not based on any brand or character. <SFX only | SFX and source dialogue only>.
+Photoreal. <aspect, default 16:9>. <duration — match the source clip>s. <look / grade>. NON-IP — generic <creature/design>, not based on any brand or character. <unchanged source sound and any explicitly requested sound changes>.
 ```
 
 - Match the source runtime by default. Extend only when a payoff needs room,
   and say why.
 - NON-IP guardrail belongs in the specs line whenever a creature, armor,
   vehicle, or character design is added.
-- `SFX only` for added effects; `SFX and source dialogue only` when the source
-  talk track must survive.
+- Keep native or supplied sound unchanged. Add effects, music or narration only
+  within explicit scope; do not discard locked layers or require audio finishing.
 
 **Compact skeleton:**
 
@@ -42,19 +42,19 @@ Photoreal. <aspect, default 16:9>. <duration — match the source clip>s. <look 
 @source: ...
 @creature: ...            (only if a texture reference is used)
 
-Photoreal. 16:9. <N>s. <look/grade>. NON-IP — generic <X>. SFX [and source dialogue] only.
+Photoreal. 16:9. <N>s. <look/grade>. NON-IP — generic <X>. Keep source sound unchanged.
 
 <Continuous shot, same framing as source. Preserved performance. The transformation, with physics and plate interaction. Any timed camera move with semantic + numeric anchor. Lock-down clause: face and identity unchanged; everything else identical to the source.>
 
-SFX [and source dialogue] only: <specific, ordered sounds>.
+Audio: <unchanged source sound and any explicitly requested sound changes>.
 ```
 
 ## Structure patterns (quick reference)
 
-- **Add-element:** `@source (preserve all, add effect)` → `specs + NON-IP + SFX only` → `continuous shot, preserved performance, effect igniting/creeping with plate interaction, subject unfazed` → `lock-down clause` → `SFX`.
+- **Add-element:** `@source (preserve all, add effect)` → `specs + NON-IP + sound locks` → `continuous shot, preserved performance, effect igniting/creeping with plate interaction, subject unfazed` → `lock-down clause` → `requested sound`.
 - **Environment-swap:** `@source (preserve subject + vehicle + rig + motion, replace world)` → `specs + grade for the new world` → `continuous shot from the same rig, new world streaming past with parallax, relight to match or relight-all` → `lock-down` → `SFX`.
-- **Creature-on-landmark with timed zoom:** `@source` + `@creature (texture ref)` → `specs + NON-IP + SFX and source dialogue only` → `continuous locked shot, giant photoreal creature integrated on the landmark, subject delivering to camera` → `at ~T / on the line "…", smooth push-in keeping the landmark in frame, creature turns to camera` → `lock-down` → `SFX and dialogue`.
-- **Prepended reveal intro (transform + outward move + preserved performance):** `@source (preserve subject + performance + lip-sync + framing, add element on landmark, prepend a telephoto intro)` + `@creature (texture ref)` → `specs + NON-IP + SFX and source dialogue only` → `open tight/telephoto on the added element in isolation for the intro beat, hard or smooth zoom-out at ~T landing on a 100% match of the source composition, then the preserved take plays with exact lip-sync to the quoted line while the added element continues behind` → `budget check (intro + remaining = total)` → `lock-down` → `SFX and dialogue`.
+- **Creature-on-landmark with timed zoom:** `@source` + `@creature (texture ref)` → `specs + NON-IP + sound locks` → `continuous locked shot, giant photoreal creature integrated on the landmark, subject delivering to camera` → `at ~T / on the line "…", smooth push-in keeping the landmark in frame, creature turns to camera` → `lock-down` → `requested sound`.
+- **Prepended reveal intro (transform + outward move + preserved performance):** `@source (preserve subject + performance + lip-sync + framing, add element on landmark, prepend a telephoto intro)` + `@creature (texture ref)` → `specs + NON-IP + sound locks` → `open tight/telephoto on the added element in isolation for the intro beat, hard or smooth zoom-out at ~T landing on a 100% match of the source composition, then the preserved take plays with exact lip-sync to the quoted line while the added element continues behind` → `budget check (intro + remaining = total)` → `lock-down` → `requested sound`.
 
 ## Seedance 2.0 input limits (reference)
 
