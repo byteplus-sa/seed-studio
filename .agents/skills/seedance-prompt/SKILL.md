@@ -111,6 +111,12 @@ an exact source/master, mixed ownership or purposeful silence. Wordless does
 not mean post-only. Separate lip-sync audio is opt-in. Do not add music or mute
 requested contacts because speech is absent.
 
+Satisfactory native audio stays unchanged. Finalization alone does not authorize
+audio editing, a finishing pass or a separate bed. Exact-source locks and
+explicit silence or audio edits follow
+[Audio-video alignment](../../contracts/audio-video-alignment.md); report
+capability gaps and heard defects without automatic repair.
+
 Preserve approved dialogue verbatim, identify each speaker and use the requested
 language, register and delivery. Include relevant listener behavior without
 forcing a reaction or emotion change. Guide bracket conventions may help when

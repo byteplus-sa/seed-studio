@@ -1,6 +1,6 @@
 ---
 name: seed-audio-commercial
-description: Compose dramatic, story-driven audio commercial prompts for BytePlus Seed Audio 1.0. Writes full-soundscape T2A prompts (dialogue + music + SFX + ambience in one pass) with a five-act story arc, multi-character voice profiles, and commercial SFX/music patterns. Invoke when the user asks for an audio commercial, radio spot, brand audio ad, dramatic story ad, voice-over commercial, or any multi-character narrative audio spot using Seed Audio. Prompt-composition only — the user pastes the prompt into the destination UI.
+description: Write Seed Audio 1.0 prompts for radio spots, voice-over ads and narrative audio commercials. Use for brand stories, multi-character casting, music, SFX and tagline timing.
 ---
 
 # Seed Audio Commercial

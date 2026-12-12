@@ -74,7 +74,11 @@ Examples of distinct diagnoses:
 
 ## One-word repair boundary
 
-For an otherwise accepted take, name the exact target word and its existing
+A heard defect or generic finalization request does not authorize splicing.
+Offer a prompt cue or retake proposal without executing it; submission needs
+its own confirmation. A localized edit requires explicit audio-edit authorization.
+
+For such an authorized edit to an otherwise accepted take, name the exact target word and its existing
 start/end times. Preserve adjacent words, speaker identity, accent/register,
 pauses, sentence timing and picture. Give one external pronunciation cue based
 on an approved reading; do not respell the locked spoken text. Respelling can

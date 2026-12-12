@@ -83,8 +83,11 @@ class PolicyIntegrationTests(unittest.TestCase):
         self.assertIn("explicit yes", " ".join(generation["expected"]))
 
     def test_no_conflict_markers(self):
-        for path in [ROOT / "AGENTS.md", ROOT / "README.md",
-                     *ROOT.glob(".agents/**/*.md"), *ROOT.glob(".agents/**/*.json")]:
+        paths = [ROOT / "AGENTS.md", ROOT / "README.md"]
+        for directory in (".agents/skills", ".agents/contracts"):
+            for pattern in ("*.md", "*.json"):
+                paths.extend((ROOT / directory).rglob(pattern))
+        for path in paths:
             self.assertIsNone(re.search(r"(?m)^(<<<<<<<|=======|>>>>>>>)",
                                         path.read_text()), str(path))
 

@@ -7,6 +7,11 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 
 
+def shared_files(pattern):
+    for directory in (".agents/skills", ".agents/contracts"):
+        yield from (ROOT / directory).rglob(pattern)
+
+
 def read(relative_path):
     return " ".join((ROOT / relative_path).read_text().split())
 
@@ -89,8 +94,8 @@ class GenerationPolicyTests(unittest.TestCase):
             r"\b(?:authorize media spend|authorization to generate media or spend credits)\b",
         )
         paths = [ROOT / "AGENTS.md", ROOT / "README.md"]
-        paths.extend((ROOT / ".agents").rglob("*.md"))
-        paths.extend((ROOT / ".agents").rglob("*.json"))
+        paths.extend(shared_files("*.md"))
+        paths.extend(shared_files("*.json"))
         for path in paths:
             text = " ".join(path.read_text().split())
             for pattern in patterns:
@@ -165,7 +170,7 @@ class GenerationPolicyTests(unittest.TestCase):
                                     for item in case["expected"]))
 
     def test_all_json_and_skill_evaluation_ids_are_valid(self):
-        for path in sorted((ROOT / ".agents").rglob("*.json")):
+        for path in sorted(shared_files("*.json")):
             with self.subTest(path=str(path.relative_to(ROOT))):
                 data = json.loads(path.read_text())
                 if path.name != "evals.json":

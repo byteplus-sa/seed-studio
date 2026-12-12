@@ -50,7 +50,8 @@ Keep <identity, motion, timing, camera, lighting> from @Video 1 unchanged.
 ```
 
 Carry the VFX discipline over: name the change with a timestamp when localized,
-embed lighting in the new world, keep audio diegetic, add face protection, and
+embed lighting in the new world, keep audio unchanged unless explicitly edited,
+add face protection, and
 ground the preserved subject (no cut-out edge, no halo).
 
 ### Standard edit guardrails (field-tested)
@@ -82,6 +83,9 @@ water running down the face; fabric darkens and clings; rain beads`) or wet→dr
 visible state change is the acceptance test for the edit.
 
 ### Language swap / audio edit (re-lip-sync)
+
+Use only for explicitly requested audio edits, with exact-operation support
+verified independently. A visual edit or finalization does not select this route.
 
 Change only the spoken language and the lip movement, keeping the character,
 environment, framing, lighting, and timing identical. Field-tested template:

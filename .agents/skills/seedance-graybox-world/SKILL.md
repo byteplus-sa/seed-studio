@@ -1,14 +1,6 @@
 ---
 name: seedance-graybox-world
-description: >-
-  Write Seedance 2.5 structured edit prompts for Blender-rendered source videos —
-  viewport/OpenGL playblasts, graybox and previz renders, solid-shading previews,
-  and finished Eevee/Cycles renders. Change appearance — materials, textures,
-  lighting, environment, atmosphere, style — while preserving the Blender-authored
-  geometry, motion, camera path, timing, and cuts exactly. Use when the user
-  supplies a Blender video (or its frames) and wants it finished, restyled,
-  relit, or re-surfaced. Not for new text-to-video shots (seedance-prompt)
-  or general non-Blender footage edits (the seed-genjutsu vfx-edit mode).
+description: Write Seedance 2.5 edits to finish, relight or resurface Blender playblasts, graybox or rendered video. Preserve authored geometry, motion, camera, cuts and timing. Exclude new shots and general footage.
 ---
 
 # Seedance Graybox World

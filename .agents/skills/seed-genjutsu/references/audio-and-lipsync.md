@@ -36,6 +36,8 @@ audio edit. No separate soundtrack is required when native sound satisfies it.
 
 Voice rules:
 
+- Verify voice consent before cloning or reusing a speaker's identity. A
+  source recording alone does not establish permission.
 - Separate lip-sync audio is opt-in; bind `@Audio` only for a selected,
   supported role. When the user asks for it, follow the
   [audio-video alignment contract](../../../contracts/audio-video-alignment.md):

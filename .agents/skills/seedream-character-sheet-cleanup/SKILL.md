@@ -1,6 +1,6 @@
 ---
 name: seedream-character-sheet-cleanup
-description: Write a Seedream image-edit prompt that removes the head from the full-body panels of a character sheet so only the close-up panel keeps a readable face. Invoke when a Seedance-bound sheet violates the requested single-face reference policy, or when the user requests this cleanup; inspect before writing. Prompt-only; never edits or submits.
+description: Write a Seedream edit prompt for a single readable face on a character sheet. Inspect the sheet first. Use for requested cleanup or a violated single-face constraint, separate from identity design.
 ---
 
 # Seedream Character Sheet Cleanup

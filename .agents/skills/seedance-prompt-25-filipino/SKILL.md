@@ -1,6 +1,6 @@
 ---
 name: seedance-prompt-25-filipino
-description: Write Seedance dialogue direction when Filipino, Tagalog, Taglish, or Filipino-accent support is explicitly requested. Preserve approved words, speaker identity, meaning, language, register, code-switching and subtitle choices; ask about material gaps. Keep accent notes separate from spoken words and pronunciation hypotheses subject to listening review. Native audio is the default; separate lip-sync audio is opt-in. This prompt-only leaf does not submit generation tasks.
+description: Write Seedance dialogue direction for explicitly requested Filipino, Tagalog, Taglish or Filipino accents. Preserve approved words, language and register. Prompt-only, separate from story development.
 ---
 
 # Seedance Prompt 2.5 — Filipino/Tagalog Partner
@@ -58,8 +58,10 @@ Filipino accent, keep every approved word English and put the accent direction
 outside the dialogue braces. Preserve any explicitly requested Tagalog or
 Taglish register; do not impose an English-dominant rewrite.
 
-For one verified mispronounced word, scope the repair to that word and its
-existing time window. Preserve the surrounding words, voice, register, pauses,
+A verified mispronounced word does not authorize word-level audio surgery.
+Offer a prompt cue or retake proposal first; a new submit still needs confirmation.
+Only with explicit audio-edit authorization, scope a localized repair to the
+selected word and its existing time window. Preserve the surrounding words, voice, register, pauses,
 line timing and picture. A prompt cannot guarantee a localized edit: the caller
 must confirm destination support, and inspect neighboring words and the join.
 Do not expand the repair to a whole-line re-dub without an explicit choice.

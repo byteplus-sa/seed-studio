@@ -1,15 +1,6 @@
 ---
 name: prompt-review
-description: >-
-  Manual review (/prompt-review) of BytePlus Seedance, Seedream, and Seed Audio
-  prompts inline, with explicit model, operation, change
-  contract, and request hash. Return rule findings and complete or incomplete
-  status, findings-only by default. Repair only on a separate explicit request.
-  Use for video, VFX, Filipino dialogue,
-  image/character/location/prop/UI/card/storyboard prompts, music, SFX, or ambience.
-  Runs only when the user invokes /prompt-review. Exclude
-  manifest-only edits, generated-media review, and frozen snapshots unless
-  re-review is explicitly requested.
+description: Manual /prompt-review only. Review Seedance, Seedream or Seed Audio prompts against the selected model, operation and request hash. Report findings by default. Exclude automatic review and media inspection.
 disable-model-invocation: true
 ---
 
@@ -43,8 +34,7 @@ Only when the user invokes `/prompt-review`. Never run it merely after writing
 a prompt, on a strict-mode setting, or as a step of another workflow.
 
 Do not trigger for:
-- Generated-media viewing (this workspace delivers prompts only; outputs are
-  reviewed in the destination workflow).
+- Generated-media viewing, which the caller handles separately.
 - Manifest or scene definition edits (those are production metadata, not prompts).
 - Prompts that have already been frozen as prompt snapshots unless the user explicitly
   asks to re-review a frozen snapshot.
@@ -167,7 +157,7 @@ and never modify inputs. Missing input text remains incomplete, not permission
 to create or overwrite a snapshot.
 
 For Seedance prompts, run the [quick pre-check](references/author-self-check.md)
-before dispatching the sub-agent. It covers ten recurring findings, such as
+before inline or explicitly delegated review. It covers ten recurring findings, such as
 descriptor drift, raw/baked state, camera end times, shot density, trim points,
 and audio brackets, and usually saves a re-review round.
 
@@ -330,78 +320,17 @@ tool/mode, and exact screen text remains an output-QA requirement.
 
 ## Element completeness review
 
-In addition to checking prompt quality, the sub-agent **must** review the
-complete set of prompts for a scene or project against the **Element
-identification checklist** in AGENTS.md. This is a separate pass from the
-per-prompt quality review — it checks whether the plan or prompt set is
-*missing* elements that should exist, not whether existing prompts are
-well-written.
-
-### How to run the element completeness pass
-
-When the sub-agent receives a set of prompts for review, it also receives:
-
-1. The beat structure / scene description for each shot.
-2. The full Elements table from the project's `project.md` or plan (if
-   available).
-
-The sub-agent walks every beat of every scene/shot and checks whether every
-required visible element has a corresponding reference. Incidental objects
-do not automatically require a sheet, and generated native sound does not
-require a separate library asset. Canonical inputs may be unresolved during
-draft breakdown; dependent production submission requires their evidence:
-
-| Check | What to look for |
-|---|---|
-| On-camera characters | Do recurring or identity-critical on-camera characters have approved canonical references, while incidental people use approved descriptors? For screen-only callers, lock the visible call UI and describe moving callers/dialogue in text; do not attach character sheets as static screen content. |
-| Locations / settings | Do recurring or geography-critical spaces have approved canonical location references? Incidental settings may use scene-level direction or keyframes; a distinct transitional or screen-only setting alone does not require a location sheet. |
-| Props (held/operated) | Do branded, recurring, story-critical objects and scene-variant wearables have an approved `prop_` reference? Incidental objects may remain text-only; always-worn outfit items stay in the character sheet. Is independently relevant packaging accounted for? |
-| Screen / UI surfaces | Does every phone screen, laptop screen, tablet, monitor, signage, or text-heavy surface that shows specific content have a `screen_` reference? |
-| Brand / title cards | Does every ad/scene that needs a brand end card, lower third, or logo plate have a `card_` image defined? |
-| Audio assets | Does every explicitly separate or reusable audio asset have a defined source? Native full-soundscape generation does not require separate sound-bed assets. |
-| Costume variants | If a character wears a different outfit in different scenes, is the variant noted or generated as a separate prop sheet? |
-
-### Reporting element findings
-
-The sub-agent reports element completeness findings in a separate section:
-
-```text
-### Element Completeness Review
-
-#### Missing elements
-1. [CRITICAL] <Element description> — appears in <ad/scene> beat <timestamp>
-   but a required canonical reference is missing; fidelity cannot be verified.
-   Suggested action: Generate a <char_/loc_/prop_/screen_/card_> reference.
-
-2. [MAJOR] <Element description> — referenced in <ad/scene> but not in the
-   Elements table. May need a dedicated sheet.
-
-#### Element coverage
-- Characters: <count> defined, <count> referenced, <list any gaps>
-- Locations: <count> defined, <count> referenced, <list any gaps>
-- Props: <count> defined, <count> referenced, <list any gaps>
-- Screen UIs: <count> defined, <count> referenced, <list any gaps>
-- Title cards: <count> defined, <count> referenced, <list any gaps>
-- Audio assets: <count> defined, <count> referenced, <list any gaps>
-```
-
-### Severity for element findings
-
-- **CRITICAL:** A required identity/product/text reference is absent from a
-  production request, preventing its fidelity requirements from being checked.
-  Resolve the required input before dependent submission.
-- **MAJOR:** An explicitly required production input is insufficiently defined
-  to check its requested quality or continuity. Incidental people/settings and
-  native sound do not become missing-reference findings solely from visibility.
-- **MINOR:** An element could enhance the production but isn't strictly
-  required (e.g. ambient SFX library for a quiet scene).
+For a scene or project set, follow the [element completeness pass](references/element-completeness.md)
+against [element identification](../../contracts/element-identification.md).
+Record missing required references separately from prompt quality. Keep
+incidental objects and native sound within the brief's actual requirements.
 
 ## Reference file
 
 The consolidated review checklists for all prompt types live in:
 `references/review-checklists.md`
 
-Load the relevant section(s) when constructing the sub-agent prompt. The reference is
+Load the relevant section(s) for inline or explicitly delegated review. The reference is
 organized by prompt type with a table of contents at the top for quick navigation.
 
 ## Compose with other skills
@@ -409,6 +338,6 @@ organized by prompt type with a table of contents at the top for quick navigatio
 - After a prompt passes, return its snapshot path (if one exists), request hash,
   reference bindings and review result to the user; generated-media review
   happens in the destination workflow.
-- For end-to-end production coordination, say so: it is out of scope in this workspace.
+- Return any separately authorized execution to the caller under the generation transport contract.
 - This skill is user-invoked only and stands alone; it does
   not call generation tools itself.

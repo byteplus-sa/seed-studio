@@ -114,8 +114,8 @@ As [triggering action], [sound source] produces a [acoustic character] "[optiona
 ### Sonic motifs and voice treatment
 
 A scene can give a power, an ordeal or a possession its own sound. These are
-craft heuristics, not verified model controls; listen to the result, and build
-a layer in post when the model merges or drops it.
+craft heuristics, not verified model controls; listen to the result, and propose
+a scoped repair when the model merges or drops it. Do not process it automatically.
 
 | Motif | Use when | Prompt shape |
 | --- | --- | --- |
@@ -133,16 +133,19 @@ silence (room tone, a breath).
 
 A layered or multi-voice line is still one speaker for lip-sync. Keep the
 exact words identical across the layers, and when lip-sync audio is opt-in,
-deliver the lead voice clean and add the chorus layer in post.
+describe the lead and chorus ownership; adding a separate chorus in post needs
+explicit authorization.
 
 ### Ambience or score bed for a video clip
 
-Use a standalone bed when the requested clip needs only ambience or score, or
-when native video audio contains unwanted speech, chants, cheering or music.
-Exclusion wording may fail; regenerating the video solely to repair audio can
-change an approved picture.
+Use a standalone bed only when the user explicitly requests or approves separate
+audio. Wordless ambience or score can stay native and unchanged when supported;
+neither absent dialogue nor finalization requires a post bed. If native sound
+contains unwanted speech, chants, cheering or music, report the heard defect and
+obtain a scoped decision. Regenerating video can change an approved picture.
 
-1. Preserve the approved picture and replace its soundtrack in post. For a new
+1. For an explicitly authorized replacement, preserve the approved picture.
+   For a new
    post-only audio plan, picture-only generation is an option only when the
    selected destination supports disabling native audio; otherwise mute or
    replace its soundtrack during assembly. Do not infer support from a prompt.
@@ -152,11 +155,12 @@ change an approved picture.
 3. Describe the intended contents positively, layer by layer. A closing limit
    such as `Only wind, surf and distant gulls; no voices and no music.` is a
    prompting hypothesis, so verify the generated output by listening.
-4. Hand off the bed for loudness adjustment to the project target and placement
-   under the preserved picture. No particular editing application is required.
+4. Hand off the unchanged bed for the authorized placement under the preserved
+   picture. Loudness adjustment, fades and other processing need explicit scope;
+   no particular editing application or finishing pass is required.
 5. State that a generated bed is **not frame-synced**. Place a door slam,
-   footfall or other sound tied to a visible action as a separate effect when
-   exact synchronization matters, or explicitly accept loose sync.
+   footfall or other sound tied to a visible action as a separate effect only
+   within an explicitly approved synchronization edit, or agree on loose sync.
 
 **Hypothetical prompt example; no result evidence is bundled:**
 

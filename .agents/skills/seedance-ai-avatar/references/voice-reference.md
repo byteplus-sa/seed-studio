@@ -10,7 +10,12 @@ only source is a video with music, a second speaker or heavy room noise, ask the
 user for an isolated voice track, from a voice-separation step they run or a
 cleaner recording. Do not substitute a different voice.
 
-## Cut the clip
+## Select the clip
+
+Use an existing compatible reference unchanged. A shorter excerpt or format
+adaptation is conditional on independently verified exact-operation requirements
+and explicit authorization for that separate copy. This is input preparation,
+not a requirement to process any generated video's audio.
 
 Find natural pauses:
 
@@ -18,21 +23,13 @@ Find natural pauses:
 ffmpeg -i voice-source.wav -af silencedetect=n=-40dB:d=0.25 -f null - 2>&1 | grep silence_
 ```
 
-Choose `START_S` and `DURATION_S` from the inspected recording's pause
-boundaries. Set `FADE_START_S` to the excerpt duration minus the chosen
-`FADE_DURATION_S`, without fading a spoken word. These are measured inputs,
-not fixed timestamps from another recording. Set a new `OUTPUT_AUDIO` path.
-Cut at a pause, mono 48 kHz, normalised; keep the source untouched:
-
-```bash
-ffmpeg -n -i voice-source.wav -ss "${START_S:?}" -t "${DURATION_S:?}" -ac 1 -ar 48000 \
-  -af "loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=out:st=${FADE_START_S:?}:d=${FADE_DURATION_S:?}" \
-  "${OUTPUT_AUDIO:?}"
-```
-
-Also keep a ~15s alternate (`refs/ref_voice-timbre-long.wav`) for a retake if
-resemblance is weak. Verify the cut with `ffprobe` (duration, one audio stream,
-48 kHz).
+For an authorized excerpt, choose boundaries from inspected natural pauses,
+record its exact offsets and retain the source untouched. Prefer compatible
+stream copy and disclose any required encoding. Do not normalize, fade, downmix
+or resample automatically; each change needs a verified need and explicit scope.
+An alternate reference is optional, not an automatic second derivative.
+Verify duration, streams and format with `ffprobe`, then listen to confirm words
+and natural boundaries. Do not assume every operation requires mono 48 kHz.
 
 ## Binding
 

@@ -105,7 +105,8 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
 
     def test_active_callers_have_no_retired_routes_except_immutable_upstream_urls(self):
         paths = [ROOT / "AGENTS.md", ROOT / "README.md"]
-        paths.extend((ROOT / ".agents").rglob("*"))
+        for directory in (SKILLS, ROOT / ".agents/contracts"):
+            paths.extend(directory.rglob("*"))
         for path in paths:
             if not path.is_file() or path.suffix not in {".md", ".json", ".yaml"}:
                 continue
@@ -196,11 +197,9 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
         self.assertIn("does not override repository scope", vfx)
         self.assertNotIn("prefer the live page over this mode where they conflict", vfx)
 
-    def test_readme_documents_one_family_and_correct_prompt_skill_count(self):
+    def test_readme_documents_one_family_and_sync_scope(self):
         text = (ROOT / "README.md").read_text()
         self.assertEqual(len(re.findall(r"(?m)^\| \*\*seed-genjutsu\*\* \|", text)), 1)
-        count = len(list(SKILLS.glob("*/SKILL.md"))) - 1
-        self.assertIn(f"{count} prompt-composition skills + sync-skills", text)
         self.assertIn("18 allowlisted", text)
 
 

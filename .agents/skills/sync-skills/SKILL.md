@@ -56,7 +56,8 @@ sync:
 - `seedance-shot-design` and `seedance-effects-studio` — local prompt-only
   adaptations; upstream stage gates, mandatory reviews and production tooling
   must not be restored by a mirror.
-- `sync-skills` — this maintenance skill is local.
+- Keep `setup`, its local preferences helper and `sync-skills` outside the
+  allowlist. Never copy or inspect private settings under `.agents/local/`.
 - `seedream-handcrafted-3d` — local prompt-only adaptation with chat delivery,
   destination-UI settings and no bundled generation evidence.
 - `seedream-character-outfit` and `seedance-ai-avatar` — prompt-only local
@@ -109,12 +110,25 @@ No dirty-source override bypasses destination or ownership protection.
 Preserve custom pacing, brief-led motion design, and the edit boundary for
 an explicitly requested audio change when comparing shared skill files.
 
+### Audio-preservation overlay
+
+Before copying affected bundles, use selective manual comparison of shared-path
+skills, references and evals to preserve the local audio-preservation overlay.
+Satisfactory native audio remains unchanged; finalization alone does not authorize
+editing or a mandatory FFmpeg pass. Do not restore mute/extract/mux requirements,
+post-bed defaults, native suppression or automatic word surgery. Keep explicit
+silence, exact-song/source-tail preservation, scoped audio edits, independent
+capability checks and read-only diagnostics. Preserve local contracts and manual
+review rules; no production catalog or runtime adapter belongs in this workspace.
+Dirty-destination and destination-only ownership guards remain in force; do not
+overwrite an overlay and rely on restoring it afterward.
+
 Prompt review is manual and isolated in both depth modes. Strict adds validity
 detail and candidate inspection, not pipeline invocation. Creative approval
 authority never replaces per-submit generation opt-in. After a sync, restore:
 
 - `prompt-review`: `disable-model-invocation: true` in `SKILL.md` and the
-  "Manual review (/prompt-review)" description and user-invoked trigger.
+  manual-only `/prompt-review` trigger in the description.
   Also remove upstream's `scripts/` folder and its references: this workspace
   ships no code in skills.
 - `seedream-prompt`, `seed-audio-prompt`: the "Submission boundary" paragraph must not mention a

@@ -59,7 +59,9 @@ such as a lav mic off it. Suggest 3 seeds, compared next to the real headshot,
 and let the user pick. Record `selected_variant` in `character.md`.
 
 ### 3. Voice clip (when requested)
-Cut an 8–15s clean clip of the presenter's own voice at a natural pause. See
+Select a compatible clean clip of the presenter's own voice unchanged. An
+8-15s excerpt is a suggestion, not a mandatory processing pass. Prepare a
+separate derivative only for a verified requirement with explicit authorization. See
 [voice reference](references/voice-reference.md).
 
 ### 4. Talking-head prompt
@@ -114,7 +116,7 @@ revising.
 | `PrivacyInformation` on submit | Report the provider error. Do not alter or swap inputs to get past it. |
 | Sheet panels leak in (grey bg, full-body pose) | "Use only face, hairstyle, skin tone, build and outfit; do not use the grey background, panel layout or standing pose" |
 | Mic or accessory missing | Name it in both scene and subject text and QA it. It cannot come from the sheet. |
-| Words from the voice clip spoken | Strengthen the timbre-only binding and keep the clip ≤15s |
-| Voice resemblance weak | Retake with the 15s alternate clip |
+| Words from the voice clip spoken | Strengthen the timbre-only binding and check the selected operation’s reference limits |
+| Voice resemblance weak | If a retake is authorized, consider an approved alternate excerpt |
 | Last words clipped or rushed | Reassess speech onset, word budget and final tail; split the exact script or shorten only with authorization. |
 | Gesture on the wrong hand | Name anatomy plus frame side, such as "left hand, frame-right" for a front-facing, unmirrored presenter. |

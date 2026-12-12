@@ -31,7 +31,7 @@
       "files": [],
       "assertions": [
         "Requests about a second of trailing silence and checks that the last word is complete.",
-        "Does not guarantee exact generated timing; proposes measured trimming or padding when needed.",
+        "Does not guarantee exact generated timing; reports measured conflicts and asks for scoped authorization before trimming or padding.",
         "Checks the audio before treating the ASR result as a confirmed omission.",
         "Requires a native listener for accent and pronunciation rather than accepting an ASR claim."
       ]

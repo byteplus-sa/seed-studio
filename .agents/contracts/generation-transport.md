@@ -4,6 +4,12 @@ Load this contract only when the user explicitly asks to generate, submit, run,
 or render a prompt. Every other request stays prompt-only: deliver the
 block in chat.
 
+Apply [workspace preferences](workspace-preferences.md) first. Saved
+`prompt_only` keeps delivery in chat. Clarify a conflicting generic request.
+An explicit task-only agent override leaves the saved preference intact.
+Every submit still needs exact-package confirmation. Reconcile existing
+submissions in either mode.
+
 ## Modes
 
 | Mode | When | Result |
