@@ -14,6 +14,11 @@ description: >
 
 # Seedance Restoration
 
+**Model scope.** The Draft and promotion examples here apply only to regular
+Seedance 2.5. Keep other model pins. Verify edit support, source timing, audio
+and stage controls independently. Ordinary takes omit Draft controls, and
+their IDs cannot be promoted. Flag unsupported locks before execution.
+
 Write production-grade **Seedance 2.5 video-to-video restoration prompts** that
 clean aged, damaged, or archival footage. This is a generative re-render: the
 source clip is the sole editing master, and the prompt directs the model to
@@ -235,8 +240,7 @@ direction.
   every prompt that preserves people.
 - **Submission.** `omni_reference_task_type="edit"`, `resolution: "480p"` and
   boolean `draft: true` for each new Seedance 2.5 test. Inspect and select the
-  native draft before promotion by `draft_task_id` to the delivery resolution
-  (standard 2.5 has no 4K). Missing draft controls are a capability mismatch,
+  native draft before promotion by `draft_task_id` to a verified delivery resolution. Missing draft controls are a capability mismatch,
   not permission to substitute ordinary 480p. Choose audio controls only from
   verified support for the brief's sound intent; use `watermark: false`
   only when the tool supports the parameter. Duration auto-locks to the input —

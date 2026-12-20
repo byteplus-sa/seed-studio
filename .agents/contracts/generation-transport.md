@@ -87,16 +87,26 @@ depth or delivery resolution. Never substitute ordinary 480p for their native dr
 If the selected transport cannot expose it, resolve the capability mismatch or
 stay prompt-only; do not silently drop the flag.
 
+**Current 2.6 routes.** Regular `dreamina-seedance-2-6-261215` and Flash
+`dreamina-seedance-2-6-flash-261215` use ordinary generation only. Omit
+`draft` entirely, including false, and never use `draft_task_id`. Verify
+the exact operation, output and access on the chosen route. Flash needs
+project-specific access evidence beyond discovery. Keep explicit pins and
+the existing unpinned default. Future Draft and promotion support must each
+be verified separately.
+
 New exact model/operation bindings, including other 2.5 variants, use only a
 verified profile independently bound to provider, transport, tool schema revision
 and validity. New native operations use their evidenced native controls.
-Verified non-native operations use an ordinary preview at the evidenced
-resolution, even when 480p is also supported, clearly non-promotable. Do not
+Use a confirmed direct final without a preview only when verified policy
+permits. A required or requested ordinary preview uses the evidenced
+resolution, even when 480p is also supported. Label it non-promotable. Do not
 infer native Draft from a family substring or force unsupported 480p.
 Missing, malformed, expired, wrong-destination or unknown evidence leaves
 execution unresolved, not prompt-only creative writing.
 
-After the caller inspects and explicitly selects a successful native draft, prepare
+After the caller inspects and explicitly selects a successful native draft,
+verify promotion support and the provider deadline before preparing
 promotion using its `draft_task_id` and supported output settings. Require the
 exact selected task, unchanged reference hashes and creative inputs, matching
 valid model/operation/profile/transport and final inspection. Preserve historical
@@ -141,7 +151,7 @@ supported settings and final inspection.
 
 ## Native Draft ID retention
 
-**Save every returned Seedance 2.5 native Draft ID before polling, downloading,
+**Save every returned Seedance native Draft ID before polling, downloading,
 review or another submission; do not wait for success or selection.** This
 includes native 480p attempts returned with failure or moderation rejection.
 Apply this to future attempts only; do not backfill or rewrite historical jobs.

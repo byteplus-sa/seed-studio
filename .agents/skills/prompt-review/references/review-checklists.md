@@ -153,10 +153,11 @@ regardless of review depth or delivery target. Plain 480p is not native Draft.
 A missing required native control is a capability mismatch, not a fallback.
 New exact model/operation bindings, including other 2.5 variants, use only a
 verified profile independently bound to provider, transport, tool schema revision
-and validity. New native operations use evidenced native controls. Verified
-non-native operations use an ordinary preview at the evidenced resolution,
-even when 480p is also supported, clearly non-promotable; a final requires
-separately confirmed fresh generation. Do not infer Draft from a family substring.
+and validity. New native operations use evidenced native controls. For a
+confirmed direct final without a preview, check explicit policy support.
+An ordinary preview must be authorized, use the evidenced resolution even
+when 480p is also supported, and be labeled non-promotable. A fresh final
+needs separate confirmation. Do not infer Draft from a family substring.
 Missing, malformed, expired, wrong-destination or unknown evidence leaves
 execution unresolved, not prompt-only creative writing.
 Promotion by `draft_task_id` requires the exact selected successful native task,

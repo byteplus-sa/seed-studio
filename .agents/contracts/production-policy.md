@@ -97,6 +97,14 @@ authorization and record the exact delta.
 
 ## Generation and review defaults
 
+**Current 2.6 routes.** Regular `dreamina-seedance-2-6-261215` and Flash
+`dreamina-seedance-2-6-flash-261215` use ordinary generation only. Omit
+`draft` entirely, including false, and never use `draft_task_id`. Verify
+the exact operation, output and access on the chosen route. Flash needs
+project-specific access evidence beyond discovery. Keep explicit pins and
+the existing unpinned default. Future Draft and promotion support must each
+be verified separately.
+
 Previously covered exact standard Seedance 2.5 and access-confirmed Premium
 bindings start every new generation with explicit `resolution: "480p"` and
 boolean `draft: true`, including edits, extensions, probes and creative retries.
@@ -114,9 +122,10 @@ silently submitting non-draft 480p.
 New exact bindings, including 2.5 variants outside the previously covered set,
 use only a verified model/operation profile independently bound to provider,
 transport, tool schema revision and validity. New native operations use their
-evidenced native controls. Verified non-native operations use an ordinary preview
-at the evidenced resolution, even when 480p is also supported, clearly
-non-promotable; a final is a separately confirmed fresh generation. Do not
+evidenced native controls. Prepare a confirmed direct final without a preview
+only when verified policy permits. A required or requested ordinary preview
+uses the evidenced resolution, even when 480p is also supported. Label it
+non-promotable. A fresh final needs separate confirmation. Do not
 infer native Draft from a family substring or force unsupported 480p.
 Missing, malformed, expired, wrong-destination or unknown evidence leaves
 execution unresolved without blocking prompt-only creative writing.

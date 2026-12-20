@@ -3,6 +3,15 @@
 Focused reference for `seedance-prompt`. Read [the entrypoint](../SKILL.md) for
 mode selection and caller responsibilities.
 
+**Release check, 20 December 2026.** On ModelArk, regular Seedance 2.6
+(`dreamina-seedance-2-6-261215`) offers 720p, 1080p and 4K. For this release
+and Flash (`dreamina-seedance-2-6-flash-261215`), omit `draft` and
+`draft_task_id`. Neither has native Draft or promotion. Flash discovery is
+provisional. Verify its operation, limits and access independently. For later
+revisions check the [capability table](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6)
+and the active tool before using any new controls. Keep this check outside
+the creative prompt.
+
 - [Quick reference card](#quick-reference-card)
 - [Native draft first](#native-draft-first)
 - [Guide disclaimer](#guide-disclaimer)
@@ -191,11 +200,12 @@ resolve the capability mismatch before submission rather than dropping
 For a new exact model, including a 2.5 variant outside the previously covered set,
 use its verified operation profile only, independently bound to provider,
 transport, tool schema revision and validity. New native operations use their
-evidenced native controls. A verified non-native operation uses an ordinary
-preview at the evidenced resolution, even when 480p is also supported,
-clearly non-promotable, and a separately confirmed fresh generation for the final. Do not force
-480p or infer native Draft from a model-name substring. Unknown preview or
-promotion support blocks execution, not prompt-only creative writing.
+evidenced native controls. Prepare a confirmed direct final without a preview
+only when verified policy permits. A required or requested ordinary preview
+uses the evidenced resolution, even when 480p is also supported. It is paid
+and non-promotable. A fresh final needs separate confirmation. Do not force
+480p or infer native Draft from a model-name substring. Unknown required
+support blocks execution while prompt-only creative writing stays available.
 Missing, malformed, expired or wrong-destination evidence remains unresolved;
 do not invent parameters or silently drop `draft` to resolve a conflict.
 

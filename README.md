@@ -69,6 +69,14 @@ See [Review mode](.agents/contracts/review-mode.md).
 
 ## How it works
 
+**Current 2.6 routes.** Regular `dreamina-seedance-2-6-261215` and Flash
+`dreamina-seedance-2-6-flash-261215` use ordinary generation only. Omit
+`draft` entirely, including false, and never use `draft_task_id`. Verify
+the exact operation, output and access on the chosen route. Flash needs
+project-specific access evidence beyond discovery. Keep explicit pins and
+the existing unpinned default. Future Draft and promotion support must each
+be verified separately.
+
 Previously covered exact standard Seedance 2.5 and access-confirmed Premium
 bindings start every new generation in native draft mode:
 `resolution: "480p"` plus boolean `draft: true`, not plain 480p. The caller
@@ -76,9 +84,10 @@ inspects and selects the draft before a separately authorized promotion by
 `draft_task_id` to the delivery resolution. This includes edits, extensions
 and creative retries and does not make prompt review automatic. New models use
 their independently verified exact model/operation profile, provider, transport,
-tool revision and validity. Verified non-native operations use a supported
-ordinary preview labeled non-promotable; unknown controls block execution, not
-creative prompt writing. Model names do not establish Draft or 480p support.
+tool revision and validity. For ordinary generation, a confirmed
+direct final without a preview requires explicit policy support. Only plan
+an extra paid preview if required or requested. Label it non-promotable.
+Unknown controls leave execution unresolved. Model names do not establish Draft or 480p support.
 Promotion requires the selected successful native task, unchanged creative
 inputs/reference hashes and matching unexpired profile, followed by final inspection.
 
@@ -90,7 +99,7 @@ and the selected source Draft ID. See
 Prompt-only work remains chat-first and save-on-request.
 
 All Seedance prompts use `seedance-prompt` without changing the selected model.
-Its 2.5-based conventions retain useful 2.0 continuity and revision practices;
+Keep identity, timing, continuity and source edits in the creative brief.
 API controls require exact-model and destination evidence. Manual
 review resolves model/operation before genre/language and returns findings only;
 repairs need separate authorization. Source edits preserve fractional timing
@@ -121,7 +130,7 @@ flowchart LR
 | **brief-intake** | Shape intent-led briefs and treatments; preserve confirmed decisions. |
 | **prompt-review** | Manual user-invoked review of Seedance, Seedream and Seed Audio prompts; review sub-agents require a separate explicit request. |
 | **template-factory** | Prompt-only video adaptations with direct source reference by default or an explicit storyboard; ordered inputs and evidence-limited handoff, no uploads or generation. |
-| **seedance-prompt** | Consolidated 2.5-based composition, references, edits and extensions with useful 2.0 continuity and revision practices; flexible shot staging and sound ownership, selected models and source locks preserved, no execution. |
+| **seedance-prompt** | Seedance prompt composition, ordered references, source-preserving edits and extensions for any selected model. Keep source locks and verify execution settings separately. |
 | **seed-genjutsu** | Source-video prompt composition in object-swap, motion-recast, restyle and vfx-edit modes; default-on Seedream 5.5 still handoffs for character swaps, restyle and motion transfer, with distinct binding orders and explicit off. Source locks, role refs, contacts, style recipes and scoped effects. Chat-first, save-on-request, manual review only; no uploads, generation or task lifecycle. |
 | **seedance-prompt-25-filipino** | Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio. |
 | **filipino-micro-drama** | Opt-in Filipino-market micro-drama stories and episode briefs with genre formulas and cultural context, preserving approved words and requested language, register, code-switching and subtitle choices. Story material only. |
@@ -129,7 +138,7 @@ flowchart LR
 | **seedance-acting-console** | Encode supplied performance intent as concise Seedance cues without repeating scene analysis. |
 | **seedance-fight-choreography** | Plan requested fictional screen fights with stable actors, prop ownership and readable exchanges; no generation or real-world instruction. |
 | **seedance-animation-styles** | Write Seedance animation prompts for claymation, needle felt, wood puppets, toy miniatures, rubber hose, painterly 2D, cubist ink, stylized 3D, silicone creatures, and wax crayon. |
-| **seedance-frame-break** | Write Seedance 2.5 frame-break pop-out prompts: two fixed black bars with the subject's limbs drawn over them, four timed break-out stages, product-hero variant, failure repairs, and a user-run acceptance check. |
+| **seedance-frame-break** | Write Seedance frame-break pop-out prompts: two fixed black bars with the subject's limbs drawn over them, four timed break-out stages, product-hero variant, failure repairs, and a user-run acceptance check. |
 | **seedance-shot-design** | Plan requested shot coverage, camera moves, lens intent and motivated lighting; preserve fixed formats and confirmed axes. |
 | **seedance-effects-studio** | Compose a selected visual effect from a 45-entry recipe menu, with reference roles, parameters, post needs and evidence limits. |
 | **seedance-camera-presets** | Turn a named camera move (dolly, pan, orbit, crane, tracking, handheld, FPV, aerial, bullet time, dolly zoom, whip pan, one-take, static) into a drop-in Camera block. |
@@ -152,7 +161,7 @@ flowchart LR
 | **seed-audio-15-prompt** | Repository-managed, prompt-only optimization for explicitly selected Seed Audio 1.5 speech, soundscapes, visual-script conversion and stem separation; no API execution. |
 | **seed-tts-3** | Author explicitly selected Seed TTS 3 speech with sentence-level tags, pronunciation guidance, multilingual passages and stable dialogue turns; no API calls or audio generation. |
 | **seed-audio-commercial** | Compose dramatic, story-driven audio commercial prompts with a five-act arc, multi-character voice profiles, and commercial SFX/music patterns. |
-| **seedance-ai-avatar** | Prepare a presenter avatar and write lip-synced Seedance 2.5 talking-head prompts using a portrait or character sheet, a timbre-only voice clip, 1:1 and 9:16 templates, and take QA. |
+| **seedance-ai-avatar** | Prepare a presenter avatar and write lip-synced Seedance talking-head prompts using a portrait or character sheet, a timbre-only voice clip, 1:1 and 9:16 templates, and take QA. |
 | **omnihuman-prompt-20** | Write OmniHuman 2.0 lip-sync prompts for one image plus one driving audio track: speaking state, camera end states, ordered gestures, group-shot speaker choice, long-audio segmentation, input checks and symptom fixes. |
 | **ugc-ad-modes** | Write hooks, scripts and Seedance prompts for nine ad modes using supplied product facts, audience objections, supported claims and accurate CTAs. |
 | **ugc-motion-presets** | Turn a named UGC motion preset (Atomic, Outfit Switch, Eating Zoom, Yacht, ...) into a canonical Seedance prompt block with reference bindings, duration, and constraint flags. |

@@ -223,7 +223,7 @@ class SeedancePromptConsolidationTests(unittest.TestCase):
         text = (ROOT / "README.md").read_text()
         rows = re.findall(r"(?m)^\| \*\*seedance-prompt\*\* \| (.+) \|$", text)
         self.assertEqual(len(rows), 1)
-        for concept in ("2.5-based", "composition", "references", "edits", "extensions"):
+        for concept in ("composition", "references", "edits", "extensions"):
             self.assertIn(concept, rows[0])
         count = len(list(SKILLS.glob("*/SKILL.md"))) - 1
         self.assertIn(f"{count} prompt-composition skills + sync-skills", text)
@@ -231,7 +231,7 @@ class SeedancePromptConsolidationTests(unittest.TestCase):
     def test_ui_metadata_and_eval_accept_source_edits_without_execution(self):
         text = (SKILLS / "seedance-prompt/agents/openai.yaml").read_text()
         self.assertIn('display_name: "Seedance Prompt"', text)
-        for concept in ("2.5-based", "composition", "references", "edits",
+        for concept in ("composition", "references", "edits",
                         "extensions", "$seedance-prompt", "selected exact model"):
             self.assertIn(concept, text)
         self.assertNotRegex(text, RETIRED_REFERENCE)

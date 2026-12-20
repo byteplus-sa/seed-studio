@@ -1,7 +1,7 @@
 ---
 name: seedance-effects-studio
 description: >-
-  Write Seedance 2.5 prompts for 45 named visual effects, including street
+  Write Seedance prompts for 45 named visual effects, including street
   colossus, incline, clones, melting, world morphing, eyes in, bullet time,
   earth zoom and smash and grab. Match a photo, product or source clip to a
   recipe and deliver its prompt, reference roles, parameters, post needs and
@@ -173,15 +173,19 @@ mismatch, not permission to drop `draft` or substitute ordinary 480p.
 Other exact bindings use a verified operation profile independently bound to
 provider, transport, tool schema revision and validity. Native preview uses
 evidenced native controls; promotion support is a separate check. Do not inherit
-480p or boolean Draft. A verified non-native operation uses the evidenced ordinary
-preview, for example ordinary 720p even when 480p is also supported, clearly
-non-promotable. Never infer support from a family substring.
+480p or boolean Draft. When verified policy allows delivery without a preview
+and the caller has confirmed a direct final, prepare only that take. Omit
+Draft controls on ordinary requests. For a required or requested preview,
+use its evidenced settings, for example ordinary 720p even when 480p is also
+supported. Such a preview is paid and non-promotable. Never infer support
+from a family substring.
 
 Native promotion requires the exact selected successful native task, unchanged
 creative inputs and reference hashes, matching valid model/operation/profile/transport,
 supported promotion controls such as `draft_task_id`, and final inspection.
 Failed, unselected or mismatched tasks cannot be promoted. Ordinary task IDs
-cannot be promoted; an inspected, selected successful ordinary preview precedes a
+cannot be promoted. If policy requires a preview, an inspected, selected
+successful ordinary preview precedes a
 separately confirmed fresh final with unchanged creative inputs, supported output
 settings and its own final inspection.
 Missing, malformed, expired, wrong-destination or unknown evidence leaves

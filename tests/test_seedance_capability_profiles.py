@@ -191,6 +191,16 @@ class SeedanceCapabilityProfilesTests(unittest.TestCase):
                 self.assertNotIn("use an ordinary 480p", text)
                 self.assertNotIn("non-promotable 480p test", text)
 
+    def test_ordinary_direct_delivery_never_implies_an_extra_paid_preview(self):
+        surfaces = self.policy_surfaces()
+        surfaces.update({path: self.text(path) for path in PREVIEW_OWNERS})
+        for path, text in surfaces.items():
+            with self.subTest(path=path):
+                self.assertIn("direct final", text)
+                self.assertRegex(text, r"without a preview|skip(?:ping)? (?:the )?preview")
+                self.assertRegex(text, r"confirm|authoriz")
+                self.assertIn("policy", text)
+
     def test_studio_01_invalid_evidence_never_authorizes_execution_or_promotion(self):
         for path, text in self.policy_surfaces().items():
             with self.subTest(path=path):

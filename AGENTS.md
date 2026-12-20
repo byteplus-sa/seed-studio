@@ -234,6 +234,14 @@ assets or context only when explicitly selected for the current task.
   or generation. Review sub-agents require a separate explicit request.
 - Freeze the exact prompt text before handoff. A generation submit must match
   the prompt the user saw byte for byte.
+- **Current 2.6 routes.** Regular `dreamina-seedance-2-6-261215` and Flash
+  `dreamina-seedance-2-6-flash-261215` use ordinary generation only. Omit
+  `draft` entirely, including false, and never use `draft_task_id`. Verify
+  the exact operation, output and access on the chosen route. Flash needs
+  project-specific access evidence beyond discovery. Keep explicit pins and
+  the existing unpinned default. Future Draft and promotion support must each
+  be verified separately.
+
 - Previously covered exact standard Seedance 2.5 and access-confirmed Premium
   bindings start every new generation in native draft mode with explicit
   `resolution: "480p"` and boolean `draft: true`, including edits, extensions,
@@ -245,9 +253,10 @@ assets or context only when explicitly selected for the current task.
   New models use only a verified exact model/operation profile, independently
   bound to provider, transport, tool schema revision and validity. Verified
   new native operations use their evidenced native controls, not inherited
-  480p settings. Verified non-native operations use an ordinary preview at the
-  evidenced resolution, even when 480p is also supported, clearly non-promotable;
-  the final is a separately confirmed fresh generation. This includes new exact
+  480p settings. Prepare a confirmed direct final without a preview only
+  when verified policy permits. For a required or requested ordinary preview,
+  use its evidenced resolution, even when 480p is also supported. It is paid
+  and non-promotable. A fresh final needs separate confirmation. This includes new exact
   2.5 bindings outside the previously covered set. Missing, malformed, expired,
   wrong-destination or unknown evidence leaves execution unresolved, not
   prompt-only writing. Do not infer native Draft from a family substring or

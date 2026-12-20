@@ -1,7 +1,7 @@
 ---
 name: seedance-graybox-world
 description: >-
-  Write Seedance 2.5 structured edit prompts for Blender-rendered source videos —
+  Write Seedance structured edit prompts for Blender-rendered source videos —
   viewport/OpenGL playblasts, graybox and previz renders, solid-shading previews,
   and finished Eevee/Cycles renders. Change appearance — materials, textures,
   lighting, environment, atmosphere, style — while preserving the Blender-authored
@@ -12,6 +12,9 @@ description: >-
 ---
 
 # Seedance Graybox World
+
+Keep the selected model and source timing. The structured edit examples
+describe 2.5. Verify reference roles and edit controls for each operation.
 
 Edit Blender-rendered videos with Seedance 2.5 structured video editing: the
 Blender clip is `@Video 1`, the prompt changes how it looks, and everything

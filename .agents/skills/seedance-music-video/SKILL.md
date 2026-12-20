@@ -405,8 +405,8 @@ remain valid. Re-check mouth timing for any lip-synced performance.
 Plan each section at its natural duration within the selected model/operation's
 evidenced limits, not a family-wide 4–30s assumption.
 One song section, one primary event, one visible end state per generation.
-Chain approved sections via `return_last_frame` / `first_frame` with a shared
-reference bundle and assemble in post. Reserve a 30s single-pass or native
+When supported, chain approved sections via `return_last_frame` / `first_frame`
+with shared references and assemble in post. Reserve a single pass or native
 extension for a genuine continuous take (one unbroken performance) where
 seamless motion across section boundaries matters more than per-scene iteration.
 

@@ -33,10 +33,11 @@ personally overrides automatic selection for that choice.
   new generation, regardless of review mode or delivery target. New exact
   model/operation bindings, including other 2.5 variants, use only a verified
   profile independently bound to provider, transport, tool schema revision and
-  validity. New native operations use evidenced native controls; verified
-  non-native operations use an ordinary preview at the evidenced resolution,
-  even when 480p is also supported, clearly non-promotable. A final then needs
-  separately confirmed fresh generation, not `draft_task_id`.
+  validity. New native operations use evidenced native controls. A confirmed
+  direct final without a preview requires explicit policy support. For an
+  ordinary preview, use the evidenced resolution, even when 480p is also
+  supported. It is paid and non-promotable. A fresh final needs separate
+  confirmation. Neither review mode authorizes extra takes.
   Missing, malformed, expired, wrong-destination or unknown evidence leaves
   execution unresolved, not prompt-only creative writing. Do not infer Draft
   from a family substring. Promotion requires the exact selected successful

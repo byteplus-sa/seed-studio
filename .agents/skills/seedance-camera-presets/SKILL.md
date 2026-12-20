@@ -162,7 +162,7 @@ reference; this section only words it. Name each subject and its screen side
 as frame-left or frame-right to disambiguate position from anatomy, and keep
 the foreground subject of an
 over-the-shoulder or over-the-hip shot soft and unfeatured. These are
-prompt-authoring heuristics, not verified model controls: check a 480p draft
+prompt-authoring heuristics, not verified model controls: check an authorized preview
 before relying on one.
 
 | Framing | Template |

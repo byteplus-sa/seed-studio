@@ -1,7 +1,7 @@
 ---
 name: seedance-frame-break
 description: >-
-  Write Seedance 2.5 prompts for the frame-break pop-out effect (3D billboard
+  Write Seedance prompts for the frame-break pop-out effect (3D billboard
   look): two solid black bars at the top and bottom of a 16:9 frame with the
   subject's nearest limbs or clothing drawn in front of the bars in full
   colour, so the subject bursts toward the viewer. Covers the three-layer
