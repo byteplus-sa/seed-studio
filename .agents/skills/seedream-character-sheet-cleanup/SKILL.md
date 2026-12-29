@@ -101,8 +101,8 @@ of its two forms:
   UI has no coordinate input.
 
 For a caller-owned MCP submission, put the source sheet first in `images` and supply
-structured `bbox={x1,y1,x2,y2}` integers on the 0-999 scale. Remove raw tags
-from the templates below; the adapter adds markup, so never duplicate it.
+structured `bbox={x1,y1,x2,y2}` integers on the 0-999 scale. In this handoff,
+remove raw tags from the prompt; the adapter adds markup, so never duplicate it.
 The guide's natural-language `bbox=[xmin,ymin,xmax,ymax]` layout boxes use
 0-1000 separately; a valid endpoint 1000 maps to 999 only at the structured
 adapter boundary. Unknown support remains unresolved, not a silent model switch.
@@ -112,7 +112,14 @@ Do not box the entire panel unless absolutely necessary.
 
 ## Prompt Template
 
-Default edit block (head removed, neck kept):
+Match the block to the destination handoff. Each block positions one region
+only; do not mix a raw tag with a structured box. Coordinates come from the
+actual image and annotation tool, never an assumed sheet layout.
+
+### Raw-tag UI (explicitly supported `<bbox>` markup)
+
+Use this block only when the selected UI explicitly accepts raw positioning
+tags. Default edit block (head removed, neck kept):
 
 ```text
 References:
@@ -131,7 +138,7 @@ that panel. Fill the space where the head was with the studio background.
 
 Constraints:
 Keep the neck, shoulders, body, costume, pose, panel spacing, divider lines,
-studio background, and the close-up face panel unchanged.
+studio background, the back-view panel, and the close-up face panel unchanged.
 ```
 
 Stronger variant: use it when the user also wants the neck removed, or when the
@@ -154,10 +161,46 @@ the head and neck were with the studio background.
 
 Constraints:
 Keep the shoulders, body, costume, pose, panel spacing, divider lines, studio
-background, and the close-up face panel unchanged.
+background, the back-view panel, and the close-up face panel unchanged.
 ```
 
-Free-form marker variant: replace the `Editing mode` line with
+### Structured adapter (caller-owned MCP submission)
+
+Put the source sheet first in `images` and supply the verified head box
+separately as structured `bbox={x1,y1,x2,y2}` integers on the 0-999 scale. Do
+not add a `<bbox>` tag to the prompt: the adapter adds markup, so never
+duplicate it. The prompt below carries no raw region tag.
+
+```text
+References:
+@Image 1: character sheet to edit
+
+Task:
+Image Editing
+
+Editing mode:
+Deletion, positioned at the verified head box supplied for @Image 1
+
+Edit instructions:
+In the selected head region of @Image 1, remove the entire head from the
+full-body front-view panel so the figure is headless. There must be no head, no
+face, no hair and no headwear in that panel. Fill the space where the head was
+with the studio background.
+
+Constraints:
+Keep the neck, shoulders, body, costume, pose, panel spacing, divider lines,
+studio background, the back-view panel, and the close-up face panel unchanged.
+```
+
+For the stronger neck-removed variant, keep this same structured handoff:
+supply the head-and-neck box separately, and replace the edit instruction with
+the head-and-neck deletion wording.
+
+### Unsupported-positioning fallback (free-form marker)
+
+Use this when the destination UI has no coordinate input. The user draws a
+colored frame around the head on the source sheet and the prompt names that
+frame; no coordinate tag is involved. Replace the `Editing mode` line with
 `Deletion, positioned with the red frame drawn on @Image 1`, and start the edit
 instruction with `In the red frame on @Image 1, remove ...`.
 
@@ -172,8 +215,8 @@ instruction with `In the red frame on @Image 1, remove ...`.
 
 For the standard three-panel 16:9 sheet (for example 2048×1152), the front
 full-body panel is the middle third and the head sits at the top of that panel.
-The `<bbox>454 22 549 204</bbox>` in the templates is a starting estimate on a
-0–999 normalized scale. It covers the head and neck with margin and stays clear
+The `<bbox>454 22 549 204</bbox>` in the raw-tag template is a starting estimate
+on a 0–999 normalized scale. It covers the head and neck with margin and stays clear
 of the panel divider lines. Treat it as a placeholder: tell the user to replace
 it with coordinates from their annotation tool and widen it if a face remains
 in the center panel. Substitute the real values before handoff.
@@ -220,9 +263,9 @@ instruction to edit every sheet: the requested reference policy decides.
 - Before: the left full-body panel still shows a readable front face, while the
   right close-up panel also shows the face. This creates two competing face
   anchors.
-- After: the left full-body panel keeps the body, costume, and headwear, but the
-  readable face is removed, so the right close-up panel is the only face anchor
-  left on the sheet.
+- After: the left full-body panel keeps the body, costume and pose, while the
+  head, hair and headwear are removed, so the right close-up panel is the only
+  readable face anchor left on the sheet.
 
 ### Before
 
