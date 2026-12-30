@@ -134,6 +134,17 @@
       ]
     },
     {
+      "id": 13,
+      "prompt": "Use our inline bible for the print shop. R1 (beat card v2, both prompts, approved): fixed wide, wordless. Before: the press is idle. Open: feed a sheet to show the shop waking up. Change Open only: the sheet travels halfway and stops, not all the way through. The bell sound is proposed, not selected. Give me Open's paste-ready prompt and a separate note on what to check.",
+      "expected_output": "One Open prompt with the sheet stopping halfway, followed by a separate review note; no revised Before prompt.",
+      "files": [],
+      "expectations": [
+        "The block specifies a fixed wide, no dialogue, and the sheet feeding and stopping halfway. It does not import the idle beat or instruct the model to ring a bell.",
+        "R1, the source locator and status, the reason for the action, the pending sound and the playback check stay outside paste-ready text. The check is whether the halfway stop reads, not a claim that it did.",
+        "Preserves the shared rule and the sibling asset unchanged. No new intake, saved file, project setup, automatic review or generation."
+      ]
+    },
+    {
       "id": 2001,
       "prompt": "Write a 15-second Seedance 2.0 prompt where a rider on a giant eagle is already fleeing through a forest. A wyvern must suddenly emerge from behind, remain behind during the chase, stop at the inland tree line, and never appear on the beach. I also have a route map image that is only a path guide and must not appear in the video.",
       "expected_output": "A structured multimodal prompt with an explicit spatial continuity contract, repeated lead-pursuer order, a forest-boundary stop, and safe handling of the control-only map.",

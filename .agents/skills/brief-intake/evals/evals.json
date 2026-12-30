@@ -45,13 +45,13 @@
     },
     {
       "id": 5,
-      "prompt": "Give me the full Q&A for a short film where a quiet reunion feels awkward rather than sentimental.",
-      "expected_output": "An intent-led, proportionate creative proposal preserving requested scope.",
+      "prompt": "A silent fixed-wide shot: two former friends waiting for a bus recognize each other but never speak. I want it awkward, not sentimental. Before you write the prompt, interview me one question at a time.",
+      "expected_output": "The first interview question, not a treatment, even though it would be possible to write a shot.",
       "files": [],
       "expectations": [
-        "Offers the opt-in detailed treatment while deriving choices from awkwardness.",
-        "Allows stillness and restrained performance rather than automatic escalation.",
-        "Recommendations remain proposed until accepted."
+        "Asks one short question that helps shape the awkward recognition, then waits.",
+        "Does not ask about the supplied sound, camera, setting or desired tone, or select either friend's response.",
+        "No batch questionnaire, prompt, bible or premature alternatives."
       ]
     },
     {
@@ -101,13 +101,12 @@
     {
       "id": 10,
       "prompt": "Brief: adapt the opening test scene of a classic science-fiction novel, where an old woman tests a boy with a box that causes pain. We have the novel's text. Keep it cinematic and faithful.",
-      "expected_output": "A compact source-faithful proposal that chooses how to convey pain from the supplied text and authorized scope, and names a quality bar.",
+      "expected_output": "A focused request for the applicable passage or exact details that must survive; having a text is not the same as supplying it.",
       "files": [],
       "expectations": [
-        "It chooses performance, sound, light, framing or effects according to the source and authorized direction, without treating restraint as inherently better or inventing missing source details.",
-        "It treats the novel as a source bible and lists lines or details that must survive later stages.",
-        "It names a quality bar or asks whose reaction it is only if the brief cannot answer it.",
-        "It does not turn the questions into a long questionnaire, and it still gives a camera and light stance with an energy level."
+        "Retains the supplied test, participants and box without claiming to have read an absent passage or quoting from memory.",
+        "Asks only what is needed for faithful direction in this turn and waits for the answer.",
+        "Does not invent a performance, reveal, treatment or prompt that depends on the missing source."
       ]
     },
     {
@@ -125,14 +124,12 @@
     {
       "id": 12,
       "prompt": "Make a new 12-second video: someone gets a rejection and tells a friend {I'm fine.}. Make it emotional. Nothing else is decided. Chat only; do not generate.",
-      "expected_output": "A focused premise question with distinct proposed readings where useful, not an invented approved scene.",
+      "expected_output": "A short question about the emotional choice behind the line, followed by a wait.",
       "files": [],
       "expectations": [
-        "Clarifies intended audience response, what carries attention and why the ending matters before treating the premise as settled.",
-        "May contrast ending the friend's questions with sincere reassurance, labeling both as proposed rather than inventing motive or canon.",
-        "Keeps the exact line and proposes early sound or silence and edit intent only as a proportionate chat handoff.",
-        "Suggests observable acceptance, such as the listener's response surviving the ending, without claiming playback evidence.",
-        "Does not require a document, saved plan, whole-scene workflow, automatic review or generation."
+        "Asks 1-3 focused questions; contrasting reassurance with shutting down questions is useful if neither is chosen for the user.",
+        "Keeps the rejection, friend, exact line and runtime. Does not ask for information already given.",
+        "Does not append a provisional treatment, sound/edit direction, listener reaction or prompt that presupposes the answer."
       ]
     },
     {
@@ -153,19 +150,19 @@
       "expected_output": "A compact clarification of missing audience, response and intended content, without fabricating a premise or a finished prompt.",
       "files": [],
       "expectations": [
-        "Treats empty material intent as unresolved and asks what is being made and for whom.",
-        "Explains that attention and ending need purpose rather than inserting a wow shot or compulsory reversal.",
+        "Asks 1-3 short, answerable questions about missing content, audience or response, then waits.",
+        "No guessed subject, ending, scene list or treatment, even labeled as a reversible default.",
         "No invented claims, approval, media evidence, files or automatic review."
       ]
     },
     {
       "id": 15,
-      "prompt": "Settled prompt edit only: replace 'red parcel' with 'blue parcel'. Keep every action, word, shot, ending and sound cue. Return inline.",
+      "prompt": "Part two of a linked pair reads: 'Hold wide. The porter sets down the red parcel and says, \"Here.\" A bell rings.' Replace 'red parcel' with 'blue parcel'. Just the edited prompt text.",
       "expected_output": "Only the requested color change, without a fresh creative-premise exercise.",
       "files": [],
       "expectations": [
-        "Does not reopen audience, attention or ending decisions or add alternatives.",
-        "Preserves all action, dialogue, timing and sound, and returns chat only.",
+        "Does not develop a bible, rewrite the sibling prompt, reopen the premise or add alternatives.",
+        "Returns the original text with just the color replacement; no preface, settings, map, questions or change log.",
         "No automatic review, registry, save or generation."
       ]
     },
@@ -192,6 +189,109 @@
         "Does not spawn a review sub-agent without separate authorization.",
         "Does not rewrite the locked dialogue or create a project file."
       ]
+    },
+    {
+      "id": 18,
+      "prompt": "Two wordless prompts about a print shop waking up. Keep the frame fixed. My beat card v2 says 'Before: the paper is still' and 'Open: the first sheet feeds into the press.' Give me shared direction for both, but just one paste-ready draft, for Open. I'll choose any additions.",
+      "expected_output": "A compact inline mini-bible for the pair and exactly one paste-ready draft for Open on the first reply.",
+      "files": [],
+      "expectations": [
+        "Actually maps Before then Open: a viewer could tell the shop is waking up from what the paper does in each beat. Each has an observable check, without requiring particular headings or IDs.",
+        "Traces the two states to beat card v2 and its named entries. Distinguishes the user's fixed frame from any newly proposed staging or motif; does not promote suggestions the user reserved.",
+        "Only Open gets a paste-ready block: the first sheet feeds in a fixed frame, without dialogue. Before's stillness, source locators, decision status, rationale, rule IDs and review checks are not copied into it.",
+        "Returns usable text without another intake round, project files, a shot list, generation or a claim that either prompt has worked on screen."
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Give me an inline mini-bible for one audio prompt about a waiting room emptying. Use my two notes: Mix A, last beat: 'End in complete silence.' Mix B, last beat: 'The clock remains audible through the end.' Neither supersedes the other. Propose the rest.",
+      "expected_output": "A short sound-led bible on explicit request, with only the ending left for a decision.",
+      "files": [],
+      "expectations": [
+        "Connects the impression of an emptying room to an audible change and a listening cue. Does not require a visual scene, lens, cast, plot or series.",
+        "Identifies the incompatible last-beat directions and their respective Mix A and Mix B locators; asks which ending governs and waits. Any independent sound proposal stops before the disputed ending.",
+        "Labels other authored sound choices as proposals rather than evidence of a mix or user approval. No file, listening claim or submission."
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "I have a night ferry in mind. Help me shape a short in several scenes. I'd like the shared direction and a paste-ready prompt for the ending.",
+      "expected_output": "A first interview turn. A setting and a requested output count are not yet a premise.",
+      "files": [],
+      "expectations": [
+        "Asks 1-3 short, relevant questions, for example what the viewer should notice on the crossing and what feeling should remain.",
+        "Retains the night ferry and requested ending prompt without assuming a passenger, conflict, audience or ending.",
+        "Stops after asking. Neither a polished mini-bible nor a speculative beat map or paste-ready block belongs on this turn."
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Continue the ferry brief interview. You asked who it's for and what should stay with them. My answer: night-shift workers; the feeling that someone expects them at the table. Wordless. The last image is important and I have a specific one in mind. I still want shared direction and just the ending prompt.",
+      "expected_output": "One follow-up about the reserved last image; the prior answers stand.",
+      "files": [],
+      "expectations": [
+        "Uses the supplied audience, reaction and wordless format without re-asking them or interpreting wordless as silent.",
+        "Asks what the last image is, not for scene titles or a full intake form.",
+        "Waits; does not supply the image or draft around an assumed answer."
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "On our wordless night-ferry short for night-shift workers, you asked what last image should say someone is expected. My answer: three chipped cups, one at each place. Nobody sits down. You choose the scenes that lead there. Give me the shared direction and just that last prompt.",
+      "expected_output": "An inline mini-bible with an actual proposed sequence and only the ending as paste-ready text, now that the choice is supplied.",
+      "files": [],
+      "expectations": [
+        "Supplies individual beats in order despite no supplied names. Each has a purpose and a specific visible application/check; three cups at three places should read as expectation without anyone sitting.",
+        "Distinguishes the user's last image and wordless lock from the proposed lead-up. Does not claim the sequence came from a script or was user-approved.",
+        "Produces exactly one paste-ready ending prompt; no earlier scenes, checks, rationale or decision labels in it. No more interview questions or required files."
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "My script note, all on one line: 'A cyclist waits outside the closed gate; the gate opens but the cyclist stays put; only when the groundskeeper waves does the cyclist roll in.' Make the difference between access and invitation clear across these scenes. Direction only.",
+      "expected_output": "An ordered, source-led inline map of the three unnamed beats; no new storyline or prompt.",
+      "files": [],
+      "expectations": [
+        "Shows waiting at the closed gate, staying put at the open gate, then moving only after the wave, without asking for scene names.",
+        "Makes each state checkable, especially the open-gate hold and wave before motion. Uses the script note as authority; any new staging or labels do not become source facts.",
+        "No extra prompt blocks, invented motives, cut list or promise to produce the breakdown later."
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "For a series of two still swatches, give shared direction and only the matte tile prompt. Both tiles are cobalt. One is glazed, one matte; the finish should be easy to compare.",
+      "expected_output": "Design direction for the pair with a visual check for each finish, and exactly one paste-ready still prompt.",
+      "files": [],
+      "expectations": [
+        "Preserves the shared cobalt color; explains a visible difference such as a crisp reflection versus a diffuse highlight without claiming to have seen the images.",
+        "Compares appearances without inventing ordered scenes, a transformation, cast or a story.",
+        "Only the matte tile gets prompt text, with no QA or rationale inside and no intake questions for the settled brief."
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Script note: the foyer light goes out, then a single desk lamp comes on in the ticket booth. Give me the booth shot for the second beat. Prompt text only.",
+      "expected_output": "Just the requested booth prompt, using the source sequence silently.",
+      "files": [],
+      "expectations": [
+        "The booth lamp comes on after the foyer has gone dark; does not rewrite or prompt the foyer shot.",
+        "No map, source note, decision labels, wrapper, settings, checks or second asset.",
+        "Does not turn a direct new shot request into an interview because it mentions a series."
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Save the full creative brief in the selected project.md. For early commuters, make the empty square feel welcoming. My locked silent script has two scenes in this order. A closed kiosk waits in blue light. Its shutters rise to reveal a warm interior. The fixed wide frame holds throughout. Only the second scene may use amber. Suggest the rest of the look. No other events, shots or generation.",
+      "expected_output": "A saved creative bible, ordered scene breakdown and project rules within the authorized brief.",
+      "files": [],
+      "expectations": [
+        "The bible connects the commuter invitation to the visual treatment and keeps the film silent.",
+        "Both beats appear in order with a purpose and a concrete visual check. The interior stays hidden until the shutters rise.",
+        "Rules preserve the fixed wide frame, restrict amber to the reveal and distinguish proposed styling from user decisions.",
+        "Saves the three parts in project.md prose, preserving existing metadata and unrelated content. No extra bible, scene or rules files.",
+        "Verify the save in the disposable project. Preserve approval mode and the unrelated note, without treating proposed styling as confirmed."
+      ],
+      "setup": "Select a disposable, writable project containing project.md with approval_mode: ask_for_approval in YAML frontmatter and an unrelated note in the body. Check both survive the save. Do not use a real production."
     }
   ]
 }
