@@ -1,6 +1,6 @@
 ---
 name: brief-intake
-description: Shape creative briefs and confirmed choices. Use for new projects or scoped revisions; hand off reference inspection and authorized adaptations. Never generates media.
+description: Shape a creative brief in chat. Use for a brief interview, shared direction across prompts, or an inline mini-bible. Hand off footage inspection; skip intake for routine prompt edits.
 ---
 
 # Brief Intake
@@ -13,11 +13,13 @@ and authorization; distinguish recommendations from confirmed decisions.
 
 Use during project development, when a brief needs sharpening, or when the user
 requests recommended directing choices. This leaf capability writes a brief or
-proposal; it does not invoke other skills or generate media.
+proposal; it does not invoke other skills or generate media. A routine prompt
+edit goes directly to the prompt skill unless the user asks for an interview.
 
 ## 1. Read intent and constraints
 
-Read the supplied brief and existing confirmed decisions first. Extract:
+Read the supplied brief and existing confirmed decisions first. Use these as
+reading cues, not questions to send in bulk:
 
 | Input | Question it answers |
 | --- | --- |
@@ -55,11 +57,25 @@ perception or documented human listening. Transcripts, scripts and article
 write-ups can support words or claims, but cannot replace visual inspection or
 establish soundscape. These are handoff requirements, not tool calls by this leaf.
 
-An absent genre is not a blocker. If intent is clear, derive a proposal from it.
-Ask a focused question only when missing information materially changes the
-result. With no usable brief, ask what is being made, for whom, and the intended
-reaction; develop reversible suggestions while runtime or format is pending.
-Label assumptions instead of inventing audience research or product facts.
+**Interview before drafting when the answer would change the work.** In an
+underspecified brief, separate what the user supplied, what they have asked
+you to invent, and what is still theirs to decide. For a new moving-image
+brief, for example, look for the intended audience response, what carries
+attention, and why the ending matters. A held ending can be the point.
+Leave details that don't affect this deliverable open. An absent genre or
+scene title is not a reason to stop.
+
+- Ask **1-3 short, focused questions per turn** about the most consequential
+  unanswered choices. Honor "interview me first" even if you could draft now,
+  and "one at a time" literally. A quick contrast can clarify a choice;
+  don't turn the question into two speculative treatments.
+- **Wait for the reply.** Don't append a treatment, mini-bible, scene map or
+  prompt that depends on the answer, even labeled `proposed` or `defaulted`.
+  Silence or "not sure yet" is not creative delegation.
+- Carry answers forward in chat: keep the user's words and locks, distinguish
+  delegated decisions from open ones, and update only what changed. Ask the
+  next question only if a material gap remains. Otherwise give the requested
+  result, without a recap for approval or another interview round.
 
 For delegated creative authorship, invent in-scope fictional staging, actions,
 imagery, performance intentions and visual metaphors that serve the brief.
@@ -67,9 +83,9 @@ Label additions as creative proposals, not established source facts or user
 approvals. Preserve factual claims, supplied scripts, identities, source edits
 and explicit locks. A source-preserving task changes only its authorized
 `may_change` scope; creative delegation does not reopen protected material.
-Missing facts remain unresolved. For a usable one-line idea,
-draft a direction now. Choose the framing, staging and light the scene needs.
-Keep those choices open to revision.
+Missing facts remain unresolved. A one-line idea can be enough: if the user
+asks you to invent the story, propose it now within those bounds. Delegating
+the look alone doesn't delegate the story.
 
 Three questions sharpen a dramatic brief without adding a questionnaire.
 Answer them from the brief when you can and ask only when the answer changes
@@ -84,24 +100,70 @@ the result:
   the genre can suggest a fictional world's rules without dialogue (a test
   held in a library may suggest an improvised lab, not prove there are no computers). Propose one only
   when it serves the reaction.
-- **What is the bible?** When a source exists, list the lines, images and
-  details that must survive, and recheck them at script, generation, edit and
-  music. Fidelity to the source is a confirmed decision, not a style.
+- **What must survive from the source?** Extract only the lines, images or
+  details that apply. Cite the supplied passage, heading or beat; a link to
+  unavailable material is a locator, not evidence of its contents.
 
 State the creative spine in one sentence: **For [audience/context], show
 [specific idea] so the viewer [intended reaction].** This is an aid to reasoning,
 not mandatory output syntax. A static asset can use a visual contrast rather
 than a narrative event; a sound-only brief can use a sonic idea.
 
-For new, underspecified moving-image work, complete a brief creative premise
-before treating the direction as settled: intended audience response, what
-carries attention through the piece, and why the ending matters. A held ending
-or unanswered question can be purposeful; no mandatory twist, escalation or
-"wow" image. Use supplied answers first. Ask a focused question about missing
-material intent; when the idea is unresolved, offer distinct proposed directions
-that change the audience's experience, not just the look. Do not present a proposed
-fictional motive or outcome as source fact or approval. Settled edits and minimal subject/action requests remain
-lightweight and do not require a new premise exercise.
+### Full multi-scene brief
+
+Once material choices are settled or delegated, return the inline mini-bible in
+three compact sections for a full multi-scene brief.
+Respect a narrower request or supplied format.
+
+- **Creative Bible** — State the premise, audience response and visual and
+  sound direction. Include relevant characters, world and continuity anchors.
+- **Scene Breakdown** — Follow the audience through the scenes in order.
+  Connect each action or hold to its purpose, the state it leaves and a
+  visible or audible check.
+- **Project Rules** — Separate confirmed locks and prohibitions from proposed
+  choices. Identify allowed variation, local exceptions and the source or
+  approval behind each constraint. Keep unresolved decisions explicit.
+
+Keep these sections in chat. If the user asks to save the brief, write them
+in the requested destination or the selected project's `project.md` prose.
+Preserve existing locks. A prompt request alone creates no project files.
+If a requested save has no clear, writable destination, return the prose
+inline and explain what is missing. Only report a save after verifying it.
+
+### Scope and handoff
+
+**Match the deliverable once grounded.** When shaping a multi-scene brief,
+when linked assets need shared direction, or when the user asks for a bible,
+give the compact **inline mini-bible** now. For direction alone, stop there.
+For direction and just one paste-ready asset, give the direction separately
+and **one** prompt, for that asset. For prompt text only, use the cues silently
+and return only the requested text. A direct single prompt or scoped edit
+doesn't need an intake interview or a bible just because it belongs to a series.
+No project setup, file, shot list, blanket approval or generation is needed.
+
+- State what the audience should perceive. Turn that idea into a few things
+  they could see or hear. Say why each matters, where it holds, and what can
+  change in a particular asset.
+- Keep supplied facts, wording and reveal order with their source locator
+  and actual decision status. The source owns the events; do not rewrite it.
+  Mark authored direction `proposed`, not a source fact or lock. Promote only
+  actual decisions under the approval modes below. Flag conflicting sources
+  and leave the affected choice open rather than blending them.
+- For a grounded multi-scene brief, **show the ordered scene or beat map in
+  chat** as part of the direction. Use one short row or numbered line per
+  beat: its purpose or sustained state, how the shared rule looks or sounds
+  here, and what a viewer or listener could check. A promise to map it later
+  or a list of mood words is not a map.
+- If the script or brief supplies events, follow its order, preserve any
+  names and cite the relevant line or beat. Untitled events can have short
+  descriptive labels or numbers. Without a source breakdown, propose a
+  sequence from the grounded premise and label the structure `proposed`, not
+  canon. Don't require scene names, invent a source, or impose a scene count.
+  For non-narrative assets use design or listening checks per asset instead;
+  don't invent scenes to fill rows.
+- Translate only the current asset's cues into its prompt. Keep locators,
+  IDs, rationale, open inputs and checks outside the paste-ready text. Revise
+  a local exception and its dependents only.
 
 For a moving-image brief, flag sound-route decisions that affect the result.
 Choose by sound ownership: native dialogue or requested diegetic sound in
@@ -132,20 +194,18 @@ measured edit; uninspected playback and unheard sound remain unverified.
 
 ## 2. Choose the appropriate depth
 
-- **Fast proposal (default):** give one compact treatment tied to the creative
-  spine and only the axes needed to execute it. When camera/light planning or
+- **Grounded or delegated brief (default):** give one compact treatment using
+  only the axes the creative spine needs. When camera/light planning or
   energy direction is requested, tie their stance and energy level (restrained,
   standard or kinetic) to the intended reaction. Do not produce alternatives or
   a questionnaire merely because a project is new.
-- **Exploration:** when the user asks for directions, alternatives, or help
-  choosing a concept, or a material premise remains unresolved, offer two
-  materially different treatments when useful to resolve that choice. Distinguish
-  them by central idea, viewpoint, or emotional strategy, not a lens or palette
-  swap. Each names its idea, key visible/sonic moment, rationale, and tradeoff.
-  Do not generate either or treat a recommendation as selection.
-- **Full Q&A (opt-in):** walk applicable axes with rationale and alternatives
-  when the user requests it. Do not revisit already accepted choices unless
-  their prerequisites changed or the user wants a revision.
+- **Exploration:** when the user asks for alternatives or help inventing a
+  concept, distinguish treatments by central idea, viewpoint, or emotional
+  strategy, not a lens or palette swap. Give the key visible or sonic moment,
+  rationale and tradeoff for each. A recommendation is not a selection.
+- **Interview or full Q&A (opt-in):** use the turn-taking above at the
+  requested depth. If the premise is clear, start with a useful question
+  about the choice they want to explore; don't answer it on their behalf.
 
 For example, an invitation to feel welcome might use a subjective doorway view
 with people making room, or a still overhead table accumulating personal objects.
@@ -190,7 +250,8 @@ Use the caller's review and approval modes independently. Default review means
 one compact self-check, not a checklist report. Under `approve_for_me`, choose
 coherent in-scope defaults and label them `agent_confirmed`; under
 `ask_for_approval`, recommend and wait. Neither mode replaces explicit user
-locks or fills in unknown facts or consequential language choices.
+locks, a request to be interviewed, or a decision the user reserves. Neither
+fills in unknown facts or consequential language choices.
 An exploration request asking the user to choose remains unselected.
 
 Present the proposed direction with reasons, then identify decisions actually
@@ -233,15 +294,13 @@ chat-only work, return the proposal without creating project files.
 
 ## Worked repairs and checks
 
-Read [worked repairs](references/worked-repairs.md) when a proposal feels generic,
-a hybrid brief produces competing defaults, or alternatives differ only in style.
+Read [worked repairs](references/worked-repairs.md) for an interview through
+handoff, source-led and proposed beat maps, or look-alike alternatives.
 These are hypothetical teaching cases, not measured generation outcomes.
 
-Before returning, check that the proposal serves the stated reaction, names a
+Before returning a proposal, check that it serves the stated reaction, names a
 specific idea, says where the feeling lives, respects constraints, accepted
-choices and any source bible, and omits irrelevant axes. Offer distinct
-treatments only when exploration is wanted or they help settle an unresolved
-premise; they differ in mechanism. Check audience
+choices and any source bible, and omits irrelevant axes. Check audience
 response, attention, ending and any relevant sound/edit acceptance suggestions
 without reopening settled choices. Unknowns remain labeled; recommendations
 awaiting a user choice remain unapproved. Evaluate the reasoning and usefulness,

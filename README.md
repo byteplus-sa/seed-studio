@@ -127,7 +127,7 @@ flowchart LR
 
 | Skill | Summary |
 | --- | --- |
-| **brief-intake** | Shape intent-led briefs and treatments; preserve confirmed decisions. |
+| **brief-intake** | Shape a brief in chat. For linked prompts, get a mini-bible, ordered beats and shared rules. Keep simple edits focused. |
 | **prompt-review** | Manual user-invoked review of Seedance, Seedream and Seed Audio prompts; review sub-agents require a separate explicit request. |
 | **template-factory** | Prompt-only video adaptations with direct source reference by default or an explicit storyboard; ordered inputs and evidence-limited handoff, no uploads or generation. |
 | **seedance-prompt** | Seedance prompt composition, ordered references, source-preserving edits and extensions for any selected model. Keep source locks and verify execution settings separately. |

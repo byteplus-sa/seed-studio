@@ -37,7 +37,9 @@ separately authorized execution, review, media preparation and persistence.
 **Subject + Action or Event + Scene and Environment + Visual Style +
 Camera Movement or Cuts + Audio**
 
-For a new scene, even a one-line subject or action is enough to draft a shot.
+For a direct shot request, even a one-line subject or action can be enough.
+If the user asked for an interview first or reserved a choice the shot
+depends on, ask about that choice and wait. Otherwise write the shot.
 Choose what the viewer should notice. Frame and stage the action so it reads,
 use light that fits the setting or requested mood, and carry positions, screen
 direction and light sources across cuts. When concealment matters, decide what
@@ -133,7 +135,9 @@ derivatives here. A required adaptation needs verified destination constraints,
 explicit agreement and a separate copy. Probes, uploads, alternate models and
 substitute workflows are proposals, not implied authorization.
 
-For a revision, keep a compact record in the returned package:
+For an edit-only request, apply the requested delta without developing a
+bible or revising sibling prompts. If the user wants only the edited text,
+return just that. When a revision record is useful, keep it outside the prompt:
 
 ```text
 Locked decisions: <approved choices that must not change>
@@ -166,6 +170,17 @@ Read only the same-skill resources relevant to the request:
 | Capability evidence, preview/final distinctions and authority | [Model Boundaries](references/model-boundaries.md) |
 
 ## Return A Prompt Package
+
+When shared direction or an inline mini-bible is available, use only what
+applies to the requested asset: preserve the supplied locks, apply any local
+exception, and express the result as something visible or audible. If the
+user asked for shared direction and one prompt, give the direction separately
+and just one paste-ready block. For a multi-scene brief, the ordered beat
+map belongs with the direction. For prompt text only, omit the map and
+package notes. A bible is never a prerequisite. Keep rule and beat IDs,
+source locators, decision status, rationale and acceptance
+checks outside the block; do not write an unresolved choice as an instruction.
+Retain any actual reference bindings needed by the prompt.
 
 1. **Creative prompt:** paste-ready text with requested creative timing and
    reference authority; no API controls or invented version syntax.

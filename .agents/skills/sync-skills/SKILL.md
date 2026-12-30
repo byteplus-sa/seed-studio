@@ -109,6 +109,14 @@ No dirty-source override bypasses destination or ownership protection.
 Preserve custom pacing, brief-led motion design, and the edit boundary for
 an explicitly requested audio change when comparing shared skill files.
 
+For allowlisted `brief-intake`, compare the entrypoint, worked repairs and
+evals before copying. Preserve Studio's chat interview: wait for material
+nondelegated choices, then use the answers in the inline mini-bible. Keep
+ordered, checkable beats even without scene names; distinguish source order
+from proposed structure. Shared direction can accompany just one prompt,
+with source locators, status and checks outside it. Preserve the direct-edit
+and prompt-text-only paths. Do not mirror upstream production stages or setup.
+
 Prompt review is manual and isolated in both depth modes. Strict adds validity
 detail and candidate inspection, not pipeline invocation. Creative approval
 authority never replaces per-submit generation opt-in. After a sync, restore:

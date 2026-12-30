@@ -118,7 +118,7 @@ simultaneous contradictions for clarification without imposing recipe purity.
 
 | Intent | Route |
 | --- | --- |
-| Brief shaping | `brief-intake` |
+| Brief shaping, an explicit brief interview, shared direction for linked prompts, or a requested inline mini-bible | `brief-intake`; ordinary prompt writing and edit-only requests go straight to the prompt skill |
 | Requested shot list, coverage or dynamic camera and light plan | `seedance-shot-design` |
 | Named visual-effect recipes and effect menu | `seedance-effects-studio` |
 | Reference-led adaptation prompts, direct reference by default or explicit storyboard | `template-factory` |
